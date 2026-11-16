@@ -19,7 +19,7 @@ helpMenuKeys = {
     'X, Q Escape':  'Quit/Exit',    
     'delete':   'Delete a Point',
     'option':   'Insert a Point',
-    'shift/spacebar':   'Hold Magnifier',
+    'shift/spacebar':   'Lock/UnLock Magnifier',
     'up/right arrow':   'Next Point',
     'down/left arrow':  'Last Point', 
 }
@@ -108,7 +108,8 @@ class SpriteHelp(QWidget):
             Qt.WindowType.WindowStaysOnTopHint)
         
         self.table = TableWidgetSetUp(115, 165, len(helpMenuKeys)+3)
-        self.table.itemClicked.connect(self.clicked)
+        self.table.itemClicked.connect(self.clicked)   
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
     
         width, height = 287, 517
         self.table.setFixedSize(width, height)
@@ -174,7 +175,6 @@ class SpriteHelp(QWidget):
             self.tableClose()
      
     def tableClose(self):
-        self.parent.helpFlag = False 
         self.table.close()                                                                               
         
 ### ---------------------- that's all ---------------------- 

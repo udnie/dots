@@ -5,6 +5,8 @@ import random
 import subprocess
 import time
 
+from pathlib import Path
+
 from PyQt6.QtCore       import QAbstractAnimation, QPoint, QSize, \
                                 QRect, QPointF
 from PyQt6.QtWidgets    import QFileDialog, QGraphicsPixmapItem
@@ -81,13 +83,7 @@ class SideCar2:
             self.sendPixKeys('B')
         elif self.hasBackGrounds() == 0:
             self.canvas.bkgMaker.openBkgFiles()
-        
-    def aye(self):
-        for bkg in self.scene.items():  
-            if bkg.type == 'bkg':
-                self.canvas.dots.statusBar.showMessage(bkg.fileName, 5000)
-                break
-            
+                    
     def mirrorBkg(self, switch):  ## either 1 mirrored default or -1, flip it and mirrored
         if self.hasBackGrounds() and self.canvas.openPlayFile == '':  ## only a background
             bkgtmp = None
@@ -135,6 +131,23 @@ class SideCar2:
                 MsgBox("./plays failed")
                 return
             MsgBox("./plays updating...")
+            
+    def aye(self):   
+        path = Path.cwd()
+        fileName = '' 
+        if self.canvas.videoPlayer:
+            fileName = self.canvas.videoPlayer.fileName 
+        else:
+            for bkg in self.scene.items():  
+                if bkg.type == 'bkg':
+                    fileName = bkg.fileName
+                    break
+        if fileName == '':   
+            path = f'/{path.parent.name}/{path.name}'  ## cwd()
+        else:    
+            path = paths['bkgPath'] + fileName  ## dots only looks in /backgrounds or /demo
+            
+        MsgBox(f'{self.qtstring}\n{path}')
   
   ### --------------------------------------------------------  
     def scrollingUpdates(self, bkg):  ## replace the current background with 

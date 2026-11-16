@@ -55,13 +55,13 @@ class Clips:
    
 ### --------------------------------------------------------       
     def toggleSettings(self, parent):
-        if self.settings == None:  ## widget for clips settings  
+        if not self.settings:  ## widget for clips settings  
             self.settings = Settings(parent)
-        elif self.settings != None:
+        elif self.settings:
             self.closeSettings()
       
     def closeSettings(self):
-        if self.settings != None:
+        if self.settings:
             self.settings.close()
         self.settings = None 
         time.sleep(.03)         
@@ -153,7 +153,7 @@ class Clips:
                     
     def readAll(self):  ## needed an update - was only writing to .mov
         path = QFileDialog.getExistingDirectory(self.parent, '') 
-        if path == None or path == '':
+        if not path or path == '':
             return 
         output = self.setOutput(path)
         QTimer.singleShot(20, partial(self.assembler, path, output))

@@ -22,16 +22,12 @@ from videoPlayerShared  import *
 from videoPlayerWorks   import *
 from videoPlayerHelp    import VideoMenuKeys
 
-WID = 40
-
 ### --------------------------------------------------------         
 class VideoPlayer(QWidget): 
 ### -------------------------------------------------------
     def __init__(self):
         super().__init__()
-        
-        self.setWindowTitle("VideoPlayerTwo and ClipsMaker")
-        
+           
         self.setUI()                                       
         self.show()
 
@@ -44,7 +40,6 @@ class VideoPlayer(QWidget):
         self.aspect  = 0.0
         self.videoWidth = 0.0 
         self.flag = False
-        self.helpFlag = False 
         self.helpMenu = None
         self.backdrop = None
         self.saveW = self.width()
@@ -69,9 +64,12 @@ class VideoPlayer(QWidget):
     def keyPressEvent(self, e):
         key = e.key()
         mod = e.modifiers()   
-          
+        
         if key == Qt.Key.Key_Space:  ## spacebar to pause/resume
             self.shared.playVideo()  
+            
+        elif key == Qt.Key.Key_I and mod & Qt.KeyboardModifier.AltModifier:
+            self.shared.aye()
                               
         elif key == Qt.Key.Key_S and mod & Qt.KeyboardModifier.ShiftModifier:
             self.shared.toggleSlider() 
@@ -142,18 +140,10 @@ class VideoPlayer(QWidget):
 ### -------------------------------------------------------                     
     def mousePressEvent(self, e):  
         if e.button() == Qt.MouseButton.RightButton:
-            if not self.clips.settings:
-                self.shared.closeHelpMenu() if self.helpFlag else \
-                    self.shared.openHelpMenu() 
-        else:
-            self.shared.closeHelpMenu()
+            self.shared.openHelpMenu() 
+            self.key = ''
         e.accept() 
        
-    def mouseDoubleClickEvent(self, e): 
-        if self.fileName != '':  
-            self.shared.msgbox(self.fileName + '\n' + 'aspect: ' + str(self.aspect))
-        e.accept()
-
     def closeEvent(self, e):
         self.bye()
         e.accept()
@@ -239,6 +229,8 @@ class VideoPlayer(QWidget):
         
 ### --------------------------------------------------------  
     def setUI(self):        
+        self.setWindowTitle("VideoPlayerTwo and ClipsMaker")
+        
         self.setMinimumHeight(MinHgt)
         self.setMinimumWidth(MinWid)
         
@@ -291,9 +283,10 @@ class VideoPlayer(QWidget):
         x = QGuiApplication.primaryScreen().availableGeometry().center().x()
         self.move(x-int((ViewW+WID)/2), int(HorzH)) 
         
-        self.setAcceptDrops(True)  
-        self.grabKeyboard()     
-        
+        self.grabKeyboard()           
+        self.setMouseTracking(True)
+        self.setAcceptDrops(True)
+       
 ### --------------------------------------------------------   
     def resizeEvent(self, e):
         if self.flag:

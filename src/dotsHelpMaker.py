@@ -1,6 +1,8 @@
 
 
-from dotsBkgScrollWrks import BkgScrollWrks
+from PyQt6.QtWidgets    import QAbstractItemView
+
+from dotsBkgScrollWrks  import BkgScrollWrks
 from dotsSideGig        import *
 from dotsTableModel     import TableWidgetSetUp, QL, QC, QH
 
@@ -73,7 +75,9 @@ class  MainMenu:
         
         self.table = TableWidgetSetUp(0, 260, len(switchKeys)+3)
         self.table.setColumnHidden(0, True) 
+        
         self.table.itemClicked.connect(self.clicked)      
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers) 
                                      
         self.table.setRow(0, 0, f'{"Help Menus":<60}',QL,True,True,2)  ## :<17 in qt5 <<---
         

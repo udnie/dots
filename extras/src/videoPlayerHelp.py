@@ -65,9 +65,9 @@ QH = QColor(220,220,220)  ## 14% gray
 SD = QColor(115,252,214,125)  ## spindrift-lite
 QR = QColor(225,100,30,210)   ## clipsMaker
 
-SlideShowKeys = ('B','C','F','H','N','O','R','L','S','T','W','X', 'S, SpaceBar', \
+SlideShowKeys = ('B','C','F','H','N','O','R','L','S','T','W','X','S, SpaceBar', \
                     '[',']', '>,  +,  ]', '<,  _,  [', 'Shift-B','Shift-F','Shift-S', \
-                    'N, Right Arrow', 'B, Left Arrow', 'X, Q, Escape', 'L, R')
+                    'N, Right Arrow', 'B, Left Arrow', 'X, Q, Escape','L, R')
 
 VideoMenuKeys = AspKeys + ['L','O','X','C','M','W',']','[','Spacebar','Shift-F',\
                     'Shift-O', 'Shift-S','Aspect','Settings','Clips']
@@ -199,7 +199,8 @@ class VideoHelp(QWidget):
                 
         self.table = TableWidgetSetUp(115, 170, len(helpMenuKeys)+extras)
         self.table.itemClicked.connect(self.clicked)
-                 
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)    
+              
         self.table.setFixedSize(width, height)
        
         str = "VideoPlayerOne" if self.parent.player == "one" else \
@@ -273,11 +274,10 @@ class VideoHelp(QWidget):
             self.parent.shared.closeVideoSlideMenus()
   
     def tableClose(self):
-        self.parent.helpFlag = False
         self.table.close()   
           
 ### --------------------------------------------------------     
-class SlideShowHelp(QWidget): 
+class SlideShowHelp(QWidget):  ## slideMenuKeys are also a function in slideShow
 ### -------------------------------------------------------- 
     def __init__(self, parent, off=0, switch=''): 
         super().__init__()  
@@ -290,8 +290,9 @@ class SlideShowHelp(QWidget):
             Qt.WindowType.WindowStaysOnTopHint)
                                                                                         
         self.table = TableWidgetSetUp(115, 145, len(slideMenuKeys)+2)
-        self.table.itemClicked.connect(self.clicked)
-
+        self.table.itemClicked.connect(self.clicked) 
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
+        
         width, height = 267, 546
         self.table.setFixedSize(width, height)  
          
@@ -341,26 +342,21 @@ class SlideShowHelp(QWidget):
                     case 'L, R':        
                         help = 'R'
                     case 'N, Right Arrow':
-                        help = 'N'
-                    case 'B, Left Arrow': 
-                        help = 'B'               
+                        help = 'N'             
                     case '>,  +,  ]':
                         help = ']'
                     case '<,  _,  [':  
-                        help = '['
-                    case 'X, Q, Escape':
-                        help = 'X'    
+                        help = '[' 
                 try:
                     QTimer.singleShot(25, partial(self.parent.slideMenuKeys, help))
                 except:
                     None
             if self.switch == '':  ## still in slideShow
-                self.parent.closeHelpMenu()  
+                self.parent.works.closeHelpMenu()  
         else:
             self.parent.shared.closeVideoSlideMenus()  ## change of parent run by videoplayer
             
     def tableClose(self):
-        self.parent.helpFlag = False 
         self.table.close()                                                                               
         
 ### ---------------------- that's all ---------------------- 

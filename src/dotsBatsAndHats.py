@@ -153,7 +153,7 @@ class Bats:    ## backGrounds only used here
         self.showWorks.disablePlay()
                                       
 ### --------------------------------------------------------
-class Hats:  ## hats - was abstract
+class Hats:  ## hats and clothesline
 ### --------------------------------------------------------
     def __init__(self, parent):
         super().__init__()
@@ -199,9 +199,10 @@ class Hats:  ## hats - was abstract
     
         self.scroller.direction = direction  
         self.scroller.path = paths['demo']  
-       
         self.scroller.tag = 'scroller'
+        
         self.scroller.mirroring = False  
+        self.scroller.factor = 1.25
         
         self.canvas.bkgMaker.bkgTrackers.addTracker(self.scroller)  
         self.scroller.bkgWorks.setDirection(self.scroller.direction)

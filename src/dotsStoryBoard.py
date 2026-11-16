@@ -89,7 +89,7 @@ class StoryBoard(QWidget):
     @pyqtSlot(str)   ## sends keys to canvas, storyboard, pathMaker and sceneItems
     def setKeys(self, key): 
         self.key = key 
-    
+        
         if not self.pathMakerOn: 
             if self.key == 'C':
                 self.clear()   

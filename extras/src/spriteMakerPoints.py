@@ -121,7 +121,7 @@ class SaveTxy():  ## saveSprite, saveTxy, saveTxyFile - outline
         self.works = self.spriteMaker.works
         
 ### --------------------------------------------------------
-    def saveSprite(self):  ## from save button - best use .jpg when possible
+    def saveSprite(self):  ## from save button
         self.spriteMaker.loupe.removeFrame()
         time.sleep(.10) 
         if len(self.spriteMaker.pts) > 0: 
@@ -130,16 +130,20 @@ class SaveTxy():  ## saveSprite, saveTxy, saveTxyFile - outline
             h, w, ch = img.shape
             bytesPerLine = ch * w  
                  
-            file = os.path.basename(self.spriteMaker.file)
+            file = os.path.basename(self.spriteMaker.fileName)
             if "-copy.png" in file.lower():  ## loaded from txy
                 file = file[:-9] + ".png"   
             else:
                 file = file[:file.index('.')] + '.png'
-        
+                
+            if not '-sprite.' in file:
+                file = file[:file.index('.')] + '-sprite.png'
+       
             Q = QFileDialog()
             self.openPathFile =  paths['spritePath'] + file
+            
             f = Q.getSaveFileName(self.spriteMaker,
-                self.openPathFile,
+                "Saving Sprite",
                 self.openPathFile)
             Q.accept()
             
@@ -155,17 +159,21 @@ class SaveTxy():  ## saveSprite, saveTxy, saveTxyFile - outline
                         format='png',
                         quality=100)
             except IOError:
-                msgbox("saving Sprite: Error saving file", 5) 
-                      
+                msgbox("saveSprite: Error saving file", 5) 
+                
+            if '-sprite.' in file:
+                file = file[:file.index('-sprite.')] + '.png' 
+                
             self.saveTxy(file)  ## saves txy and original copy
 
     def saveTxy(self, file): 
         try:    
             file = file[:-4] + ".txy"
             Q = QFileDialog()
+            
             self.openPathFile =  paths['txy'] + file
             f = Q.getSaveFileName(self.spriteMaker,
-                self.openPathFile,
+                "Saving Txy",
                 self.openPathFile)
             Q.accept()    
               
@@ -175,10 +183,10 @@ class SaveTxy():  ## saveSprite, saveTxy, saveTxyFile - outline
                 msgbox("saveTxy: Wrong file extention - use '.txy", 5)  
                 return    
             
-            msgbox("saving sprite copy and points", 5) 
+            msgbox("Saved Sprite and Points") 
             self.saveTxyFile(file)
           
-            if "-copy.png" in self.spriteMaker.file.lower():  ## no need to save it again
+            if "-copy.png" in self.spriteMaker.fileName.lower():  ## no need to save it again
                 return
             else:
                 file = file[:-4] + "-copy.png"                   
@@ -229,6 +237,7 @@ def distance(x1, x2, y1, y2):
 
 def msgbox(str, intr=5):
     msg = QMessageBox()
+    msg.setStyleSheet('background-color: rgb(250,250,250);')
     msg.setText(str)
     timer = QTimer(msg)
     timer.setSingleShot(True)

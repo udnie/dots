@@ -3,6 +3,8 @@ import time
 import math  
 import os
 
+from pathlib            import Path
+
 from PyQt6.QtCore       import Qt, QTimer, QPoint, QRect
 from PyQt6.QtGui        import QGuiApplication, QCursor
 from PyQt6.QtWidgets    import QMessageBox,  QFileDialog
@@ -47,6 +49,8 @@ class Shared:
         
         self.frameVisible = True
         self.sliderVisible = True 
+        
+        self.qtstring = 'PyQt6'  ## updated by scripts to reflect framework
       
 ### --------------------------------------------------------
     def openPlayer(self, key):  ## from keyboard or helpMenu - default on open     
@@ -103,7 +107,7 @@ class Shared:
         y = VertH if self.parent.aspect < 1.0 else HorzH
         self.parent.move(x - int(self.parent.width()/2), y)            
         self.parent.saveW, self.parent.saveH = self.parent.width(), self.parent.height()         
-        if self.parent.player == 'two' and self.parent.videoItem != None:  ## <- "two"
+        if self.parent.player == 'two' and self.parent.videoItem:  ## <- "two"
             self.parent.videoWidth = int(self.parent.videoItem.size().width())
   
     ## if 'O', ctr on background requires more than just the video size
@@ -122,18 +126,14 @@ class Shared:
     def looper(self): 
         if not self.loopSet:
             self.loopSet = True
-            self.parent.loopButton.setText('LoopOn')
-            self.parent.stopButton.setEnabled(False)
-            time.sleep(.03)   
-            
+            self.parent.loopButton.setText('LoopOn')    
             if self.parent.player == "one":  ## 6
-                self.parent.mediaPlayer.setLoops(-1)  ## 6  
-            
+                self.parent.mediaPlayer.setLoops(-1)  ## 6        
         elif self.loopSet:
             self.looperOff()
             if self.parent.mediaPlayer:
                 self.parent.shared.stopVideo()
-            time.sleep(.03)
+        time.sleep(.02)
  
     def looperOff(self):
         self.loopSet = False
@@ -186,19 +186,17 @@ class Shared:
                       
 ### --------------------------------------------------------
     def openHelpMenu(self):
-        if self.parent.helpFlag:
+        if self.parent.helpMenu:
             self.closeHelpMenu()
+            self.parent.helpMenu = None
         else:
             self.parent.helpMenu = VideoHelp(self.parent)
-            self.parent.helpFlag = True
-            time.sleep(.03)
- 
+         
     def closeHelpMenu(self):
         if self.parent.helpMenu: 
             self.parent.helpMenu.tableClose()
             self.parent.helpMenu.close()
-            self.parent.helpFlag = False
-            time.sleep(.03)
+            time.sleep(.010)
             if self.helpMenus:
                 self.closeVideoSlideMenus()
          
@@ -247,14 +245,27 @@ class Shared:
 ### --------------------------------------------------------
     def msgbox(self, str):
         msg = QMessageBox()
+        msg.setStyleSheet('background-color: rgb(250,250,250);')
         msg.setText(str)
         timer = QTimer(msg)
         timer.setSingleShot(True)
-        timer.setInterval(7000)
+        timer.setInterval(9000)
         timer.timeout.connect(msg.close)
         timer.start()
         msg.exec() 
-        
+           
+    def aye(self):   
+        path = Path.cwd()
+        aspect = f'{self.parent.aspect:.2f}' if self.parent.aspect > 0 \
+            else ''                  
+        if self.parent.fileName != '':
+            path = Path(self.parent.fileName).parts[-3:]
+            paths = '/'+ path[0] +'/'+ path[1] +'/'+ path[2]
+            paths = paths + '    ' + aspect   
+        else:
+            paths = f'/{path.parent.name}/{path.name}' 
+        self.msgbox(f'{self.qtstring}    {self.parent.player}\n{paths}')
+ 
     def returnKey(self, asp): 
         for k, v in Keys.items():
             if asp == v[0]: 
@@ -275,8 +286,7 @@ class Shared:
             self.parent.slider.hide()
             self.parent.buttons.hide()
             self.parent.resize(self.parent.width(), self.parent.height()-PAD)
-            time.sleep(.03)      
-            
+            time.sleep(.03)             
         elif not self.sliderVisible:
             self.parent.slider.show()
             self.parent.buttons.show()
@@ -289,12 +299,11 @@ class Shared:
         if not self.frameVisible:  ## make it visible 
             self.parent.setWindowFlags(self.parent.windowFlags() & ~Qt.WindowType.FramelessWindowHint | Qt.WindowType.Window)
             self.frameVisible = True
-            self.parent.move(p.x(), p.y()-28) 
-            
+            self.parent.move(p.x(), p.y()-28)      
         else:
             self.parent.setWindowFlags(self.parent.windowFlags() | Qt.WindowType.FramelessWindowHint)
             self.frameVisible = False
-            self.parent.move(p.x(), p.y()+28)  ## keep the frame stationary
+            self.parent.move(p.x(), p.y()+28)  ## keep the frame stationary       
         self.closeHelpMenu()
         self.parent.show()
         

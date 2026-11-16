@@ -83,10 +83,7 @@ class DotsQt(QMainWindow):
     def switch(self, key):  ## from screenMenu in screens
         QApplication.setQuitOnLastWindowClosed(False)
         self.closeAll()
-        if key in Verts: 
-            self.Vertical = True
-        else:
-            self.Vertical = False               
+        self.Vertical = True if key in Verts else False               
         common = self.saveCommon.copy()  ## copy it back
         self.screen = setCommon(key)  ## in dotsScreens   
         self.init()

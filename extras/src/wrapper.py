@@ -2,6 +2,8 @@
 import sys
 import time
 
+from pathlib            import Path
+
 from PyQt6.QtCore       import Qt, QTimer
 from PyQt6.QtGui        import QPixmap, QPalette, QGuiApplication            
 from PyQt6.QtWidgets    import QWidget, QApplication, QGraphicsView, QGraphicsScene, \
@@ -32,9 +34,7 @@ class Wrapper(QWidget):
 
         self.setUI()   
         self.show()  
-        
-        self.setAcceptDrops(True) 
-        
+                
 ### --------------------------------------------------------      
     def init(self):
         self.fileName = ''
@@ -61,6 +61,8 @@ class Wrapper(QWidget):
         self.blended = None 
         self.leftSide = None
         self.rightSide = None
+        
+        self.qtstring = 'PyQt6'  ## updated by scripts to reflect framework
           
         self.sliders.setFilterBtns()
   
@@ -83,8 +85,13 @@ class Wrapper(QWidget):
 ### --------------------------------------------------------                                                             
     def keyPressEvent(self, e):
         key = e.key()
+        mod = e.modifiers()     
+
         if key in  (Qt.Key.Key_Q, Qt.Key.Key_X, Qt.Key.Key_Escape):
             self.close()
+        elif key == Qt.Key.Key_I and mod & Qt.KeyboardModifier.AltModifier:
+            self.aye()  
+        
         match key:
             case Qt.Key.Key_F:  
                 self.works.openFiles()       
@@ -99,7 +106,9 @@ class Wrapper(QWidget):
                     self.blended.hide() if self.blended.isVisible() else self.blended.show()
             case Qt.Key.Key_Space:
                 self.guides.toggleGuides()
-        
+            case _:
+                return
+                
 ### --------------------------------------------------------       
     def addBkgItem(self, file):
         self.bkg = self.addBkg(file, 'bkg') 
@@ -248,6 +257,7 @@ class Wrapper(QWidget):
                
     def msgbox(self, str):
         msg = QMessageBox()
+        msg.setStyleSheet('background-color: rgb(250,250,250);')
         msg.setText(str)
         timer = QTimer(msg)
         timer.setSingleShot(True)
@@ -255,7 +265,16 @@ class Wrapper(QWidget):
         timer.timeout.connect(msg.close)
         timer.start()
         msg.exec()
-
+              
+    def aye(self):   
+        path = Path.cwd()
+        if self.fileName == '':
+            paths = f'/{path.parent.name}/{path.name}'
+        else:
+            path = Path(self.fileName).parts[-3:]
+            paths = '/'+ path[0] +'/'+ path[1] +'/'+ path[2]
+        self.msgbox(f'{self.qtstring}\n{paths}')
+        
 # ### --------------------------------------------------------          
     def setUI(self):  
         self.view = QGraphicsView(self)
@@ -307,7 +326,9 @@ class Wrapper(QWidget):
         x = QGuiApplication.primaryScreen().availableGeometry().center().x()  
         self.move(int(((x * 2 ) - Width)/2), 125) ## 125
        
-        self.grabKeyboard() 
+        self.grabKeyboard()    
+        self.setMouseTracking(True)
+        self.setAcceptDrops(True) 
  
 ### -------------------------------------------------------- 
 if __name__ == '__main__':

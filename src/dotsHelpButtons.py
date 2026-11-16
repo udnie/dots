@@ -2,6 +2,7 @@
 from functools          import partial
 
 from PyQt6.QtCore       import QTimer
+from PyQt6.QtWidgets    import QAbstractItemView
 
 from dotsSideGig        import getVuCtr
 from dotsShared         import PlayKeys
@@ -132,7 +133,8 @@ class CanvasHelp:
         self.switch = switch
 
         self.table = TableWidgetSetUp(60, 190, len(canvasKeys)+5)
-        self.table.itemClicked.connect(self.clicked)   
+        self.table.itemClicked.connect(self.clicked)  
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers) 
         
         width, height = 256, 486
         self.table.setFixedSize(width, height)
@@ -193,7 +195,8 @@ class StoryHelp:  ## storyboard help goes directly to showbiz
         self.switch = switch
         
         self.table = TableWidgetSetUp(80, 200, len(storyKeys)+5,0, 27)
-        self.table.itemClicked.connect(self.clicked)    
+        self.table.itemClicked.connect(self.clicked)   
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)  
     
         width, height = 286, 654
         self.table.setFixedSize(width, height)

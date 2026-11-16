@@ -182,13 +182,14 @@ class Snakes:
             self.scroller.direction = 'left' 
             self.scroller.path = paths['demo']  
             self.scroller.tag = 'scroller'
+            
             self.scroller.mirroring = False
+            self.scroller.factor = 1.333
         
             self.canvas.bkgMaker.bkgTrackers.addTracker(self.scroller)
-            self.scroller.bkgWorks.setDirection(self.scroller.direction)
-            
+            self.scroller.bkgWorks.setDirection(self.scroller.direction)       
             self.scroller.anime = self.scroller.setScrollerPath(self.scroller, 'first')  ## the first background 
-            
+    
         elif what == 'vertical':    
             # color = QColor(0,60,125)   ## ocean blue                                
             # self.canvas.bkgMaker.setBkgColor(QColor(color))  
@@ -197,7 +198,7 @@ class Snakes:
             self.scroller.direction = 'vertical'   
             self.scroller.path = paths['demo'] 
             self.scroller.tag = 'scroller'
-            self.scroller.factor = .90
+            self.scroller.factor = 1.33
             
             self.scroller.mirroring = False ###  if common['Screen'] in ('800','900') else True
                 
@@ -227,7 +228,7 @@ class Snakes:
         self.scroller2.tag = 'scroller'
         
         self.scroller2.setZValue(500)
-        self.scroller2.factor = .65
+        self.scroller2.factor = 1.0
         self.scroller2.mirroring = False
      
         self.canvas.bkgMaker.bkgTrackers.addTracker(self.scroller2)

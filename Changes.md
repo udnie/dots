@@ -4,7 +4,17 @@ See **Start Here** for converting **Dots** from **PyQt6** to **PyQt5** or **PySi
 
 ---
            
-Before all else I'd like to thank those individuals who were kind enough to award me a star.  I'm sorry for being so late in acknowledging you. It means a lot to know that my efforts have found a home somewhere.  Your stars are very nice early birthday present.  Thank you once again.   
+Before all else I'd like to thank those individuals who were kind enough to award me a star.  I'm sorry for being so late in acknowledging you. It means a lot to know that my efforts have found a home somewhere.  Your stars are very nice early birthday present.  Thank you once again.  
+
+ 
+---
+**November 15 20226**  
+Got a new Mac along with it **MacOS Golden Gate** which seems not to like the manner in which  **PyQt6** handles the background color of widgets and other  properties such as slider ticks.  I made changes where I could to add back what was left out and decided while at it to make the buttons less flat.
+
+Some bug fixes, redistributing code and my continuing effort to replace **'if something !=' None'** with **'if something'**  and **'if something == None'** with **'if not something'**.
+
+The Loop/LoopOn button should now be in sync with the stop button, now enabled. Either will stop a video and an animation if running. In **SpriteMaker** the saved .png file name now includes **'-sprite'** as in **'fileName-sprite.png'** to prevent it from overwriting the original file if it's a .png.
+The docstring in **spriteMaker** should explain it.
 
 ---
 **October 24 20226**  

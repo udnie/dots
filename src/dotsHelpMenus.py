@@ -3,6 +3,7 @@ from functools          import partial
 
 from PyQt6.QtCore       import QTimer
 from PyQt6.QtGui        import QGuiApplication
+from PyQt6.QtWidgets    import QAbstractItemView
 
 from dotsSideGig        import MsgBox, getVuCtr, getCtr
 from dotsScreens        import MaxWidth, MaxScreens, screens
@@ -135,7 +136,9 @@ class DemoHelp:
 
         self.table = TableWidgetSetUp(0, 215, rows+3)
         self.table.setColumnHidden(0, True) 
+        
         self.table.itemClicked.connect(self.clicked)   
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers) 
         
         self.table.setRow(0, 0, f'{"Demos Menu":<60}',QL,True,True,2)  ## :<59 in qt5 <<---
 
@@ -191,7 +194,9 @@ class ScreenHelp:  ## screens are from dotsScreens
        
   ### --------------------------------------------------------   
         self.table = TableWidgetSetUp(60, 95, 60, len(screens)+4)
-        self.table.itemClicked.connect(self.clicked)   
+        
+        self.table.itemClicked.connect(self.clicked)  
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)  
         
         width, height = 222, 516
         self.table.setFixedSize(width, height)

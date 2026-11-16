@@ -73,7 +73,7 @@ class ShowWorks:
             self.canvas.control = 'pause' 
             
         elif self.canvas.control != '':
-            if self.canvas.videoPlayer != None:
+            if self.canvas.videoPlayer:
                 self.canvas.videoPlayer.pause()  
   
     def enablePlay(self):  ## turns play on - disables the rest
@@ -85,9 +85,9 @@ class ShowWorks:
         
     def disablePlay(self): ## turns play off - enables the rest
         self.canvas.control = 'pause'  ## blocks adding background
-        self.canvas.btnRun.setEnabled(False)
-        self.canvas.btnPause.setEnabled(True)
-        self.canvas.btnStop.setEnabled(True)  
+        self.canvas.btnRun.setEnabled(False)  
+        self.canvas.btnPause.setEnabled(True)     
+        self.canvas.btnStop.setEnabled(True)     
         self.canvas.btnSave.setEnabled(False)  
     
 ### --------------------------------------------------------

@@ -54,17 +54,16 @@ class ShowTime:
         self.mapper.clearPathsandTags()  
         self.canvas.sideCar2.unSelect()
         self.canvas.sideCar.hideOutlines()
-                      
-        if self.canvas.showbiz.tableView != None:
-            if self.canvas.showbiz.tableView != None:
-                self.canvas.showbiz.tableView.bye()    
+            
+        if self.canvas.showbiz.tableView:
+            self.canvas.showbiz.tableView.bye()    
                                
         if not self.canvas.pathList:  ## should already exist - moved from animations
             self.canvas.pathList = getPathList(True)  ## makes a list of available files
             if len(self.canvas.pathList) == 0:
                 MsgBox('getPathList: No Paths Found!', 5)
                 return 
-                                                        
+                                             
         b, k, bkgflag = 0, 0, False  ## counts bats and pixitems  
         ## main loop - sets and runs animations by reading scene items
         for pix in self.scene.items(): 
@@ -85,22 +84,23 @@ class ShowTime:
          
                 elif pix.type == 'bkg':
                     if pix.tag == 'scroller':  ## <- determines if it scrolls  
-                        if self.canvas.videoPlayer != None:
+                        if self.canvas.videoPlayer:
                             continue 
                           
-                        ## only place setScrollPath is used - the demos have their own   
+                        ## --- only place setScrollPath is used - the demos have their own --- ## 
                         pix.anime = pix.setScrollerPath(pix, 'first')  ## set in bkgItem   
-                        if pix.anime != None:
+                        if pix.anime:
                             pix.setFlag(QGraphicsPixmapItem.GraphicsItemFlag. \
                                 ItemSendsScenePositionChanges, True)
                         else:
                             return
+                        
                     if pix.locked:
                         pix.setFlag(QGraphicsPixmapItem.GraphicsItemFlag. \
                             ItemIsMovable,False)   
                 k += 1  ## k = number of pixitems - bats count as three
      
-                if pix.anime == None:  ## not animated
+                if not pix.anime:  ## not animated
                     continue
                 else:  ## staggering the start 
                     QTimer.singleShot(100 + (k * 35), pix.anime.start)  
@@ -111,11 +111,12 @@ class ShowTime:
         if k > 0:
             self.showWorks.disablePlay()  ## sets pause/resume/stop
             file = os.path.basename(self.canvas.openPlayFile)
+            
             if "play" in file:
                 self.canvas.dots.statusBar.showMessage(f'{file} - Number of Pixitems: {k}')
             self.canvas.animationRunning = True
  
-        if self.canvas.videoPlayer != None: 
+        if self.canvas.videoPlayer: 
             self.canvas.videoPlayer.playVideo()
             if k == 0: 
                 self.showWorks.disablePlay()
@@ -136,12 +137,12 @@ class ShowTime:
                         continue   
                          
                 elif pix.type in ('pix', 'snake', 'bkg'):  
-                    if pix.anime != None and pix.anime.state() == \
+                    if pix.anime and pix.anime.state() == \
                         QAbstractAnimation.State.Running:  ## running
                             pix.anime.pause() 
                         
             self.showWorks.setPauseKey()
-            if self.canvas.videoPlayer != None:
+            if self.canvas.videoPlayer:
                 self.canvas.videoPlayer.playVideo()  ## toggles pause and play
             
     def resume(self):   
@@ -151,12 +152,12 @@ class ShowTime:
                     continue   
             
             elif pix.type in ('pix', 'snake', 'bkg'):
-                if pix.anime != None and pix.anime.state() == \
+                if pix.anime and pix.anime.state() == \
                     QAbstractAnimation.State.Paused:
                         pix.anime.resume() 
                                       
         self.showWorks.setPauseKey()  
-        if self.canvas.videoPlayer != None:  ## toggles pause and play
+        if self.canvas.videoPlayer:  ## toggles pause and play
             self.canvas.videoPlayer.playVideo()
         
 ### --------------------------------------------------------
@@ -164,10 +165,12 @@ class ShowTime:
         self.mapper.clearPathsandTags()     
         scrolling = []  ## used by tracker to remove the 'next' bkg 
    
-        if self.canvas.videoPlayer != None:
+        if self.canvas.videoPlayer: 
+            self.canvas.videoPlayer.loopSet = False  ## handle both video and animation
+            self.canvas.btnLoop.setText('Loop')
             self.canvas.videoPlayer.stopVideo()
             
-        self.canvas.control = ''
+        self.canvas.control = ''  ## 'pause/resume'
             
         for pix in self.scene.items():      
             if pix.type in( 'point', 'poly', 'flat', 'frame') or \
@@ -175,14 +178,13 @@ class ShowTime:
                     continue                                   
      
             elif pix.type in ('pix', 'snake', 'bkg'):                   
-                if pix.anime != None and pix.anime.state() != \
+                if pix.anime and pix.anime.state() != \
                     QAbstractAnimation.State.Stopped:       
                     pix.anime.stop()   
                                              
                     if pix.tag == 'scroller':  ## can be more than one
-                        if self.canvas.videoPlayer != None:
-                            continue 
-                        
+                        if self.canvas.videoPlayer:
+                            continue      
                         pix.anime = None
                         scrolling.append(pix.tag)  
                                                       
@@ -256,7 +258,7 @@ class ShowTime:
                     case 'flat': 
                         dlist.append(self.showFiles.saveFlat(pix))
                     case 'video':
-                        if self.canvas.videoPlayer != None:
+                        if self.canvas.videoPlayer:
                             dlist.append(self.canvas.videoPlayer.saveVideo())
         return dlist           
 

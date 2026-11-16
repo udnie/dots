@@ -15,7 +15,10 @@ from dotsSideGig        import MsgBox
 from dotsShared         import common, Ball, paths
 
 ''' PythonQt5 can't run an animation and loop a video at the  
-    same time. The video only runs once.''' 
+    same time. The video only runs once.
+    I no longer turn LoopOn to start. Turning LoopOn off will
+    also stop any animations running and pressing the stop button will
+    set LoopOn off and stop the video.''' 
 ### --------------------------------------------------------
 class QVD(QGraphicsVideoItem):  ## added type to track it better
 ### --------------------------------------------------------
@@ -71,7 +74,7 @@ class VideoPlayer(QMediaPlayer):
         # if self.mediaPlayer.state() == QMediaPlayer.PlayingState:  ## 5
             self.mediaPlayer.pause()  
         else: 
-            if self.backdrop == None: 
+            if not self.backdrop: 
                 self.videoItem.setZValue(self.canvas.mapper.toFront(100)) 
                 self.setBackDrop() 
                 time.sleep(.20) 
@@ -85,7 +88,9 @@ class VideoPlayer(QMediaPlayer):
             self.stopVideo() 
              
     def stopVideo(self):
-        if not self.loopSet: 
+        if self.loopSet:  ## click on 'LoopOn' button to stop
+            self.playVideo()
+        else: 
             self.mediaPlayer.stop()
             self.mediaPlayer.setPosition(0) 
             self.mediaPlayer.pause() 
@@ -93,9 +98,7 @@ class VideoPlayer(QMediaPlayer):
             if not self.canvas.animationRunning and  \
                 self.canvas.openPlayFile not in ('snakes', 'bats', 'hats'):            
                 self.canvas.showWorks.enablePlay()  
-        elif self.loopSet:
-            self.playVideo() 
-   
+ 
     def setBackDrop(self):   
         self.mediaPlayer.setPosition(0)
         self.mediaPlayer.pause()

@@ -30,16 +30,12 @@ from videoPlayerShared  import *
 from videoPlayerWorks   import *
 from videoPlayerHelp    import VideoMenuKeys
 
-WID = 30  ## not the same for "two" - compensates for videoWidget
-
 ### --------------------------------------------------------
 class VideoPlayer(QWidget):
 ### --------------------------------------------------------
     def __init__(self):
         super(VideoPlayer, self).__init__()       
-   
-        self.setWindowTitle("VideoPlayerOne and ClipsMaker")
-    
+           
         self.setUI()
         self.show()
               
@@ -51,7 +47,6 @@ class VideoPlayer(QWidget):
         self.fileName = ''
         self.aspect = 0.0
         self.flag = False
-        self.helpFlag = False 
         self.helpMenu = None
         self.saveW = self.width()
         self.saveH = self.height()
@@ -79,6 +74,9 @@ class VideoPlayer(QWidget):
         if key == Qt.Key.Key_Space:  ## spacebar to pause/resume
             self.shared.playVideo()   
             
+        elif key == Qt.Key.Key_I and mod & Qt.KeyboardModifier.AltModifier:
+            self.shared.aye()
+                
         elif key == Qt.Key.Key_S and mod & Qt.KeyboardModifier.ShiftModifier:
             self.shared.toggleSlider()
                   
@@ -121,7 +119,7 @@ class VideoPlayer(QWidget):
                 case ']':
                     self.zoom(1.05)  
                 case '[':    
-                    self.zoom(0.95)      
+                    self.zoom(0.95)    
                 case 'Aspect':
                     self.setAspButton()  ## set aspect ratio manually clicking on aspect button
                 case 'Clips':   
@@ -148,16 +146,9 @@ class VideoPlayer(QWidget):
     def mousePressEvent(self, e): 
         if e.button() == Qt.MouseButton.RightButton:
             if not self.clips.settings:
-                self.shared.closeHelpMenu() if self.helpFlag else \
-                    self.shared.openHelpMenu() 
-        else:
-            self.shared.closeHelpMenu()
+                self.shared.openHelpMenu() 
+                self.key = ''
         e.accept() 
-   
-    def mouseDoubleClickEvent(self, e): 
-        if self.fileName != '':  
-            self.shared.msgbox(self.fileName + '\n' + 'aspect: ' + str(self.aspect))
-        e.accept()
    
     def closeEvent(self, e):
         self.bye()
@@ -223,6 +214,8 @@ class VideoPlayer(QWidget):
  
 ### --------------------------------------------------------
     def setUI(self):
+        self.setWindowTitle("VideoPlayerOne and ClipsMaker")
+        
         self.setMinimumHeight(MinHgt)
         self.setMinimumWidth(MinWid)
                 
@@ -264,9 +257,10 @@ class VideoPlayer(QWidget):
         x = QGuiApplication.primaryScreen().availableGeometry().center().x()
         self.move(x-int((ViewW+WID)/2), HorzH)  
   
-        self.setAcceptDrops(True)  
-        self.grabKeyboard() 
-   
+        self.grabKeyboard()           
+        self.setMouseTracking(True)
+        self.setAcceptDrops(True)
+ 
 ### -------------------------------------------------------- 
     def zoom(self, zoom):  ## maintain current aspect ratio
         if self.mediaPlayer:  
@@ -316,26 +310,24 @@ class VideoPlayer(QWidget):
                         self.videoWidget.resize(MinWid-WID, MinHgt-hgt) 
                         self.resize(MinWid, MinHgt)  ## square  
               
-                ## added 10 to some widths as the enclosing widgets right frame can lose width
-              
                 elif which in ('botleft', 'botright'):   
                     self.videoWidget.resize(self.width()-WID, height-hgt)
-                    self.resize(self.width()+10, height)
+                    self.resize(self.width(), height)
                       
                 else:
                     self.videoWidget.resize(width-WID, self.height()-hgt)
-                    self.resize(width+10, self.height())   
+                    self.resize(width, self.height())   
                               
             elif height != self.saveH: 
                 if height > MaxHgt:
                     self.resize(maxwid, MaxHgt)
                                            
                 elif height < MinHgt:       
-                    self.resize(width+10, MinHgt-hgt)  
+                    self.resize(width, MinHgt-hgt)  
                     
                 elif height > MinHgt:  
                     self.videoWidget.resize(self.width()-WID, height-hgt)
-                    self.resize(self.width()+10, height) 
+                    self.resize(self.width(), height) 
       
             dif = int((self.width() - self.saveW)/2)
             self.move(self.pos().x()-dif, self.pos().y()) 

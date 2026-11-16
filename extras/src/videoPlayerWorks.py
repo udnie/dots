@@ -114,36 +114,67 @@ def setSlider(self):
 def setButtons(self):
     self.buttonGroup = QLabel()
     self.buttonGroup.setFixedHeight(45)
-
+    
+    style = """
+        QPushButton { 
+            background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                        stop:0 #e0e0e0, stop:1 #ffffff);
+            color: black;
+            font-size: 12px;
+            border: 1px solid rgb(125, 125, 125);
+            border-radius: 3px;
+            padding: 3px;
+        }
+    """
     openButton = QPushButton("Files")
-    self.playButton = QPushButton("Play")  
+    openButton.setStyleSheet(style)
+    
+    self.playButton = QPushButton("Play") 
+    self.playButton.setStyleSheet(style) 
+    
     if self.player == "one":            
         self.aspButton = QPushButton("Aspect")
+        self.aspButton.setStyleSheet(style) 
+        
     self.loopButton = QPushButton("Loop")
+    self.loopButton.setStyleSheet(style) 
     
     self.stopButton = QPushButton("Stop")
+    self.stopButton.setStyleSheet(style) 
+    
     if self.player == "two":  
         self.clearButton = QPushButton("Clear")
+        self.clearButton.setStyleSheet(style) 
+   
     byeButton  = QPushButton("Quit")
+    byeButton.setStyleSheet(style) 
+    
     openButton.clicked.connect(self.openFile) if self.player == "one" \
         else openButton.clicked.connect(self.openFile)         ## <- "two"
-    
+        
     self.playButton.clicked.connect(self.shared.playVideo)
+    
     if self.player == "one":
-        self.aspButton.clicked.connect(self.setAspButton)
+        self.aspButton.clicked.connect(self.setAspButton)   
+        
     self.loopButton.clicked.connect(self.shared.looper)
     self.stopButton.clicked.connect(self.shared.stopVideo)
+
     if self.player == "two":
         self.clearButton.clicked.connect(self.shared.clearScreen)
+        
     byeButton.clicked.connect(self.bye)
-
+    
     hbox = QHBoxLayout(self)        
     hbox.addWidget(openButton)  
-    hbox.addWidget(self.playButton)    
+    hbox.addWidget(self.playButton)  
+      
     if self.player == "one":       
         hbox.addWidget(self.aspButton)
+        
     hbox.addWidget(self.loopButton)    
     hbox.addWidget(self.stopButton)  
+    
     if self.player == "two":       
         hbox.addWidget(self.clearButton)
     hbox.addWidget(byeButton)

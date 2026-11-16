@@ -2,7 +2,7 @@
 import sys
 
 from PyQt6.QtCore    import Qt, QTimer, QPointF
-from PyQt6.QtGui     import QColor, QImage, QPixmap, QGuiApplication
+from PyQt6.QtGui     import QColor, QImage, QPixmap, QGuiApplication, QPalette
 from PyQt6.QtWidgets import QSlider, QWidget, QApplication, QGraphicsView, \
                             QGraphicsScene, QGraphicsPixmapItem, QLabel, \
                             QSlider, QHBoxLayout,  QVBoxLayout, QGridLayout, QPushButton, \
@@ -55,40 +55,40 @@ class DropShadow(QWidget):
               
 ### -------------------------------------------------------- 
     def blur(self, val):
-        if self.shadow != None: self.shadow.setBlurRadius(val)
+        if self.shadow: self.shadow.setBlurRadius(val)
         self.blurValue.setText(f'{val:>4}')   
 
     def xoffSet(self, val):
-        if self.shadow != None: self.shadow.setXOffset(val)
+        if self.shadow: self.shadow.setXOffset(val)
         self.xoffValue.setText(f'{val:>4}')   
         
     def yoffSet(self, val):
-        if self.shadow != None: self.shadow.setYOffset(val)
+        if self.shadow: self.shadow.setYOffset(val)
         self.yoffValue.setText(f'{val:>4}')   
    
     def rgb(self, val):
         self._rgb = val
-        if self.shadow != None: self.shadow.setColor(QColor(val,val,val,self._alpha) ) 
+        if self.shadow: self.shadow.setColor(QColor(val,val,val,self._alpha) ) 
         self.rgbValue.setText("{:3d}".format(val))  
           
     def alpha(self, val):
         self._alpha = val
-        if self.shadow != None: self.shadow.setColor(QColor(self._rgb,self._rgb,self._rgb,val) ) 
+        if self.shadow: self.shadow.setColor(QColor(self._rgb,self._rgb,self._rgb,val) ) 
         self.alphaValue.setText(f'{val:>4}')
                     
     def scale(self, val):
         val = val/100.0    
         self.setOriginPt() 
-        if self.pixItem != None: self.pixItem.setScale(val)   
+        if self.pixItem: self.pixItem.setScale(val)   
         self.scaleValue.setText(f'{val:>4.2f}%')
             
     def rotate(self, val):
         self.setOriginPt() 
-        if self.pixItem != None: self.pixItem.setRotation(val)   
+        if self.pixItem: self.pixItem.setRotation(val)   
         self.rotateValue.setText(f'{val:>4}')       
                  
     def setOriginPt(self):  
-        if self.pixItem != None:   
+        if self.pixItem:   
             b = self.pixItem.boundingRect()
             op = QPointF(b.width()/2, b.height()/2)
             self.pixItem.setTransformOriginPoint(op)
@@ -121,6 +121,11 @@ class DropShadow(QWidget):
         self.view = QGraphicsView(self)
         self.scene = QGraphicsScene()
         self.view.setScene(self.scene)
+
+        palette = self.palette()
+        palette.setColor(QPalette.ColorRole.Window, QColor(230,230,230))
+        self.setPalette(palette)
+        self.setAutoFillBackground(True)
 
         ctr = QGuiApplication.primaryScreen().availableGeometry().center()
         x = int(((ctr.x() * 2 ) - Width)/2)
@@ -257,15 +262,30 @@ class DropShadow(QWidget):
     def setButtons(self): 
         self.buttonGroup = QLabel()
         self.buttonGroup.setFixedSize(385,50)
+       
+        style = """
+            QPushButton { 
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                            stop:0 #e0e0e0, stop:1 #ffffff);
+                color: black;
+                font-size: 12px;
+                border: 1px solid rgb(125, 125, 125);
+                border-radius: 3px;
+                padding: 3px;
+            }
+        """
         
         filesBtn = QPushButton("Files")      
         filesBtn.clicked.connect(self.openFiles)
-        
+        filesBtn.setStyleSheet(style)
+   
         clearBtn = QPushButton("Clear")
         clearBtn.clicked.connect(self.clearScene)
+        clearBtn.setStyleSheet(style)
         
         quitBtn = QPushButton("Quit")
         quitBtn.clicked.connect(self.close)
+        quitBtn.setStyleSheet(style)
         
         hbox = QHBoxLayout(self)
         hbox.addWidget(filesBtn)

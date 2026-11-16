@@ -253,19 +253,48 @@ class Sliders: ## and buttons
             "background-color: rgb(220,220,220);\n"
             "border: 1px solid rgb(125,125,125);\n"
             "}")
-         
-        filesBtn  = QPushButton("Files")      
+        
+        style = """
+            QPushButton {  
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                            stop:0 #e0e0e0, stop:1 #ffffff);
+                color: black;
+                font-size: 12px;
+                border: 1px solid rgb(125, 125, 125);
+                border-radius: 3px;
+                padding: 2px;
+            }
+        """
+
+        filesBtn  = QPushButton("Files")   
+        filesBtn.setStyleSheet(style)   
+
         alignBtn = QPushButton("Align")
+        alignBtn.setStyleSheet(style) 
+          
         newBtn   = QPushButton('Guides') 
+        newBtn.setStyleSheet(style)   
         
         self.filter8Btn = QPushButton('Filter 8')
+        self.filter8Btn.setStyleSheet(style)  
+         
         self.filter9Btn = QPushButton('Filter 9') 
+        self.filter9Btn.setStyleSheet(style)  
+         
         self.filter10Btn = QPushButton('Filter 10') 
+        self.filter10Btn.setStyleSheet(style)   
         
-        delBtn   = QPushButton('Delete Blended')     
+        delBtn   = QPushButton('Delete Blended')  
+        delBtn.setStyleSheet(style) 
+             
         saveBtn  = QPushButton('Save')
+        saveBtn.setStyleSheet(style)   
+        
         clearBtn = QPushButton("Clear")
+        clearBtn.setStyleSheet(style)  
+         
         quitBtn  = QPushButton("Quit")
+        quitBtn.setStyleSheet(style)   
         
         filesBtn.clicked.connect(self.works.openFiles)
         alignBtn.clicked.connect(self.parent.align)

@@ -2,11 +2,12 @@
 import os
 import cv2
 import numpy as np
-import time
+
+from pathlib            import Path
 
 from PyQt6.QtCore       import QPointF, Qt , QRect, QPoint, QSize
 from PyQt6.QtGui        import QColor, QImage, QPixmap, QPainter, QPainterPath, QPolygonF
-from PyQt6.QtWidgets    import QGraphicsPixmapItem, QFileDialog, QWidget
+from PyQt6.QtWidgets    import QGraphicsPixmapItem, QFileDialog
                                
 from spriteMakerPoints  import Fixed, msgbox
 from spriteMakerHelp    import SpriteHelp
@@ -19,7 +20,7 @@ ViewW, ViewH = 720, 720
     functions that save sprites and related files are in the 
      SaveTxy Class in Points. '''
 ### --------------------------------------------------------   
-class Works(QWidget):  
+class Works:  
 ### --------------------------------------------------------
     def __init__(self, spriteMaker):
         super().__init__()
@@ -27,6 +28,8 @@ class Works(QWidget):
         self.spriteMaker = spriteMaker
         self.scene       = spriteMaker.scene
         self.view        = spriteMaker.view
+                   
+        self.qtstring = 'PyQt6'  ## updated by scripts to reflect framework
                    
         self.init()
          
@@ -43,7 +46,7 @@ class Works(QWidget):
 ### --------------------------------------------------------         
     def addPixitem(self, file):  ## inital open - scene cleared each new image file                                          
         img = QImage(file)     
-        self.spriteMaker.file = file
+        self.spriteMaker.fileName = file
         
         if img.width() > Fixed or img.height() > Fixed:  ## size it to fit       
             img = img.scaled(Fixed-50, Fixed-50,  
@@ -64,7 +67,7 @@ class Works(QWidget):
         self.scene.addItem(self.spriteMaker.pixItem)
         
         self.spriteMaker.outlineSet = False
-        self.spriteMaker.enableSliders(True)
+        self.spriteMaker.buttonsSliders.enableSliders(True)
         
 ### -------------------------------------------------------- 
     def background(self):  ## preview selection by changing background
@@ -80,7 +83,7 @@ class Works(QWidget):
         p.fill(QColor(128,128,128,255)) if self.mode == 0 else \
             p.fill(QColor('transparent'))
  
-        if self.bkg != None:
+        if self.bkg: 
             self.scene.removeItem(self.bkg)                         
         self.bkg = QGraphicsPixmapItem()     
         self.bkg.setPixmap(p)
@@ -102,28 +105,36 @@ class Works(QWidget):
         else:
             self.spriteMaker.removePointItems()
             self.spriteMaker.deleteOutline()
-            self.editingOn = False           
-    
+            self.editingOn = False   
+            self.spriteMaker.loupe.closeLoupe()
+                    
     def openHelpMenu(self):
-        if self.spriteMaker.helpFlag:
+        if self.spriteMaker.helpMenu:
             self.closeHelpMenu()
-            self.spriteMaker.helpMenu == None
-        else:
+            self.spriteMaker.helpMenu = None
+        else:  
             self.spriteMaker.helpMenu = SpriteHelp(self.spriteMaker)
-            self.spriteMaker.helpFlag = True
-  
+    
     def closeHelpMenu(self):
-        if self.spriteMaker.helpMenu != None: 
+        if self.spriteMaker.helpMenu: 
             self.spriteMaker.helpMenu.tableClose()
             self.spriteMaker.helpMenu.close()
-            self.spriteMaker.helpFlag = False
-                               
+                       
+    def aye(self):   
+        path = Path.cwd()
+        if self.spriteMaker.fileName == '':
+            paths = f'/{path.parent.name}/{path.name}'
+        else:
+            path = Path(self.spriteMaker.fileName).parts[-3:]
+            paths = '/'+ path[0] +'/'+ path[1] +'/'+ path[2]
+        msgbox(f'{self.qtstring}\n{paths}')  
+        
 ### -------------------------------------------------------- 
     def addSprite(self, img):  ## from which it's saved                     
         height, width, ch = img.shape
         bytesPerLine = ch * width        
         img = QImage(img.data, width, height, bytesPerLine, QImage.Format.Format_ARGB32)  
-        if self.sprite != None:
+        if self.sprite:
             self.scene.removeItem(self.sprite)
         self.sprite = QGraphicsPixmapItem()     
         self.sprite.setPixmap(QPixmap.fromImage(img))    
@@ -206,13 +217,15 @@ class Works(QWidget):
         pixItem.setPixmap(self.pixGrab)     
         pixItem.setFlag(QGraphicsPixmapItem.GraphicsItemFlag.ItemIsMovable, False)
         pixItem.setZValue(-100)  ## bottom layer  
-        if self.spriteMaker.pixItem != None:
+        if self.spriteMaker.pixItem:
             self.scene.removeItem(self.spriteMaker.pixItem)        
         ## replace the original with a same size copy 
         self.spriteMaker.pixItem = pixItem  
         self.scene.addItem(self.spriteMaker.pixItem)
         self.imgCopy = self.pixGrab.toImage()  ## view.grab returns a pixItem
-                  
+        file = self.spriteMaker.fileName[:-4] + "-copy.png"                   
+        msgbox( 'Use ' + os.path.basename(file) + " If Saved to Edit", 5)
+               
 ### --------------------------------------------------------
     def openFiles(self):  ## open non "-copy" files     
         Q = QFileDialog()
@@ -223,6 +236,7 @@ class Works(QWidget):
             if '-copy' not in file.lower():
                 self.spriteMaker.loupe.addFrame()  ## always if not 'copy'
                 self.addPixitem(file)
+                self.spriteMaker.buttonsSliders.updSetBtn()
             else:
                 if not self.openCopy(file):  ## from txy directory     
                     msgbox( f'openTxy: Error reading pts in {os.path.basename(file)}', 5)
@@ -230,7 +244,7 @@ class Works(QWidget):
      
     def openCopy(self, file):  ## only if '-copy' in file name          
         img = QImage(file) 
-        self.spriteMaker.file = file
+        self.spriteMaker.fileName = file
                 
         img = img.scaled(Fixed, Fixed, 
             Qt.AspectRatioMode.IgnoreAspectRatio, 
@@ -269,8 +283,8 @@ class Works(QWidget):
         self.spriteMaker.outlineSet = False 
         self.spriteMaker.outline = None 
         
-        self.spriteMaker.resetSliders() 
-        self.spriteMaker.sliders.setEnabled(False)
+        self.spriteMaker.buttonsSliders.resetSliders() 
+        self.spriteMaker.buttonsSliders.enableSliders(False)
         
         self.editingOn = True 
         self.mode = 0

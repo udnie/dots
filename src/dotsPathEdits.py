@@ -65,8 +65,9 @@ class PathEdits(QWidget):
         self.pathMaker.newPath = None
         self.pathMaker.npts = 0
         self.pathMaker.pts.clear()
-        self.editBtn('ClosePath')
+        self.editBtn('ClosePath')  ## widget
         self.pathWorks.closeWidget()
+        self.canvas.btnPathMaker.setText("'N' to Close")
  
     def closeNewPath(self):  ## applies only to adding a path
         if self.pathMaker.addingNewPath:  ## note
@@ -159,6 +160,7 @@ class PathEdits(QWidget):
                 self.addPointItems()
                 self.pathWorks.turnBlue()
                 self.newLasso()   
+                self.canvas.btnPathMaker.setText("'E' to End")
             else:
                 self.editPointsOff()
 

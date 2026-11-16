@@ -1,25 +1,41 @@
 
 import sys
-import time
 
 from PyQt6.QtCore       import Qt, QPointF, QEvent
-from PyQt6.QtGui        import QColor, QGuiApplication, QPen, QPainterPath, QCursor                             
-from PyQt6.QtWidgets    import QSlider, QWidget, QApplication, QGraphicsView, QGroupBox, \
-                               QGraphicsScene, QLabel, QGraphicsPathItem, QGraphicsEllipseItem, \
-                               QSlider, QHBoxLayout,  QVBoxLayout, QPushButton 
+from PyQt6.QtGui        import QColor, QGuiApplication, QPen, QPainterPath, QCursor, QPalette                        
+from PyQt6.QtWidgets    import QWidget, QApplication, QGraphicsView, QGraphicsScene, \
+                                QGraphicsPathItem, QHBoxLayout,  QVBoxLayout
                        
 from spriteMakerWorks       import Works
 from spriteMakerLoupe       import Loupe, ViewW, ViewH
 from spriteMakerPoints      import PointItem, SaveTxy, getColorStr, distance, constrainXY
+from spriteMakerSliders     import ButtonsSliders
     
 Btns = 820
-Width, Height = 860, 835
-
+Width, Height = 860, 840
+  
+STYLE = """
+    QPushButton { 
+        background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                    stop:0 #e0e0e0, stop:1 #ffffff);
+        color: black;
+        font-size: 12px;
+        border: 1px solid rgb(125, 125, 125);
+        border-radius: 3px;
+        padding: 3px;
+    }
+"""
 ### ------------------- dotsSpriteMaker -------------------- 
-''' If you're planning to use a .png file for your sprite you'll 
-    need to save your output to some other file name otherwise 
-    it will be written over. Using a file with a .jpg extension 
-    won't have this problem.  '''  
+''' I've added '-sprite.png' following the file name to the sprite 
+    file to prevent overwriting the original when saving it and its 
+    outline - especially if the original file is a .png file. 
+    There are now three files:
+        fileName + '-copy.png' which is the basis of the sprite
+        fileName + '-sprite.png' as it's name suggests
+        fileName + '.txy' - the point data
+    After the first save and to make more edits later load the 
+    '-copy.png' file which will load the '.txy' file to continue.
+'''      
 ### --------------------------------------------------------                                                                                                                                                                                                                                                                       
 class SpriteMaker(QWidget):  
 ### --------------------------------------------------------        
@@ -31,31 +47,29 @@ class SpriteMaker(QWidget):
          
 ### --------------------------------------------------------             
     def init(self):
-        self.file = ''
+        self.fileName = ''
         self.key = ''    
-
         self.pts  = []
-        self.npts = 0 
-        self.last = QPointF()
- 
-        self.outline = None 
+      
+        self.helpMenu = None
+        self.outline  = None 
         self.pixItem  = None
+        
+        self.btnStyle = None 
+        self.loupeWidget = None   
         self.pathColorDot = None
-          
+     
         self.outlineSet = False 
         self.slidersSet = False
         self.pathClosed = False
         
-        self.helpFlag  = False
-        self.helpMenu  = None
-       
-        self.color  = "lime"                  
+        self.color = "lime"  
+        self.last = QPointF() 
+         
+        self.npts = 0                 
         self.rotate = 0.0
         self.scale  = 1.0 
         
-        self.btnStyle = None 
-        self.loupeWidget = None
-                     
 ### --------------------- event filter ----------------------                
     def eventFilter(self, source, e):          
         if self.outlineSet:  ## used to draw outline      
@@ -77,32 +91,39 @@ class SpriteMaker(QWidget):
                         self.pts.append(pt)
                     self.updateOutline()     
                               
-        elif e.type() == QEvent.Type.MouseButtonDblClick and self.loupeWidget != None:
+        elif e.type() == QEvent.Type.MouseButtonDblClick and self.loupeWidget:
             self.loupe.closeLoupe()                       
         return QWidget.eventFilter(self, source, e)
     
     def mousePressEvent(self, e):  
         if e.button() == Qt.MouseButton.RightButton:
             if not self.outlineSet: 
-                self.works.closeHelpMenu() if self.helpFlag else \
-                    self.works.openHelpMenu() 
-        else:
-            self.works.closeHelpMenu()
+                self.works.openHelpMenu() 
         e.accept() 
 
 ### --------------------------------------------------------                                                             
     def keyPressEvent(self, e):
         key = e.key()  
+        mod = e.modifiers()   
+        
         if key in (Qt.Key.Key_X, Qt.Key.Key_Q, Qt.Key.Key_Escape):
             self.bye()   
+            
+        elif key == Qt.Key.Key_I and mod & Qt.KeyboardModifier.AltModifier:
+            self.works.aye()   
+            
         elif key in (Qt.Key.Key_Backspace, Qt.Key.Key_Delete): 
             self.setKey('del')  ## delete a point   
+            
         elif key == Qt.Key.Key_Alt:
             self.setKey('opt')  ## add a point  
+            
         elif key in (Qt.Key.Key_Space, Qt.Key.Key_Shift):  ## lock magnifier
             self.loupe.holdIt() 
+            
         elif key in (Qt.Key.Key_Up, Qt.Key.Key_Right):
             self.shared('last')
+            
         elif key in (Qt.Key.Key_Down, Qt.Key.Key_Left):
             self.shared('next')  
         else:
@@ -112,7 +133,7 @@ class SpriteMaker(QWidget):
                 return
             self.shared(key)
                   
-    def shared(self, key):  ## from helpMenu and keyboard
+    def shared(self, key):  ## from helpMenu and keyboard 
         match key:
             case 'X' |'Q': 
                 self.bye()   
@@ -129,7 +150,7 @@ class SpriteMaker(QWidget):
             case 'H':
                 self.works.openHelpMenu()
             case 'C':
-                self.clear()           
+                self.clear()              
             case 'delete':  ## can vary
                 self.setKey('del')  ## delete a point        
             case 'option':
@@ -137,10 +158,12 @@ class SpriteMaker(QWidget):
             case 'shift':  ## lock magnifier
                 self.loupe.holdIt()    
             case 'next' | 'last':
-                if self.loupeWidget != None:
+                if self.loupeWidget:
                     self.loupe.nextPoint(key) 
             case 'S':
                 self.saveTxy.saveSprite()
+            case _:
+                return
         
     def setKey(self, key): 
         self.key = key
@@ -164,30 +187,24 @@ class SpriteMaker(QWidget):
             self.updateOutline()
         elif distance(pt.x(), self.last.x(), pt.y(), self.last.y()) < 2.5:
             return
-   
-    def setPathColorDot(self):  ## set path color
-        if self.pathColorDot: self.scene.removeItem(dot)
-        dot = QGraphicsEllipseItem()
-        V = 15.0
-        dot.setBrush(QColor(self.color))      
-        dot.setRect(700, 700, V, V)  ## right hand corner
-        dot.setZValue(300)
-        self.scene.addItem(dot)
-                                                                               
+                                                                           
     def addOutLine(self):
         if self.pathClosed:
-            return
+            return        
         if len(self.pts) == 0 and self.slidersSet and not self.outlineSet:
             self.outlineSet = True
             self.setCursor(QCursor(Qt.CursorShape.CrossCursor))
-            self.setPathColorDot()      
-            self.addBtn.setStyleSheet('background-color: rgba(0,125,255,80);')
-            self.addBtn.setText("Close Outline")
+            self.buttonsSliders.setPathColorDot()      
+            self.buttonsSliders.addBtn.setStyleSheet('background-color: rgba(0,125,255,80)')
+            self.buttonsSliders.addBtn.setText("Close Outline")     
+        elif self.outlineSet and not self.pathClosed: 
+            self.closeOutLine()    
+            self.resetAddBtn()
             
-        elif self.outlineSet and not self.pathClosed:      
-            self.addBtn.setStyleSheet('background-color: rgba(220,220,220,220);')
-            self.closeOutLine()
-            self.addBtn.setText("Outline")
+    def resetAddBtn(self):
+        self.buttonsSliders.addBtn.setStyleSheet('background: qlineargradient(x1:0, y1:0, \
+                x2:0, y2:1, stop:0 #e0e0e0, stop:1 #ffffff)')
+        self.buttonsSliders.addBtn.setText("Outline")
             
     def closeOutLine(self):
         self.setCursor(QCursor(Qt.CursorShape.ArrowCursor))     
@@ -196,22 +213,14 @@ class SpriteMaker(QWidget):
         self.updateOutline()  ## close it         
         self.redrawPoints(True)  ## True - constrain XY at close
         self.works.editingOn = True     
-        self.addBtn.setEnabled(False)
+        self.buttonsSliders.addBtn.setEnabled(False)
         
-    def finalizePixmap(self):  ## the set button in sliders
-        if self.pixItem != None:
-            self.loupe.removeFrame()
-            self.works.replacePixitem() 
-            self.sliders.setEnabled(False)
-            self.slidersSet = True
-            self.addBtn.setEnabled(True)
-   
     def changePathColor(self):
         self.loupe.removeFrame()
         self.color = getColorStr()
-        self.setPathColorDot()
+        self.buttonsSliders.setPathColorDot()
         self.updateOutline()
-        if self.loupeWidget != None:
+        if self.loupeWidget:
             self.loupe.loupeit(self.loupe.idx)
             self.removePointItems()
             self.works.editingOn = False
@@ -225,10 +234,10 @@ class SpriteMaker(QWidget):
         self.outline.setPen(QPen(QColor(self.color), w, Qt.PenStyle.SolidLine))
         self.outline.setZValue(100) 
         self.scene.addItem(self.outline)
-        self.setPathColorDot()
+        self.buttonsSliders.setPathColorDot()
             
     def deleteOutline(self): 
-        if len(self.pts) > 0 and self.outline != None:
+        if len(self.pts) > 0 and self.outline:
             self.scene.removeItem(self.outline)
             self.outline = None
                            
@@ -259,60 +268,17 @@ class SpriteMaker(QWidget):
         for p in self.scene.items():
             if p.zValue() >= 200 and p.type == 'pt':  ## should only be points
                 self.scene.removeItem(p)
-                                                                                                                                                                                             
-### --------------------------------------------------------          
-    def setOrigin(self):  
-        if self.pixItem:
-            b = self.pixItem.boundingRect()
-            op = QPointF(b.width()/2, b.height()/2)
-            self.pixItem.setTransformOriginPoint(op)
-                       
-    def center(self):
-        x = (ViewW - self.pixItem.width())/2
-        y = (ViewH - self.pixItem.height())/2
-        self.pixItem.setPos(x, y)
-  
+                                                                                       
+### --------------------------------------------------------               
     def clear(self):
         self.scene.clear()
         self.init() 
         self.works.init()
         self.loupe.closeWidget()
         self.loupe.init()
-          
-### -------------------------------------------------------- 
-    def enableSliders(self, bool=False): 
-        self.rotationSlider.setValue(0)
-        self.scaleSlider.setValue(100)
-        self.sliders.setEnabled(bool)
-                  
-    def resetSliders(self):
-        self.rotationSlider.setValue(int(self.rotate))
-        self.scaleSlider.setValue(int(self.scale*100))  
-        
-    def setRotation(self, val):
-        self.setOrigin()
-        if val < 0:
-            val= 0
-        self.rotate = val
-        self.pixItem.setRotation(val)
-                                                      
-    def Rotation(self, val):
-        if self.pixItem != None:
-            op = (val)
-            self.setRotation(op)
-            self.rotationValue.setText(f"{op:.2f}") 
-     
-    def setScale(self, val):
-        self.setOrigin()
-        self.scale = val
-        self.pixItem.setScale(val)
-                                
-    def Scale(self, val):
-        if self.pixItem:
-            op = (val/100)
-            self.setScale(op)
-            self.scaleValue.setText(f"{op:.2f}") 
-
+        self.resetAddBtn()
+        self.setCursor(QCursor(Qt.CursorShape.ArrowCursor)) 
+  
     def bye(self):  
         QGuiApplication.restoreOverrideCursor() 
         self.works.closeHelpMenu()
@@ -325,6 +291,11 @@ class SpriteMaker(QWidget):
         self.scene = QGraphicsScene()
         self.view.setScene(self.scene)
                       
+        palette = self.palette()
+        palette.setColor(QPalette.ColorRole.Window, QColor(230,230,230))
+        self.setPalette(palette)
+        self.setAutoFillBackground(True)  
+                                     
         ctr = QGuiApplication.primaryScreen().availableGeometry().center()
         x = int(((ctr.x() * 2 ) - Width)/2)
         self.setGeometry(x, 200,Width,Height)
@@ -344,10 +315,12 @@ class SpriteMaker(QWidget):
                 
         self.works = Works(self)
         self.loupe = Loupe(self)
+        
         self.saveTxy = SaveTxy(self)
-       
-        self.buttons = self.setButtons()
-        self.sliders = self.setSliders()
+        self.buttonsSliders = ButtonsSliders(self)
+        
+        self.buttons = self.buttonsSliders.setButtons()
+        self.sliders = self.buttonsSliders.setSliders()
                         
         hbox = QHBoxLayout()            
         hbox.addWidget(self.view) 
@@ -362,135 +335,16 @@ class SpriteMaker(QWidget):
         self.view.viewport().installEventFilter(self)  
         self.view.viewport().setAttribute(Qt.WidgetAttribute.WA_AcceptTouchEvents, False)   
          
-        self.enableSliders()  ## default false
-        self.addBtn.setDisabled(True)   
+        self.buttonsSliders.enableSliders()  ## default false
+        self.buttonsSliders.addBtn.setDisabled(True)   
     
         self.setMouseTracking(True)
         self.grabKeyboard() 
-     
-### -------------------------------------------------------- 
-    def setSliders(self):
-        groupBox = QGroupBox()
-        groupBox.setFixedSize(80, ViewH+5)
-        groupBox.setAlignment(Qt.AlignmentFlag.AlignHCenter)
         
-        groupBox.setStyleSheet("QGroupBox {\n"
-            "background-color: rgb(220,220,220);\n"
-            "border: 1px solid rgb(125,125,125);\n"
-            "}")
-        
-        self.scaleValue = QLabel("1.00")
-        self.scaleSlider = QSlider(Qt.Orientation.Vertical,                   
-            minimum=50, maximum=250, singleStep=1, value=100)
-        self.scaleSlider.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.scaleSlider.setTickPosition(QSlider.TickPosition.TicksBothSides)
-        self.scaleSlider.setTickInterval(10)  
-        self.scaleSlider.setFixedSize(50,260)
-        self.scaleSlider.valueChanged.connect(self.Scale)
-        self.scaleSlider.setStyleSheet("QSlider {\n"
-            "background-color: rgb(240,240,240);\n"
-            "}")
-                  
-        self.rotationValue = QLabel("0")
-        self.rotationSlider = QSlider(Qt.Orientation.Vertical,                   
-            minimum=0, maximum=360, singleStep=1, value=0)
-        self.rotationSlider.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
-        self.rotationSlider.setTickPosition(QSlider.TickPosition.TicksBothSides)
-        self.rotationSlider.setTickInterval(45)  
-        self.rotationSlider.setFixedSize(50,260)
-        self.rotationSlider.valueChanged.connect(self.Rotation)
-        self.rotationSlider.setStyleSheet("QSlider {\n"
-            "background-color: rgb(240,240,240);\n"
-            "}")
-        
-        sbox = QVBoxLayout()  ## scale
-        sbox.addWidget(QLabel("Scale", alignment=Qt.AlignmentFlag.AlignCenter))
-        sbox.addWidget(self.scaleSlider)
-        sbox.addSpacing(15) 
-        sbox.addWidget(self.scaleValue, alignment=Qt.AlignmentFlag.AlignCenter| \
-            Qt.AlignmentFlag.AlignBottom) 
-         
-        rbox = QVBoxLayout()  ## rotation   
-        rbox.addWidget(QLabel("Rotation", alignment=Qt.AlignmentFlag.AlignCenter))                  
-        rbox.addWidget(self.rotationSlider)
-        rbox.addSpacing(15) 
-        rbox.addWidget(self.rotationValue, alignment=Qt.AlignmentFlag.AlignCenter| \
-            Qt.AlignmentFlag.AlignBottom) 
-        
-        self.setBtn = QPushButton("Set")      
-        self.setBtn.clicked.connect(self.finalizePixmap)
-        
-        vbox = QVBoxLayout()  
-        vbox.addLayout(sbox)
-        vbox.addSpacing(20) 
-        vbox.addLayout(rbox)
-        vbox.addSpacing(10) 
-        vbox.addWidget(self.setBtn)
-        
-        groupBox.setLayout(vbox)
-        
-        return groupBox
-                                                                                  
-### --------------------------------------------------------    
-    def setButtons(self): 
-        self.buttonGroup = QLabel()
-        self.buttonGroup.setFixedSize(Btns,55)
-        
-        self.buttonGroup.setStyleSheet("QLabel {\n"
-            "background-color: rgb(230,230,230);\n"
-            "border: 1px solid rgb(125,125,125);\n"
-            "}")
-            
-        self.setStyleSheet("QPushButton { min-width: 10px; }")
-            
-        filesBtn = QPushButton("Files")      
-        filesBtn.clicked.connect(self.works.openFiles)
-                
-        self.addBtn = QPushButton("Outline")
-        self.addBtn.clicked.connect(self.addOutLine)
-  
-        changeBtn = QPushButton("Path Color")
-        changeBtn.clicked.connect(self.changePathColor)
-
-        backgroundsBtn = QPushButton("Background")
-        backgroundsBtn.clicked.connect(self.works.background)
-
-        editBtn = QPushButton("Edit")
-        editBtn.clicked.connect(self.works.edit)
-        
-        helpBtn = QPushButton("Help")
-        helpBtn.clicked.connect(self.works.openHelpMenu)
-        
-        clearBtn = QPushButton("Clear")
-        clearBtn.clicked.connect(self.clear)
-         
-        saveBtn = QPushButton("Save")
-        saveBtn.clicked.connect(self.saveTxy.saveSprite)
-    
-        quitBtn= QPushButton("Quit")
-        quitBtn.clicked.connect(self.bye)
-        
-        hbox = QHBoxLayout(self)
-        
-        hbox.addWidget(filesBtn)
-        hbox.addWidget(self.addBtn)
-        hbox.addWidget(changeBtn)
-        hbox.addWidget(backgroundsBtn)
-        hbox.addWidget(helpBtn)
-        hbox.addWidget(editBtn)
-        hbox.addWidget(clearBtn)   
-        hbox.addWidget(saveBtn)
-        hbox.addWidget(quitBtn)
-            
-        self.buttonGroup.setLayout(hbox)
-        
-        self.btnStyle = helpBtn.styleSheet() ## works
-   
-        return self.buttonGroup
-              
 ### -------------------------------------------------------- 
 if __name__ == '__main__':
     app = QApplication(sys.argv) 
+    app.setStyleSheet(STYLE)  ## for buttons
     boo = SpriteMaker()
     sys.exit(app.exec())
 

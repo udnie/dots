@@ -17,14 +17,13 @@ from dotsBkgScrollWidget    import ScrollWidget
 BkgSharedKeys = ('B','E','F','H','M','T','U','del','tag','shift','enter','return', 'down', 'up') 
 
 ### ---------------------- dotsBkgItem ---------------------                   
-''' Background Class - there can be more than one background in a scene '''
+''' The Background Class: There can be more than one background in a scene.
+    Runing more than 5 scrolling backgrounds in a scene using PyQt5 may lead
+    to an unwanted shaking movement while scrolling.  See the entry for 
+    October 9, 2026 in Changes.md for more detail. There's a video url there 
+    as well. '''
 ### --------------------------------------------------------
-''' The screenrates are in the screenrates.dict in the play directory
-    and demorates are in the demo directory as demorates.dict.
-    See 'Rates and Background Widget Controls' in Start Here
-    for details and BkgScrollWrks for examples. '''
-### --------------------------------------------------------
-class BkgItem(QGraphicsPixmapItem):  ## background
+class BkgItem(QGraphicsPixmapItem):  ## a background
 ### --------------------------------------------------------
     def __init__(self, fileName, parent, z=common['bkgZ'], copy=None):
         super().__init__()

@@ -283,7 +283,7 @@ class SkyNet(QWidget):
     def mousePressEvent(self, e):  ## doesn't work in qt5
         if e.button() == Qt.MouseButton.RightButton:
             self.parent.shared('H')
-        e.accept() 
+            e.accept() 
         
     def mouseReleaseEvent(self, e): 
         self.parent.setFocus() 

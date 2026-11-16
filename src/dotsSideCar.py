@@ -56,7 +56,7 @@ class SideCar:
                                                                                      
 ### --------------------------------------------------------         
     def addVideo(self, fileName, src='', loops=False):  ## plays if 'dnd'  
-        if  self.canvas.videoPlayer != None:
+        if self.canvas.videoPlayer:
             self.videoOff()
              
         if src == 'dnd' and self.canvas.control == '':
@@ -77,20 +77,19 @@ class SideCar:
         QTimer.singleShot(300, self.canvas.videoPlayer.setBackDrop) 
     
     def looper(self):
-        if self.canvas.videoPlayer != None:  
+        if self.canvas.videoPlayer:  
             if not self.canvas.videoPlayer.loopSet:   
                 self.canvas.videoPlayer.loopSet = True
                 self.canvas.btnLoop.setText('LoopOn')
             else:
                 self.canvas.videoPlayer.loopSet = False
                 self.canvas.btnLoop.setText('Loop')
-                self.canvas.btnStop.setEnabled(True)
                 self.canvas.videoPlayer.stopVideo()
                 if self.canvas.control != '':   ## animation running
                     self.canvas.showbiz.showtime.stop()
                                                                                                          
     def videoOff(self):  ## also called from storyboard in clear()
-        if  self.canvas.videoPlayer == None:
+        if not self.canvas.videoPlayer:
             return 
         self.canvas.videoPlayer.loopSet = False
         self.canvas.videoPlayer.stopVideo()  ## very process intensive
@@ -123,7 +122,7 @@ class SideCar:
                 del itm
             elif itm.zValue() > -50:
                 break  
-        if self.canvas.videoPlayer != None:
+        if self.canvas.videoPlayer:
             self.canvas.videoPlayer.backdrp = None
    
 ### --------------------------------------------------------      
@@ -141,7 +140,7 @@ class SideCar:
         
     def toggleOutlines(self):  ## runs from O as in Ohio
         for pix in self.scene.items():
-            if pix.type == 'pix' and pix.shadowMaker != None and \
+            if pix.type == 'pix' and pix.shadowMaker and \
                 pix.shadowMaker.isActive:
                     pix.shadowMaker.works.toggleOutline()  ## where it happens
                                   
@@ -196,13 +195,13 @@ class SideCar:
                                                          
     def hideOutlines(self):  ## runs from showRunner and ShowTime
         for pix in self.scene.items():
-            if pix.type == 'pix'and pix.shadowMaker != None and \
+            if pix.type == 'pix'and pix.shadowMaker and \
                 pix.shadowMaker.isActive:
                     pix.shadowMaker.works.hideOutline()
          
     def showOutlines(self):  ## runs showRunner
         for pix in self.scene.items():
-            if pix.type == 'pix' and pix.shadowMaker != None and \
+            if pix.type == 'pix' and pix.shadowMaker and \
                 pix.shadowMaker.isActive:
                     pix.shadowMaker.works.showOutline()
                                   

@@ -175,7 +175,7 @@ class Guides:
   
 ### --------------------------------------------------------
     def addGuides(self): 
-        if self.parent.blended != None:
+        if self.parent.blended:
             save = self.parent.newSlice
             self.deleteGuides()  
             

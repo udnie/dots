@@ -4,12 +4,13 @@ import os
 
 import cv2
 
+''' pygame wasn't running in python 3.14 qt the time ''' 
 # import pygame as pg
 # from   pygame.constants import HIDDEN
 
 from PyQt6.QtCore       import Qt, QPointF, QTimer
 from PyQt6.QtGui        import QColor, QImage, QPixmap, QPolygonF, QPen, \
-                               QGuiApplication
+                               QGuiApplication, QPalette
 from PyQt6.QtWidgets    import QWidget, QApplication, QGraphicsView, QMessageBox, \
                                QGraphicsScene, QGraphicsPixmapItem, QLabel, \
                                QHBoxLayout,  QVBoxLayout, QPushButton, \
@@ -66,7 +67,7 @@ class Outline(QWidget):
   
 ### --------------------------------------------------------        
     def addPixmap(self):  ## the scene is cleared each new image file  
-        if self.file == None:
+        if not self.file:
             return                          
         img = QImage(self.file)                 
                 
@@ -103,7 +104,7 @@ class Outline(QWidget):
         self.scene.addItem(self.poly)
         
     def removeOutline(self):
-        if self.poly != None: 
+        if self.poly: 
             try: 
                 self.scene.removeItem(self.poly)
             except:
@@ -111,13 +112,13 @@ class Outline(QWidget):
         self.poly = None
          
     def displayOutline(self, type="pts"):  ## save if type in ('path', 'svg') pts = points
-        if self.img == None or self.file == None:
+        if not self.img or not self.file:
             return    
         if pts := makeOutline(self.file, self.img.boundingRect(), type, MaxPts, self.switch):
             self.addOutLine(pts)
          
     def switchPointSource(self):
-        if self.img != None:
+        if self.img:
             self.addPixmap()
             self.displayOutline() 
         else:
@@ -156,7 +157,12 @@ class Outline(QWidget):
         self.view = QGraphicsView(self)
         self.scene = QGraphicsScene()
         self.view.setScene(self.scene)
-                       
+        
+        palette = self.palette()
+        palette.setColor(QPalette.ColorRole.Window, QColor(230,230,230))
+        self.setPalette(palette)
+        self.setAutoFillBackground(True)
+        
         self.setFixedSize(Width,Height)     
         self.scene.setSceneRect(0,0,ViewW-2,ViewH-2) 
         
@@ -194,26 +200,45 @@ class Outline(QWidget):
         self.buttonGroup = QLabel()
         self.buttonGroup.setFixedSize(ViewW+5, 50)
         
+        style = """
+            QPushButton { 
+                background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+                            stop:0 #e0e0e0, stop:1 #ffffff);
+                color: black;
+                font-size: 12px;
+                border: 1px solid rgb(125, 125, 125);
+                border-radius: 3px;
+                padding: 3px;
+            }
+        """
+   
         filesBtn = QPushButton("Files")      
         filesBtn.clicked.connect(self.openFiles)
+        filesBtn.setStyleSheet(style)
         
         polyBtn = QPushButton("Points")      
         polyBtn.clicked.connect(lambda: self.displayOutline("pts"))
+        polyBtn.setStyleSheet(style)
         
         pathBtn = QPushButton("SavePath")      
         pathBtn.clicked.connect(lambda: self.displayOutline("path"))
+        pathBtn.setStyleSheet(style)
         
         svgBtn = QPushButton("SaveSVG")      
         svgBtn.clicked.connect(lambda: self.displayOutline("svg"))
+        svgBtn.setStyleSheet(style)
         
         self.switchBtn = QPushButton(self.switch)      
         self.switchBtn.clicked.connect(self.switchPointSource)
+        self.switchBtn.setStyleSheet(style)
     
         clearBtn = QPushButton("Clear")
         clearBtn.clicked.connect(self.clearScene)
+        clearBtn.setStyleSheet(style)
     
         quitBtn = QPushButton("Quit")
         quitBtn.clicked.connect(self.close)
+        quitBtn.setStyleSheet(style)
         
         hbox = QHBoxLayout(self)
         hbox.addWidget(filesBtn)
@@ -255,7 +280,7 @@ def makeOutline(file, b, type, max, switch):
     elif switch == 'pygame':
         pts = getPgPoints(file, b) ## this uses pygame and doesn't run in python 3.14 
 
-    if pts == None:
+    if not pts:
         msgbox('Error makeOutline: Reading Image File')
         return None
 
@@ -277,9 +302,7 @@ def makeOutline(file, b, type, max, switch):
     else:
         if pts := savePoints(file, type, b, tmp):
             msgbox( f'OutLine: {os.path.basename(file)} saved')  
-        else:
-            msgbox( f'OutLine: {os.path.basename(file)} not saved')    
-
+  
 ### -------------------------------------------------------- 
 def getPgPoints(file, b):  ## pygame version -   
     try:

@@ -1,6 +1,7 @@
 
 from PyQt6.QtCore       import Qt, QTimer
 from PyQt6.QtGui        import QKeySequence
+from PyQt6.QtWidgets    import QAbstractItemView
 
 from dotsSideGig        import getVuCtr
 from dotsTableModel     import TableWidgetSetUp, QC, QL, QH, SD
@@ -60,7 +61,8 @@ class StoryHelp2:
         self.switch = switch
 
         self.table = TableWidgetSetUp(65, 210, len(storyKeys)+5)
-        self.table.itemClicked.connect(self.clicked)    
+        self.table.itemClicked.connect(self.clicked)  
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)   
     
         width, height = 282, 516
         self.table.setFixedSize(width, height)
@@ -123,6 +125,7 @@ class PathHelp2:
 
         self.table = TableWidgetSetUp(50, 200, len(pathKeys)+6, 0, 28)
         self.table.itemClicked.connect(self.clicked)    
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers) 
     
         width, height = 256, 538
         self.table.setFixedSize(width, height)

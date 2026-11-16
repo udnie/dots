@@ -176,15 +176,14 @@ class Filters:
         return blended
 
 ### --------------------------------------------------------
-    ''' A throwaway filter - creates a blurred background using the
-        edgesSlider or add your own filter - you can use all three
-        sliders.
+    ''' A throwaway filter - creates a blurred 'bokek effect' background using the
+        edgesSlider. Add your own filter - you can use all three sliders.
     '''
 ### --------------------------------------------------------
     def Filter10(self, image):
         self.sliders.filter10Btn.setText("Filter 10 On") 
       
-        k = self.parent.edgesValue if self.parent.edgesValue > 2 else 2
+        k = self.parent.edgesValue if self.parent.edgesValue > 2 else 2  ## bokeh from a google prompt.
         kernel_size =  k // 2
         
         brightness_threshold = 255  ## keeps it from bleaching out

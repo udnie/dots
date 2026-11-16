@@ -108,6 +108,7 @@ class ControlView(QGraphicsView):
     def keyPressEvent(self, e):
         key = e.key() 
         mod = e.modifiers()     
+        
         self.sendIt(key, mod)
         
     def sendIt(self, key, mod):
@@ -147,7 +148,7 @@ class ControlView(QGraphicsView):
 ### --------------------------------------------------------                                                        
     ## keys with modifiers
 ### -------------------------------------------------------- 
-        elif key in (Qt.Key.Key_B, Qt.Key.Key_D, Qt.Key.Key_H, Qt.Key.Key_L):
+        elif key in (Qt.Key.Key_B, Qt.Key.Key_D, Qt.Key.Key_H, Qt.Key.Key_L, Qt.Key.Key_I):
            
             if key == Qt.Key.Key_B:
                 if not self.canvas.pathMakerOn:
@@ -162,7 +163,10 @@ class ControlView(QGraphicsView):
                                                             
                     else:
                         self.sideCar2.bkgStuff()
-                                                            
+             
+            elif key == Qt.Key.Key_I and mod & Qt.KeyboardModifier.AltModifier:
+                self.sideCar2.aye()
+                                                  
             elif key == Qt.Key.Key_D:    ## delete selected pts in pathmaker
                  self.setKey('delPts') if mod & Qt.KeyboardModifier.ShiftModifier and self.canvas.pathMakerOn \
                     else self.setKey('D')

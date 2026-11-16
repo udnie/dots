@@ -3,6 +3,7 @@ from functools          import partial
 
 from PyQt6.QtCore       import QTimer
 from PyQt6.QtGui        import QKeySequence
+from PyQt6.QtWidgets    import QAbstractItemView
 
 from dotsSideGig        import *
 from dotsTableModel     import TableWidgetSetUp, QL, QC, QH
@@ -81,7 +82,9 @@ class PixHelp:
         self.switch = switch
                       
         self.table = TableWidgetSetUp(60, 180, len(pixKeys)+6)
+        
         self.table.itemClicked.connect(self.clicked)    
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers) 
     
         width, height = 247, 606
         self.table.setFixedSize(width, height)
@@ -154,7 +157,9 @@ class BkgHelp:
         self.switch = switch 
 
         self.table = TableWidgetSetUp(65, 200, len(bkgHelpKeys)+4)
+        
         self.table.itemClicked.connect(self.clicked)    
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers) 
     
         width, height = 271, 576
         
@@ -218,7 +223,9 @@ class ShadowHelp:
         self.switch = switch 
                             
         self.table = TableWidgetSetUp(50, 165, len(SharedKeys)+3)
+        
         self.table.itemClicked.connect(self.clicked)   
+        self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers) 
  
         width, height = 221, 366
         self.table.setFixedSize(width, height)

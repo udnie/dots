@@ -102,7 +102,7 @@ class Loupe:
  
 ### -------------------------------------------------------- 
     def loupeit(self, idx):  ## moves the loupe by a point
-        if self.spriteMaker.loupeWidget != None:
+        if self.spriteMaker.loupeWidget:
             self.removeRect()  ## leave widget up - also toggle for rect
         else:
             self.spriteMaker.loupeWidget = LoupeWidget(self.spriteMaker)
@@ -115,7 +115,7 @@ class Loupe:
         if not self.hold:
             self.spriteMaker.loupeWidget.view.centerOn(QPointF(self.x, self.y))
             self.rect = self.addRect(self.x, self.y) 
-            if self.rect != None:
+            if self.rect:
                 self.scene.addItem(self.rect)              
         self.markPoint()
         self.scene.update()
@@ -141,7 +141,7 @@ class Loupe:
                                                 
 ### --------------------------------------------------------
     def addRect(self, x, y): 
-        if self.rect != None: 
+        if self.rect: 
             self.scene.removeItem(self.rect)
             self.rect = None
      
@@ -168,7 +168,7 @@ class Loupe:
         return rect
     
     def removeRect(self): 
-        if not self.hold and self.rect != None:
+        if not self.hold and self.rect:
             try:
                 self.scene.removeItem(self.rect)
                 self.rect = None
@@ -184,17 +184,17 @@ class Loupe:
         self.scene.addItem(self.frame)
         
     def removeFrame(self):
-        if self.frame != None:
+        if self.frame:
             self.scene.removeItem(self.frame)
             self.frame = None
         
 ### --------------------------------------------------------     
     def holdIt(self):
-        if self.spriteMaker.loupeWidget != None:
+        if self.spriteMaker.loupeWidget:
             if not self.hold:
                 self.hold = True
                 try:
-                    if self.rect != None:
+                    if self.rect:
                         self.scene.removeItem(self.rect)
                         self.rect = None
                 except:
@@ -218,7 +218,7 @@ class Loupe:
         self.closeWidget()
         
     def closeWidget(self):
-        if self.spriteMaker.loupeWidget != None:
+        if self.spriteMaker.loupeWidget:
             p = self.spriteMaker.loupeWidget.pos()
             self.lastX = p.x()
             self.lastY = p.y()

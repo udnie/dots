@@ -312,6 +312,7 @@ class PathWorks:
         self.pathMaker.poly = None
            
     def turnGreen(self):
+        self.canvas.btnPathMaker.setText('PathMaker')
         self.canvas.btnPathMaker.setStyleSheet(
             'background-color: rgba(115,252,214,125);\n'
             'border:  1px solid white; \n'

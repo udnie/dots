@@ -15,7 +15,7 @@ from dotsShared         import common, paths, pathcolors, TextItem
 ### --------------------------------------------------------
 class MsgBox:  ## always use getCtr for setting point
 ### --------------------------------------------------------
-    def __init__(self, text, pause=3, pt=None):
+    def __init__(self, text, pause=7, pt=None):
         super().__init__()
                  
         self.msg = QMessageBox()     
@@ -29,6 +29,7 @@ class MsgBox:  ## always use getCtr for setting point
         
         self.msg.setIconPixmap(pixmap)
         self.msg.setText('\n' + text)
+        self.msg.setStyleSheet('background-color: rgb(250,250,250);')
         
         if isinstance(pause, int):
             self.timeOut = pause
