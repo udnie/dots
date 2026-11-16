@@ -8,7 +8,7 @@ Before all else I'd like to thank those individuals who were kind enough to awar
 
  
 ---
-**November 15 20226**  
+**November 15 2026**  
 Got a new Mac along with it **MacOS Golden Gate** which seems not to like the manner in which  **PyQt6** handles the background color of widgets and other  properties such as slider ticks.  I made changes where I could to add back what was left out and decided while at it to make the buttons less flat.
 
 Some bug fixes, redistributing code and my continuing effort to replace **'if something !=' None'** with **'if something'**  and **'if something == None'** with **'if not something'**.
