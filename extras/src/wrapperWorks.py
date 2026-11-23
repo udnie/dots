@@ -33,7 +33,7 @@ class Works:
             self.parent.guides.addGuides()  ## a reminder
             file_dialog = QFileDialog()       
             str = self.strwrp(self.parent.fileName)
-            file, _ = file_dialog.getSaveFileName(self.parent, "Save Image", str)
+            file, _ = file_dialog.getSaveFileName(self.parent, "Saving Image", str)
             if file:
                 self.parent.save = True
                 self.parent.wrapIt(file)

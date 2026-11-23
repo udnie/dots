@@ -2,7 +2,7 @@
 import os
 import math
 
-from PyQt6.QtCore       import QTimer, QRect, QPointF, QPoint, QPropertyAnimation
+from PyQt6.QtCore       import QTimer, QPointF, QPoint, QPropertyAnimation
 from PyQt6.QtGui        import QPainterPath, QColor
 
 from dotsAnimation      import Node 
@@ -148,7 +148,7 @@ class PathWorks:
             int(self.widget.WidgetW), int(self.widget.WidgetH))
         if self.pathMaker.addingNewPath:
             self.pathMaker.edits.editBtn('ClosePath')
-        if self.pathMaker.openPathFile != None:
+        if self.pathMaker.openPathFile:
             self.widget.label.setText(self.pathMaker.openPathFile)
         self.pathMaker.editingPts = False
         self.pathMaker.edits.deleteLasso()
@@ -166,16 +166,16 @@ class PathWorks:
         self.pathMaker.pathChooserOff()
         self.pathHelp = PathHelp(self, self.canvas)
         self.canvas.offMenuClick = self.pathHelp
-
+        
     def closeMenu(self):
         self.canvas.showbiz.helpButtons.closeMenus('path') 
-        if self.pathMaker.pathHelpMenu2 != None:
+        if self.pathMaker.pathHelpMenu2:
             self.pathMaker.pathHelpMenu2.closeMenu()
             self.pathMaker.pathHelpMenu2 = None   
             self.canvas.offMenuClick = None
         if self.pathMaker.pathChooserSet:
             self.pathMaker.pathChooserOff()
-            
+        
     def closeWidget(self):
         try:
             self.widget.close()
@@ -307,7 +307,7 @@ class PathWorks:
             self.pathMaker.addPath()
 
     def removePoly(self):
-        if self.pathMaker.poly != None:
+        if self.pathMaker.poly:
             self.scene.removeItem(self.pathMaker.poly)
         self.pathMaker.poly = None
            

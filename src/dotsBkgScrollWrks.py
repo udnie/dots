@@ -8,8 +8,6 @@ from PyQt6.QtGui        import QCursor
 from dotsShared         import common, paths                          
 from dotsSideGig        import tagBkg, MsgBox
 
-''' Settings for scrolling Backgrounds, Tracker and scrolling functions 
-    '''
 
 BackUp = {  ## original settings in case you need to reset
     'ShowTime':   4,
@@ -17,6 +15,10 @@ BackUp = {  ## original settings in case you need to reset
     'OffSet':   105,
 }
 
+### --------------------------------------------------------
+''' Settings for scrolling Backgrounds, Tracker and scrolling 
+    functions 
+    '''
 ### ------------------ dotsBkgScrollWrks -------------------      
 class BkgScrollWrks: 
 ### --------------------------------------------------------
@@ -49,6 +51,7 @@ class BkgScrollWrks:
         try:
             with open(paths['playPath'] +  "settings.json", 'w') as fp:  
                 json.dump(self.settings, fp)
+            MsgBox('settings file updated', 5)
         except:
             MsgBox('Error writing settings file', 5)
             return
@@ -106,7 +109,7 @@ class BkgScrollWrks:
 
 ### --------------------------------------------------------                     
     def setWidthHeight(self, img):     
-        if img == None:
+        if not img:
             return   
         img = img.scaledToHeight(common['ViewH'], Qt.TransformationMode.SmoothTransformation) 
         if img.width() > (common['ViewW'] + 10):  ## isScrollable doesn't work here
@@ -123,7 +126,7 @@ class BkgScrollWrks:
         img = None
               
     def setVertical(self, img):  
-        if img == None:
+        if not img:
             return
         try:
             img = img.scaledToWidth(common['ViewW'], Qt.TransformationMode.SmoothTransformation)
@@ -150,7 +153,7 @@ class BkgScrollWrks:
             self.bkgMaker.lockBkg(self.bkgItem) if not self.bkgItem.locked else \
                 self.bkgMaker.unlockBkg(self.bkgItem)  
                 
-            if self.bkgMaker.widget != None:     
+            if self.bkgMaker.widget:     
                 p = self.canvas.mapFromGlobal(QCursor.pos())  
                 tagBkg(self.bkgItem, QPoint(int(p.x())+200,int(p.y())+50))
                 QTimer.singleShot(3000, self.canvas.mapper.clearTagGroup)

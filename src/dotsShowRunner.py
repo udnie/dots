@@ -53,7 +53,7 @@ class ShowRunner:
             self.showtime.run()  ## not a demo
                      
     def makeTableView(self, dlist, src=''):  ## called if missing files     
-        if self.showbiz.tableView != None:
+        if self.showbiz.tableView:
             self.showbiz.tableView.bye()                      
         self.showbiz.tableView = TableView(self, dlist, src)  ## show it
                                                             
@@ -69,7 +69,7 @@ class ShowRunner:
     def loadPlay(self, src=''):  ## scr='table' launch play file viewer
         if self.canvas.pathMakerOn:  
             return    
-        elif self.canvas.videoPlayer != None:
+        elif self.canvas.videoPlayer:
             MsgBox('Delete the Video and Reload it as the Last Screen Item', 6)
             return 
         
@@ -201,7 +201,7 @@ class ShowRunner:
         loop  = asyncio.new_event_loop() 
         
         for pix in self.scene.items():  ## thanks to a dev community post - it took some work to find a useful example
-            if pix.type == 'pix' and pix.shadowMaker != None and pix.shadow != None:
+            if pix.type == 'pix' and pix.shadowMaker and pix.shadow:
                     pix.fileName = paths['spritePath'] + pix.fileName      
                     tasks.append(loop.create_task(pix.shadowMaker.restoreShadow()))        
         if len(tasks) > 0:

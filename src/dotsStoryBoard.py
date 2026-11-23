@@ -242,7 +242,7 @@ class StoryBoard(QWidget):
     def contextMenuEvent(self, e):  ## if sprites are selected and right-mouse click
         if len(self.scene.selectedItems()) > 0:  ## don't remove e
             if self.animeHelp:
-                self.animeHelp == None
+                self.animeHelp = None
             self.animeHelp = AnimationHelp(self.canvas, QCursor.pos(), 'story')  
             self.animeHelp = self.animeHelp
         e.accept()

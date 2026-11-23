@@ -42,7 +42,7 @@ class PathEdits(QWidget):
                          
                 elif e.type() == QEvent.Type.MouseButtonRelease:
                     self.finalizeSelections(e.pos())
-               
+                      
         return QWidget.eventFilter(self, source, e)    
      
 ### ---------------------- new path ------------------------  
@@ -67,7 +67,7 @@ class PathEdits(QWidget):
         self.pathMaker.pts.clear()
         self.editBtn('ClosePath')  ## widget
         self.pathWorks.closeWidget()
-        self.canvas.btnPathMaker.setText("'N' to Close")
+        self.canvas.btnPathMaker.setText("Close Path")
  
     def closeNewPath(self):  ## applies only to adding a path
         if self.pathMaker.addingNewPath:  ## note
@@ -160,7 +160,7 @@ class PathEdits(QWidget):
                 self.addPointItems()
                 self.pathWorks.turnBlue()
                 self.newLasso()   
-                self.canvas.btnPathMaker.setText("'E' to End")
+                self.canvas.btnPathMaker.setText("Edit Off")
             else:
                 self.editPointsOff()
 

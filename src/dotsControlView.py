@@ -68,7 +68,7 @@ class ControlView(QGraphicsView):
             ext = fileName[fileName.rfind('.'):].lower()
     
             if ext in ('.mov', '.mp4', '.caf', '.mp3', '.m4a', '.ogg', '.wav'):
-                if  self.canvas.videoPlayer != None:
+                if  self.canvas.videoPlayer:
                     self.canvas.videoPlayer.stopVideo()
                     time.sleep(.10)
                 self.canvas.sideCar.addVideo(fileName, "dnd")

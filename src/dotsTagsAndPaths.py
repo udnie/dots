@@ -55,7 +55,7 @@ class TagIt(TextItem):  ## called in pathItem, pathWays and this
         if color:
             self.color = QColor(color)
 
-        if zval != None and token != 'paths':
+        if zval and token != 'paths':
              tag = tag + ': ' + str(zval) if type(tag) == str and len(tag) > 0 \
                 else str(zval)
     
@@ -209,7 +209,7 @@ class TagsAndPaths: ## handles more than one request
             tag.setPos(x-50.0, y-10.0)  ## position it near cursor
             self.scene.addItem(tag)
         else:
-            if tag != None:
+            if tag:
                 tag.setPos(x,y)
                 self.mapper.tagGroup.addToGroup(tag)
         self.mapper.tagSet = True
@@ -246,7 +246,7 @@ class TagsAndPaths: ## handles more than one request
         ## don't add duplicate paths - causes performance issues
         if not tag in self.mapper.paths:
             path = self.addPainterPath(tag)
-            if path != None:
+            if path:
                 self.mapper.paths.append(tag)
             return 1
         else:
@@ -255,7 +255,7 @@ class TagsAndPaths: ## handles more than one request
     def addPainterPath(self, tag):
         color = getColorStr()
         path = pathLoader(tag)  ## return painter path  
-        if path == None:
+        if not path:
             return None   
         pathPt = path.pointAtPercent(0.0)  ## so its consistent
         ## use painter path

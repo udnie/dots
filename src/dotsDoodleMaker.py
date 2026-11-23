@@ -42,6 +42,7 @@ class DoodleMaker(QWidget): ## my file display of path files
         dif = e.globalPosition() - self.save         
         self.move(self.pos() + QPoint(int(dif.x()), int(dif.y())) )
         self.save = e.globalPosition()
+        e.accept()
         
 ### -------------------------------------------------------- 
     def addClose(self): 
@@ -161,7 +162,7 @@ class Doddle(QLabel):  ## small drawing of path file content with filename
                 self.pathMaker.addPath()
                 self.pathMaker.openPathFile = os.path.basename(self.file) 
                 self.pathMaker.pathChooserOff()        
-                if self.pathMaker.widget != None:
+                if self.pathMaker.widget:
                     self.pathMaker.widget.resetSliders()  
                           
         elif self.where == 'Path Menu':  ## from animation menu

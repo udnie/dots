@@ -61,7 +61,9 @@ class ShowBiz:
                     if self.canvas.control != '' or self.canvas.animationRunning:  ## something's running
                         return
                     else:
-                        self.showRunner.runThese()         
+                        self.showRunner.runThese()  
+                case _:
+                    return       
                  
 ### --------------------------------------------------------    
     ## animations running  'P', 'S', 'space'
@@ -75,6 +77,8 @@ class ShowBiz:
                         self.showtime.stop()                                                                                               
                     case 'space': ## pause/resume
                         self.sideCar.pause() 
+                    case _:
+                        return
                                                   
 ### --------------------------------------------------------    
     ## no animations running - from storyboard menu
@@ -115,10 +119,12 @@ class ShowBiz:
                             elif self.sideCar2.hasBackGrounds():
                                 self.sideCar2.sendPixKeys('U')  ## update Scrolling Backgrounds
                         case 'V':
-                            if self.canvas.videoPlayer != None:     ## delete video
+                            if self.canvas.videoPlayer:     ## delete video
                                 self.canvas.videoPlayer.ask2deleteVideo() 
                         case 'W':              
                             self.sideCar.clearWidgets() 
+                        case _:
+                            return
                             
 ### --------------------------------------------------------                      
     ## canvas single key commands - no screenitems
@@ -144,6 +150,8 @@ class ShowBiz:
                     case 'S':   
                         if self.demoAvailable: 
                             self.helpMenus.setMenu(key) ## displays screen menu in canvas
+                    case _:
+                        return
                  
 ### ---------------------- dotsShowBiz --------------------
 

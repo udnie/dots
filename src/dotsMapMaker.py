@@ -3,7 +3,6 @@ from PyQt6.QtCore    import Qt, QTimer, QSize, QRectF, QRect, QAbstractAnimation
 from PyQt6.QtGui     import QColor, QPen
 from PyQt6.QtWidgets import QGraphicsItem, QGraphicsPixmapItem
 
-from dotsShadow import Shadow
 from dotsShared         import common, ItemsGroup
 from dotsTagsAndPaths   import TagsAndPaths
 from dotsSideGig        import tagBkg

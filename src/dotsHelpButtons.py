@@ -54,7 +54,7 @@ storyKeys = {
     ## Frames and Flats Menu in frames and flats
     ## Matte Menu in bkgMatte    
     ## PathMaker Menu in pathWorks
-    ## StoryHelp2 in helpDesk    
+    ## StoryHelp2 and PathHelpMenu2 in helpDesk    
     ## Sprites, Background and Shadow Menus in helpMonkey
     ## Widgets for Pixitems, Backgrounds., in helpMaker 
 ### --------------------------------------------------------
@@ -101,6 +101,7 @@ class ButtonHelp:  ## includes pathMaker as well - see pathWorks
                 self.pathHelp = PathHelp(self, self.canvas)
                 self.canvas.offMenuClick = self.pathHelp
                 self.pathFlag = True
+                
         self.canvas.setFocus()
     
     def closeMenus(self,src=''):  ## used by showbiz not menus
@@ -114,7 +115,7 @@ class ButtonHelp:  ## includes pathMaker as well - see pathWorks
             self.canvas.offMenuClick = None
         else:  
             if src == 'path' or self.pathFlag:
-                if self.canvas.pathMaker.pathWorks.pathHelp != None:
+                if self.canvas.pathMaker.pathWorks.pathHelp:
                     self.canvas.pathMaker.pathWorks.pathHelp.closeMenu() 
                     self.canvas.offMenuClick = None
                     

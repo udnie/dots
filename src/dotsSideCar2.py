@@ -49,7 +49,7 @@ class SideCar2:
                 Q = QFileDialog()
                 Q.Option.DontUseNativeDialog
                 Q.setDirectory(paths['snapShot'])
-                f = Q.getSaveFileName(self.canvas, paths['snapShot'],
+                f = Q.getSaveFileName(self.canvas, 'Saving',
                     paths['snapShot'] + snap)
                 Q.accept()
                 
@@ -91,14 +91,14 @@ class SideCar2:
                 if bkg.type == 'bkg':
                     bkgtmp = bkg
                     break  
-            if bkgtmp == None: 
+            if not bkgtmp: 
                 return   
             bkg.setMirrored(bkg.flopped, switch)      
             x = int(common['ViewW']/2- bkg.width)  ## starts off screen - left
             bkg.setPos(x , 0)   
      
             akg = BkgItem(bkgtmp.fileName, self.canvas, common['bkgZ'], bkgtmp.imgFile)
-            if akg == None:  
+            if not akg:  
                 return      
              
             self.scene.addItem(akg)      
@@ -165,7 +165,7 @@ class SideCar2:
                   
     def setBackGround(self, fileName, direction, factor):  ## from bats and hats
         self.scroller = BkgItem(fileName, self.canvas)
-        if self.scroller.type == None: 
+        if not self.scroller.type: 
             return None
         
         self.scroller.direction = direction  
@@ -186,16 +186,16 @@ class SideCar2:
                    
         self.scene.addItem(self.scroller)    
                  
-### --------------------------------------------------------
+### -------------------------------------------------------
     def sendPixKeys(self, key):
-        if self.canvas.bkgMaker.trackerWidget != None and \
-            key in ('up', 'down'):  ## to trackers
-                self.canvas.bkgMaker.trackerWidget.setPixKeys(key) 
-                return
-            
-        elif self.canvas.bkgMaker.widget != None and key in ('up', 'down','right','left'):
+        if self.canvas.bkgMaker.trackerWidget and key in ('up', 'down'):  ## to trackers
+            self.canvas.bkgMaker.trackerWidget.setPixKeys(key) 
+            return
+        
+        elif self.canvas.bkgMaker.widget and key in ('up', 'down','right','left'):
             self.canvas.bkgMaker.widget.setKeys(key)  ## to bkgWidget
             return
+        
         ## update pixitems and bkgItems thru setPixKeys
         for itm in self.scene.items():  ## used with lasso to move selections
             if itm.type == 'pt' or itm.type == 'pix' and \
@@ -228,8 +228,7 @@ class SideCar2:
             k = 0
             for pix in self.scene.selectedItems():      
                 if pix.type == 'pix':  ## could be something else
-                    if pix.anime != None and \
-                        pix.anime.state() == QAbstractAnimation.State.Running:
+                    if pix.anime and pix.anime.state() == QAbstractAnimation.State.Running:
                         pix.anime.stop()  
                     pix.setSelected(False)
                     pix.deletePix()  ## deletes shadow as well 

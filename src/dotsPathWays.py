@@ -27,7 +27,7 @@ class PathWays:
     
 ### -------------------- path transforms -------------------
     def centerPath(self):
-        if self.pathMaker.pathSet and self.pathMaker.path != None:
+        if self.pathMaker.pathSet and self.pathMaker.path:
             p = self.pathMaker.path.sceneBoundingRect()
             w = (common['ViewW'] - p.width()) /2
             h = (common['ViewH'] - p.height()) / 2
@@ -40,7 +40,7 @@ class PathWays:
             self.editingPtsSet()  
         
     def flipPath(self):   
-        if self.pathMaker.path != None:      
+        if self.pathMaker.path:      
             p = self.pathMaker.path.sceneBoundingRect()
             max = p.y() + p.height()
             for i in range(len(self.pathMaker.pts)):
@@ -51,7 +51,7 @@ class PathWays:
             self.editingPtsSet()  
   
     def flopPath(self): 
-        if self.pathMaker.path != None: 
+        if self.pathMaker.path: 
             p = self.pathMaker.path.sceneBoundingRect()
             max = p.x() + p.width()
             for i in range(len(self.pathMaker.pts)):
@@ -154,7 +154,7 @@ class PathWays:
             Q = QFileDialog()
             Q.Option.DontUseNativeDialog
             Q.setDirectory(paths['paths'])
-            f = Q.getSaveFileName(self.canvas, paths['paths'],
+            f = Q.getSaveFileName(self.canvas, "Saving",
                 paths['paths'] + self.pathMaker.openPathFile,  
                 'Files(*.path)')  ## !!!!
             Q.accept()                                                  

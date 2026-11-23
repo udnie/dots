@@ -94,7 +94,7 @@ class PointItem(QGraphicsEllipseItem):
         else:  
             i = PathStr.index(self.ptStr)  ## move only 
             self.maker.corners[i] = QPointF(x,y)                  
-        
+   
     def topLeft(self, x, y):
         w, y1 = self.current(0,1)            
         self.maker.corners[0] = QPointF(x,y) 
@@ -136,14 +136,14 @@ class Works:  ## small functions that were in ShadowMaker
         self.maker.widget.rotateValue.setText(f'{self.maker.rotate:3}')
          
     def closeWidget(self):
-        if self.maker.widget != None:
+        if self.maker.widget:
             self.maker.widget.close()     
             self.maker.widget = None  
             if self.switch == 'on':
                 self.canvas.setKeys('N')
        
     def deleteShadow(self): 
-        if self.maker.shadow != None:
+        if self.maker.shadow:
             self.cleanUpShadow()
         self.maker.shadow = None
         self.maker.pixitem.shadow = None  ## using it throughout
@@ -155,7 +155,7 @@ class Works:  ## small functions that were in ShadowMaker
         self.removeShadow()
    
     def removeShadow(self):
-        if self.maker.shadow != None:
+        if self.maker.shadow:
             self.scene.removeItem(self.maker.shadow)
             self.maker.linked = False
             self.maker.shadow = None
@@ -185,17 +185,17 @@ class Works:  ## small functions that were in ShadowMaker
         self.scene.addItem(self.maker.outline)
         
     def toggleOutline(self):  ## called by sideCar thru toggleOutlines
-        if self.maker.outline != None:
+        if self.maker.outline:
             if self.maker.outline.isVisible():
                 self.hideOutline()
                 self.maker.dblclk = False
             elif not self.maker.outline.isVisible():
                 self.showOutline()
                 self.maker.dblclk = True
-        if self.maker.widget != None: self.closeWidget()
+        if self.maker.widget: self.closeWidget()
  
     def deleteOutline(self): 
-        if self.maker.outline != None:
+        if self.maker.outline:
             self.scene.removeItem(self.maker.outline)
         self.maker.outline = None
                       
@@ -210,12 +210,12 @@ class Works:  ## small functions that were in ShadowMaker
             p.hide() if hide else p.show()  
                               
     def hideOutline(self):
-        if self.maker.outline != None:
+        if self.maker.outline:
             self.maker.outline.hide()
             self.hidePoints()  ## default True  
       
     def showOutline(self):
-        if self.maker.outline != None:
+        if self.maker.outline:
             self.maker.outline.setVisible(True)
             self.maker.updatePath(self.maker.shadow.save)  ## a QPointF class attr.
             self.updateOutline()

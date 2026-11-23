@@ -30,7 +30,7 @@ class BkgWidget(QWidget):
         else:
             points = .05  
             
-        if self.bkgItem.rate > 12.45 and self.switch == '':
+        if self.bkgItem.rate > 12.00 and self.switch == '':
             if key in ('up'): 
                 self.setBkgRateValue(int((self.bkgItem.rate + points) *100))
             elif key in ('down'): 
@@ -53,6 +53,8 @@ class BkgWidget(QWidget):
         if self.switch != 'on':
             self.moveThis(e)
             e.accept()
+        else:
+            e.ignore()
         
     def mouseReleaseEvent(self, e):
         self.moveThis(e)
@@ -63,22 +65,26 @@ class BkgWidget(QWidget):
             dif = e.globalPosition() - self.save         
             self.move(self.pos() + QPoint(int(dif.x()), int(dif.y())) )
             self.save = e.globalPosition()
-            
+        else:
+            e.ignore()
+             
     def mouseDoubleClickEvent(self, e):
         if self.switch == '':
             self.bkgMaker.closeWidget()
             e.accept()
+        else:
+            e.ignore()
  
 ### --------------------------------------------------------                                             
     def setBkgRateValue(self, val): 
-        if self.bkgItem != None and self.bkgItem.type == 'bkg': 
+        if self.bkgItem and self.bkgItem.type == 'bkg': 
             self.bkgItem.rate = val/100  
             self.rateSlider.setValue(val)    
             self.rateValue.setText(f'{val/100:.2f}')   
             self.bkgScrollWrks.setTrackerRate(self.bkgItem)
                        
     def setBkgFactorValue(self, val):
-        if self.bkgItem != None and self.bkgItem.type == 'bkg':  
+        if self.bkgItem and self.bkgItem.type == 'bkg':  
             self.bkgItem.factor = val/100
             self.factorDial.setValue(val)
             self.factorValue.setText(f'{val/100:.2f}')
@@ -102,7 +108,7 @@ class BkgWidget(QWidget):
         self.setAccessibleName('widget')
     
         self.save = QPointF()
-        self.WidgetW, self.WidgetH = 360.0, 285.0
+        self.WidgetW, self.WidgetH = 355.0, 285.0
                   
         vbox = QVBoxLayout()  
           
@@ -138,7 +144,7 @@ class BkgWidget(QWidget):
             if self.switch == 'on':
                 self.move(x-425, y)
             elif self.switch == 'new':
-                self.move(x-515, y-130)
+                self.move(x-517, y-130)
             else:
                 self.move(x-400,y-150)
 
@@ -212,7 +218,7 @@ class BkgWidget(QWidget):
     def buttonGroup(self):
         groupBox = QGroupBox('BackGrounds   ')
         groupBox.setAlignment(Qt.AlignmentFlag.AlignCenter)  
-        groupBox.setFixedWidth(115)  
+        groupBox.setFixedWidth(110)  
         groupBox.setStyleSheet(
             'background: rgb(245, 245, 245);\n'
             'font-size: 14pt;\n'

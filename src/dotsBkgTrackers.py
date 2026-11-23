@@ -84,7 +84,7 @@ class Trackers(QWidget):
         self.tableWidget.setItem(dest, dcol, sitem1)    
                                 
     def bye(self):
-        if self.tableWidget != None:        
+        if self.tableWidget:        
             self.tableWidget.close()
             self.tableWidget = None 
             self.bkgMaker.bkgTrackers.closeTracker()
@@ -175,7 +175,7 @@ class BkgTrackers:
             self.bkgMaker.newTracker[fileName] = self.addNewTracker(bkg)  
             return True
         else:   
-            if self.bkgMaker.newTracker.get(fileName) == None:  ## no duplicate filenames
+            if not self.bkgMaker.newTracker.get(fileName):  ## no duplicate filenames
                 self.bkgMaker.newTracker[fileName] = self.addNewTracker(bkg)
                 return True
             else:   
@@ -192,7 +192,7 @@ class BkgTrackers:
                     time.sleep(.05)  
   
     def closeTracker(self):
-        if  self.bkgMaker.trackerWidget != None:
+        if  self.bkgMaker.trackerWidget:
             self.bkgMaker.trackerWidget.close()
             self.bkgMaker.trackerWidget = None 
                                          
@@ -206,7 +206,7 @@ class BkgTrackers:
     def delTracker(self, fileName):  
         if self.bkgMaker.newTracker.get(fileName):
             self.bkgMaker.newTracker.pop(fileName)
-            if self.bkgMaker.trackerWidget != None:
+            if self.bkgMaker.trackerWidget:
                 self.trackThis()
            
     def dumpTrackers(self):  ## used by bkgItem - 'B' in BkgHelp menu

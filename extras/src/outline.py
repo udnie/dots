@@ -36,9 +36,7 @@ class Outline(QWidget):
 ### --------------------------------------------------------
     def __init__(self):
         super(Outline, self).__init__()
-        
-        self.setWindowTitle("outline a transparent .png")
-        
+         
         self.setUI()
         self.show()   
        
@@ -154,6 +152,8 @@ class Outline(QWidget):
   
 ### --------------------------------------------------------   
     def setUI(self):
+        self.setWindowTitle("outline a transparent .png")
+        
         self.view = QGraphicsView(self)
         self.scene = QGraphicsScene()
         self.view.setScene(self.scene)
@@ -347,7 +347,7 @@ def savePoints(file, type, b, pts):
     elif type == "svg":  
         file = file[:-4] + ".svg"        
     Q = QFileDialog()
-    f = Q.getSaveFileName(None, "", file)
+    f = Q.getSaveFileName(None, "Saving", file)
     Q.accept()     
     if len(f[0]) == 0: 
         return

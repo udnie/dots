@@ -32,7 +32,7 @@ demoKeys = {
     ## Frames and Flats Menu in frames and flats
     ## Matte Menu in bkgMatte    
     ## PathMaker Menu in pathWorks
-    ## StoryHelp2 in helpDesk    
+    ## StoryHelp2 and PathHelpMenu2 in helpDesk   
     ## Sprites, Background and Shadow Menus in helpMonkey
     ## Widgets for Pixitems, Backgrounds., in helpMaker 
 ### --------------------------------------------------------    

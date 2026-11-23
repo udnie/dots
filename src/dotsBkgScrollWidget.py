@@ -34,17 +34,19 @@ class ScrollWidget(QWidget):
         if self.switch != 'on':
             self.moveThis(e)
             e.accept()
+        else:
+            e.ignore()
         
     def mouseReleaseEvent(self, e):
         self.moveThis(e)
         e.accept()
             
     def moveThis(self, e):
-        if self.switch != 'on':
+        if self.switch != 'new':
             dif = e.globalPosition() - self.save      
             self.move(self.pos() + QPoint(int(dif.x()), int(dif.y())) )
             self.save = e.globalPosition()
-            
+      
     def mouseDoubleClickEvent(self, e):
         switch = self.switch
         self.works.closeWidget(switch)
@@ -80,7 +82,7 @@ class ScrollWidget(QWidget):
         self.setAccessibleName('widget')
         
         self.save = QPointF()
-        self.WidgetW, self.WidgetH = 365.0, 270.0
+        self.WidgetW, self.WidgetH = 355.0, 245.0
                        
         vbox = QVBoxLayout()   
         label = QLabel('Scrolling Background Settings', alignment=Qt.AlignmentFlag.AlignHCenter)
@@ -112,7 +114,7 @@ class ScrollWidget(QWidget):
         if self.switch in ('all','on'):
             self.move(x-420,y-320)
         elif switch == 'new':
-            self.move(x+155, y-120)
+            self.move(x+160, y-120)
         else:
             self.move(int(x-self.WidgetW/2), int(y-self.WidgetH/2))
                
@@ -133,14 +135,14 @@ class ScrollWidget(QWidget):
             Qt.AlignmentFlag.AlignVCenter)
         self.ShowtimeValue.setFixedWidth(40)    
         self.ShowtimeLabel = QLabel('ShowTime:', alignment=Qt.AlignmentFlag.AlignVCenter)
-        self.ShowtimeLabel.setFixedWidth(70)  
+        self.ShowtimeLabel.setFixedWidth(65)  
         
         self.ShowtimeSlider = QSlider(Qt.Orientation.Horizontal)
         self.ShowtimeSlider.setMinimum(1)
         self.ShowtimeSlider.setMaximum(30)
         self.ShowtimeSlider.setSingleStep(1)
         self.ShowtimeSlider.setValue(1)
-        self.ShowtimeSlider.setFixedWidth(165)
+        self.ShowtimeSlider.setFixedWidth(155)
         self.ShowtimeSlider.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.ShowtimeSlider.setTickPosition(QSlider.TickPosition.TicksBothSides)
         self.ShowtimeSlider.setTickInterval(5)  
@@ -150,14 +152,14 @@ class ScrollWidget(QWidget):
             Qt.AlignmentFlag.AlignVCenter)
         self.RunwayValue.setFixedWidth(40)
         self.RunwayLabel = QLabel('RunWay:', alignment=Qt.AlignmentFlag.AlignVCenter)
-        self.RunwayLabel.setFixedWidth(70)  
+        self.RunwayLabel.setFixedWidth(65)  
         
         self.RunwaySlider = QSlider(Qt.Orientation.Horizontal)
         self.RunwaySlider.setMinimum(1)
         self.RunwaySlider.setMaximum(200)
         self.RunwaySlider.setSingleStep(1)
         self.RunwaySlider.setValue(100)
-        self.RunwaySlider.setFixedWidth(165)
+        self.RunwaySlider.setFixedWidth(155)
         self.RunwaySlider.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.RunwaySlider.setTickPosition(QSlider.TickPosition.TicksBothSides)
         self.RunwaySlider.setTickInterval(10)  
@@ -167,14 +169,14 @@ class ScrollWidget(QWidget):
             Qt.AlignmentFlag.AlignVCenter)
         self.OffsetValue.setFixedWidth(40)
         self.OffsetLabel = QLabel('OffSet:', alignment=Qt.AlignmentFlag.AlignVCenter)
-        self.OffsetLabel.setFixedWidth(70)  
+        self.OffsetLabel.setFixedWidth(65)  
         
         self.OffsetSlider = QSlider(Qt.Orientation.Horizontal)
         self.OffsetSlider.setMinimum(100)
         self.OffsetSlider.setMaximum(200)
         self.OffsetSlider.setSingleStep(1)
         self.OffsetSlider.setValue(0)
-        self.OffsetSlider.setFixedWidth(165)
+        self.OffsetSlider.setFixedWidth(155)
         self.OffsetSlider.setFocusPolicy(Qt.FocusPolicy.StrongFocus)
         self.OffsetSlider.setTickPosition(QSlider.TickPosition.TicksBothSides)
         self.OffsetSlider.setTickInterval(10)  

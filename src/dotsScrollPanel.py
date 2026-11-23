@@ -98,12 +98,16 @@ class ImgLabel(QLabel):  ## makes sprite tiles (labels)
     def sizeHint(self):
         return self.minimumSizeHint()
     
-    def mousePressEvent(self, event):
+    def mousePressEvent(self, e):
         if self.canvas.key == 'del':
             self.scrollPanel.deleteImgLabel(self)
+            e.accept()
+        else:
+            e.ignore()
 
-    def mouseMoveEvent(self, event):     
+    def mouseMoveEvent(self, e):     
         self.StartDrag()
+        e.accept()
            
     def StartDrag(self):
         drag = QDrag(self)
@@ -253,11 +257,11 @@ class ScrollPanel(QWidget):
     def loadSprites(self):
         if not self.canvas.pathMakerOn: 
             sprites = sorted(self.spriteList())
-            if sprites == None: return
-            if sprites:
-                for s in sprites:
-                    self.addImageTile(s)
-                self.top()   
+            if not sprites: 
+                return
+            for s in sprites:
+                self.addImageTile(s)
+            self.top()   
             self.canvas.dots.statusBar.showMessage(f'Number of Sprites: {self.scrollCount}', 9000)
 
     def spriteList(self):

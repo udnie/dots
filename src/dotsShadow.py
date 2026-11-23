@@ -145,7 +145,7 @@ class Shadow(QGraphicsPixmapItem):  ## initPoints, initShadow, setPerspective
   ### --------------------------------------------------------                    
     def linkShadow(self):
         b = self.pos()
-        if self.maker.widget != None:
+        if self.maker.widget:
             self.maker.widget.linkBtn.setText('Link') 
         self.maker.linked = True         
         self.pixitem.offset = self.pos()-self.pixitem.pos()  ## may change
@@ -157,7 +157,7 @@ class Shadow(QGraphicsPixmapItem):  ## initPoints, initShadow, setPerspective
         # self.pixitem.setFlag(QGraphicsPixmapItem.GraphicsItemFlag.ItemDoesntPropagateOpacityToChildren, False)    
         self.maker.works.hideOutline()
         self.maker.hidden = True    
-        if self.maker.widget != None:
+        if self.maker.widget:
             self.maker.works.closeWidget()      
         self.save = b
                
@@ -174,7 +174,7 @@ class Shadow(QGraphicsPixmapItem):  ## initPoints, initShadow, setPerspective
         self.maker.updateShadow()  
         self.maker.addPoints() 
         self.maker.works.hideOutline()  ## was showOutline()
-        if self.maker.widget != None:
+        if self.maker.widget:
             self.maker.widget.linkBtn.setText('Link')  ## keep it open  
             self.maker.works.resetSliders() 
   

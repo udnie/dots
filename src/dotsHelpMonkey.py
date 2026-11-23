@@ -32,7 +32,7 @@ bkgHelpKeys = {
     ' H ':      'This Help Menu',
     ' M ':      'Matte',
     ' T ':      'Toggle Lock',
-    ' U ':      'Update Scrolling Backgrounds',
+    ' U ':      'Scrolling Background Settings',
     ' \\ ':     'Background Tag',
     'delete':   'delete from screen',  
     'enter':    'move to the front',
@@ -67,7 +67,7 @@ SharedKeys = ('H','T','/','del','tag','shift','enter','return', 'dblclk')
     ## Frames and Flats Menu in frames and flats
     ## Matte Menu in bkgMatte    
     ## PathMaker Menu in pathWorks
-    ## StoryHelp2 in helpDesk    
+    ## StoryHelp2 and PathHelpMenu2 in helpDesk    
     ## Sprites, Background and Shadow Menus in helpMonkey
     ## Widgets for Pixitems, Backgrounds., in helpMaker    
 ### --------------------------------------------------------     

@@ -131,6 +131,7 @@ class VideoPlayer(QMediaPlayer):
   
     def deleteVideo(self):
         name = os.path.basename(self.canvas.openPlayFile) 
+        fsize = 0
         if name != '':
             fsize = len(self.canvas.showbiz.showRunner.openPlay(self.canvas.openPlayFile))   
         if fsize == 1:  ## only one so delete it

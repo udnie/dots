@@ -137,7 +137,7 @@ class Works:  ## extends pixitem and pixwidget
         
 ### --------------------------------------------------------
     def closeWidget(self):
-        if self.pix.widget != None:
+        if self.pix.widget:
             self.pix.widget.close()
             self.pix.widget = None
               
@@ -163,7 +163,7 @@ class Works:  ## extends pixitem and pixwidget
         self.closeWidget()
         self.pix.setSelected(True)
         x, y = self.makeXY()   
-        if self.canvas.animeHelp != None:
+        if self.canvas.animeHelp:
             self.canvas.animeHelp = None
         self.canvas.animeHelp = AnimationHelp(self.pix, QPoint(x,y), 'pix')
         self.canvas.offMenuClick = self.canvas.animeHelp

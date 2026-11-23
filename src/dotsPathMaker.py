@@ -10,7 +10,7 @@ from dotsShared         import common, MoveKeys, PathsItem, Outline
 
 from dotsPathWays       import PathWays
 from dotsPathEdits      import PathEdits
-from dotsPathWorks      import PathWorks
+from dotsPathWorks      import PathWorks, PathHelp
 from dotsMapMaker       import MapMaker
 
 from dotsDoodleMaker    import DoodleMaker
@@ -189,20 +189,30 @@ class PathMaker(QWidget):
             ## add pathWidget - right mouse click
             if e.type() == QEvent.Type.MouseButtonPress:
                 if e.button() == Qt.MouseButton.RightButton:
-                    self.pathWorks.addWidget()
-                
-                elif e.button() == Qt.MouseButton.LeftButton and \
-                    self.canvas.offMenuClick != None:
+                    self.pathWorks.addWidget() if not self.pathWorks.widget \
+                        else self.pathWorks.closeWidget() 
+                        
+                elif e.button() == Qt.MouseButton.LeftButton:
+                    if self.canvas.offMenuClick:
                         self.canvas.offMenuClick.closeMenu() 
                         self.canvas.offMenuClick = None
-                
+                                    
         return QWidget.eventFilter(self, source, e)
 
 ### --------------------------------------------------------
-    def initPathMaker(self):  ## from docks button
+    def initPathMaker(self):  ## from docks button   
         if len(self.scene.items()) > 0 and not self.canvas.pathMakerOn:
             MsgBox('Clear Scene First to run PathMaker', 5)
             return
+        
+        if self.addingNewPath or self.editingPts:
+            if self.addingNewPath:
+                self.edits.closeNewPath() 
+            elif self.editingPts:
+                self.edits.editPointsOff()
+            self.pathWorks.turnGreen()
+            return
+        
         if self.canvas.pathMakerOn:
             self.pathMakerOff()
         else:
@@ -218,7 +228,7 @@ class PathMaker(QWidget):
         
         if self.canvas.animationRunning:  ## turns off video as well
             self.canvas.showbiz.showtime.stop('clear') 
-        elif self.canvas.videoPlayer != None:  ## make sure it's stopped
+        elif self.canvas.videoPlayer:  ## make sure it's stopped
             self.canvas.videoPlayer.stopVideo()
 
         self.editingPts = False
@@ -231,7 +241,7 @@ class PathMaker(QWidget):
         self.pathChooserOff() 
         self.scene.clear()
         self.initThis()
-        if self.pathWorks.widget != None: self.pathWorks.widget.label.setText('')
+        if self.pathWorks.widget: self.pathWorks.widget.label.setText('')
         self.dots.statusBar.showMessage(self.openPathFile)  ## it's empty, clears status bar
             
     def pathMakerOff(self):
@@ -289,7 +299,7 @@ class PathMaker(QWidget):
     def preCleanUp(self):
         self.mapper.clearMap()
         self.mapper.clearTagGroup() 
-        if self.chooser != None:
+        if self.chooser:
             self.chooser.close()
             self.chooser = None   
             self.pathChooserSet = False
@@ -301,7 +311,7 @@ class PathMaker(QWidget):
         if len(self.openPathFile) > 0:  ## statusBar
             self.dots.statusBar.showMessage(
                 f"{self.openPathFile} - Number of Points {len(self.pts)}")
-            if self.pathWorks.widget != None:
+            if self.pathWorks.widget:
                 self.pathWorks.widget.resetSliders()
                 file = os.path.basename(self.openPathFile)
                 self.pathWorks.widget.label.setText(file)
@@ -318,7 +328,7 @@ class PathMaker(QWidget):
     def removePath(self):       
         if self.pathSet:
             self.pathWays.removeWayPtTags()
-            if self.path != None:
+            if self.path:
                 self.scene.removeItem(self.path)
             self.pathSet = False
             self.path = None

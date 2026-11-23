@@ -1,8 +1,6 @@
 
-
 from PyQt6.QtWidgets    import QAbstractItemView
 
-from dotsBkgScrollWrks  import BkgScrollWrks
 from dotsSideGig        import *
 from dotsTableModel     import TableWidgetSetUp, QL, QC, QH
 
@@ -45,7 +43,7 @@ SpinDrift = QColor('#73fcd6')
     ## Frames and Flats Menu in frames and flats
     ## Matte Menu in bkgMatte    
     ## PathMaker Menu in pathWorks
-    ## StoryHelp2 in helpDesk    
+    ## StoryHelp2 and PathHelpMenu2 in helpDesk  
     ## Sprites, Background and Shadow Menus in helpMonkey
     ## Widgets for Pixitems, Backgrounds., in helpMaker 
 ### --------------------------------------------------------     
@@ -58,7 +56,9 @@ class HelpMaker:  ## the help menus
    
     def menuHelp(self):
         self.canvas.sideCar.clearWidgets()
-        self.canvas.bkgMaker.setBkgColor(SpinDrift)
+        self.canvas.bkgMaker.setBkgColor(SpinDrift) 
+         
+        if self.canvas.keysPanel.pathKeysSet: self.canvas.keysPanel.setStoryKeys()
         
         self.switchHelp = MainMenu(self.canvas)  ## throwaway - needs to instantiated
         self.canvas.openPlayFile = 'menu'  ## blocks helpbutton and 'H' and 'M' keys
@@ -142,10 +142,11 @@ class  MainMenu:
                 case 'path':
                     self.pathWidget = PathWidget(self.canvas, '', 'all')
                     self.pathHelp   = PathHelp(self, self.canvas, 30, 'all')   
-                    self.pathHelpMenu2  = PathHelp2(self.canvas, 365, 'all')  
+                    self.pathHelpMenu2  = PathHelp2(self.canvas, 365, 'all') 
+                    self.canvas.keysPanel.setPathKeys()
                                 
                 case 'back':
-                    bkg  = BkgWidget(self.canvas, -5, 'new')
+                    bkg  = BkgWidget(self.canvas, 0, 'new')  ## only used here
                     self.bkgHelp = BkgHelp(self.canvas, 0, 'on')
                     self.wid = ScrollWidget(self.canvas, 0, 'new') 
                                             
@@ -160,7 +161,9 @@ class  MainMenu:
                 case 'pix':  
                     self.pixWidget = PixWidget(self.canvas, 'all')
                     self.pixHelp   = PixHelp(self.canvas, 215, 'all')  
-                             
+                
+                case _:
+                    return            
         else:
             self.closeMenu()
             

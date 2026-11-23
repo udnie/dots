@@ -209,29 +209,7 @@ class TableModel(QAbstractTableModel):  ## used by tableMaker
       
 ### --------------------- dotsTableModel ------------------- 
  
-        
-        # print(typ.type, typ.len, list(typ.hdr)[:12]) 
-          
-        # s = f'{self.hdr}\t{rows}\t{rows + self.hdr}\t'
-        # t = f'{self.cols}\t{self.cols * (rows + self.hdr)}'  
-        # print(s + t)
-  
-        # atmp = list(tmp.items())[:2] 
-        # atmp.append(('x', pathStr))  ## for tableview display 
-        # atmp =  atmp + list(tmp.items())[3:]  ## glue it back together
-        # tmp  = dict(atmp)    
-  
-        #  f"({pt.x():.2f}, {pt.y():.2f})  %{pct:.2f}   {idx}"
-  
-  
-        ## for k in newlist: print(k['fileName'], k['z'])         
-        # dlist = sorted(dlist, key=lambda x: x['z'], reverse=True)  ## sort by 'z' val  
-  
-        #    if self.Lostfiles.hastmp:
-        #         if rows := self.Lostfiles.returnMissingFiles():
-        #             if src != 'table':
-        #                 dlist = rows
-        
-    
+
+       
         
                  

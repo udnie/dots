@@ -8,13 +8,17 @@ Before all else I'd like to thank those individuals who were kind enough to awar
 
  
 ---
+**November 22 2026**  
+A bunch of small edits and a few bug fixes.  Biggest change is to **PathMaker** - when adding or editing a new path or existing one you can now close the path or quit the edit by clicking on the highlighted button displaying **"Close Path"** or **"Edit Off"** - whichever best fits.
+
+
 **November 15 2026**  
 Got a new Mac along with it **MacOS Golden Gate** which seems not to like the manner in which  **PyQt6** handles the background color of widgets and other  properties such as slider ticks.  I made changes where I could to add back what was left out and decided while at it to make the buttons less flat.
 
 Some bug fixes, redistributing code and my continuing effort to replace **'if something !=' None'** with **'if something'**  and **'if something == None'** with **'if not something'**.
 
-The Loop/LoopOn button should now be in sync with the stop button, now enabled. Either will stop a video and an animation if running. In **SpriteMaker** the saved .png file name now includes **'-sprite'** as in **'fileName-sprite.png'** to prevent it from overwriting the original file if it's a .png.
-The docstring in **spriteMaker** should explain it.
+The **Loop/LoopOn** button should now be in sync with the stop button. Either will stop a video and an animation if running. In **SpriteMaker** the saved .png file name now includes **'-sprite'** as in **'fileName-sprite.png'** to prevent it from overwriting the original file if it's a .png.
+The docstring in **spriteMaker** should explain it. 
 
 ---
 **October 24 20226**  

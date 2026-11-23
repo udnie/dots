@@ -121,7 +121,7 @@ class PixItem(QGraphicsPixmapItem):
     @pyqtSlot(str)  ## updated by storyboard directly 
     def setPixKeys(self, key):  ## the decorator is suppose to get a better response
         self.key = key    
-        if self.canvas.bkgMaker.widget != None:  ## so the widget can use movekwys to set rates
+        if self.canvas.bkgMaker.widget:  ## so the widget can use movekwys to set rates
             return                               ## handled in bkgitem as well
         elif self.isHidden or self.isSelected():
             if not self.locked:
@@ -212,7 +212,7 @@ class PixItem(QGraphicsPixmapItem):
 
 ### --------------------------------------------------------
     def itemChange(self, change, value):  ## continue to updatePath when animated
-        if self.shadowMaker != None and self.shadowMaker.isActive and self.shadowMaker.linked:
+        if self.shadowMaker and self.shadowMaker.isActive and self.shadowMaker.linked:
             if change == QGraphicsPixmapItem.GraphicsItemChange.ItemScenePositionHasChanged: 
                 self.shadowMaker.shadow.setPos(self.pos()+ self.offset)      
         return super(QGraphicsPixmapItem, self).itemChange(change, value)
@@ -234,12 +234,12 @@ class PixItem(QGraphicsPixmapItem):
         # self.setLockBtnText()    ### testing - not needed for next widget
 
     def addShadow(self):  ## from pixwidget 
-        if self.shadowMaker != None and self.shadowMaker.isActive:
+        if self.shadowMaker and self.shadowMaker.isActive:
             if 'bat-pivot' in self.fileName:
                 self.works.closeWidget()
                 MsgBox("No Shadows for BatWings", 4)
                 return 
-            if self.shadowMaker.shadow == None and self.shadowMaker.isOpenCV:
+            if not self.shadowMaker.shadow and self.shadowMaker.isOpenCV:
                 self.shadowMaker.works.cleanUpShadow()
                 self.shadowMaker.init()  ## this holds much of the shadows state   
                 self.shadowMaker.addShadow(self.x, self.y, common["ViewW"],common["ViewH"])
@@ -274,7 +274,7 @@ class PixItem(QGraphicsPixmapItem):
         self.setTransformationMode(Qt.TransformationMode.SmoothTransformation)
      
     def setLockBtnText(self):
-        if self.widget != None:
+        if self.widget:
             self.widget.lockBtn.setText('Lock') if not self.locked else \
                 self.widget.lockBtn.setText('UnLock')    
         
@@ -287,7 +287,7 @@ class PixItem(QGraphicsPixmapItem):
         self.setFlag(QGraphicsPixmapItem.GraphicsItemFlag.ItemIsMovable, True) 
    
     def deletePix(self):
-        if self.shadowMaker != None and self.shadowMaker.isActive:
+        if self.shadowMaker and self.shadowMaker.isActive:
             self.shadowMaker.works.deleteShadow()
         self.works.closeWidget()
         self.anime 

@@ -177,7 +177,9 @@ class BkgWorks:
                 widget.leftBtn.setText('Vertical')   
                 widget.leftBtn.setStyleSheet(
                     'background-color: LIGHTGREY')
-                                                            
+            case _:
+                return                                    
+                                                        
 ### -------------------------------------------------------- 
     def spotColor(self, p):
         x, y = int(p.x()), int(p.y())                   

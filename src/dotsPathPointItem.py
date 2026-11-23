@@ -67,8 +67,10 @@ class PointItem(QGraphicsEllipseItem):
             p = self.rect()      
             if p.width() < V*1.5:  ## make it larger
                 self.setRect(QRectF(p.x(), p.y(), V*1.5, V*1.5))   
-        e.accept()
-
+            e.accept()
+        else:
+            e.ignore()
+            
     def hoverLeaveEvent(self, e):
         self.cleanUp()
         e.accept()
@@ -79,17 +81,20 @@ class PointItem(QGraphicsEllipseItem):
                 self.edits.deletePointItem(self.idx)   
             elif self.pathMaker.key == 'opt': 
                 self.edits.insertPointItem(self)            
-        e.accept() 
-        
+        e.accept()  ## catches all
+
     def mouseMoveEvent(self, e):
-        if self.pointTag: self.removePointTag()
+        if self.pointTag: 
+            self.removePointTag()
         if self.pathMaker.pathWays.tagCount() == 0:
             if self.pathMaker.editingPts:
                 self.dragCnt += 1
                 if self.dragCnt % 5 == 0:        
                     pos = self.mapToScene(e.pos())
                     self.moveIt(pos.x(), pos.y())                                    
-        e.accept()
+            e.accept()
+        else:
+            e.ignore()
            
     def mouseDoubleClickEvent(self, e):
         if self.idx not in self.selections:  ## adds if not selected

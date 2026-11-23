@@ -35,6 +35,8 @@ class PixWidget(QWidget):
         if self.switch != 'on':
             self.moveThis(e)
             e.accept()
+        else:
+            e.ignore()
         
     def mouseReleaseEvent(self, e):
         self.moveThis(e)
@@ -45,6 +47,9 @@ class PixWidget(QWidget):
             dif = e.globalPosition() - self.save      
             self.move(self.pos() + QPoint(int(dif.x()), int(dif.y())) )
             self.save = e.globalPosition()
+            e.accept()
+        else:
+            e.ignore()
             
     def mouseDoubleClickEvent(self, e):
         switch = self.switch
@@ -100,11 +105,11 @@ class PixWidget(QWidget):
         self.setAccessibleName('widget')
         
         self.save = QPointF()
-        self.WidgetW, self.WidgetH = 360.0, 285.0
+        self.WidgetW, self.WidgetH = 355.0, 285.0
                     
         hbox = QHBoxLayout()
         hbox.addWidget(self.sliderGroup(), Qt.AlignmentFlag.AlignBottom)
-        hbox.addSpacing(5) 
+        hbox.addSpacing(2) 
         hbox.addWidget(self.buttonGroup(), Qt.AlignmentFlag.AlignBottom)
         self.setLayout(hbox)
         

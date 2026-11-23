@@ -106,7 +106,7 @@ class ShowWorks:
         Q = QFileDialog()        
         Q.Option.DontUseNativeDialog    
         Q.setDirectory(paths['playPath'])
-        f = Q.getSaveFileName(self.canvas, paths['playPath'],  
+        f = Q.getSaveFileName(self.canvas, 'Saving',  
             self.canvas.openPlayFile, 'Files(*.play)')  ## otherwise it's really dumb
         Q.accept()
         if not f[0]: 

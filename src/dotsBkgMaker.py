@@ -74,7 +74,7 @@ class BkgMaker:
             self.mapper.removeMap()
 
         bkg = BkgItem(file, self.canvas)  ## the real deal
-        if bkg == None:
+        if not bkg:
             return
     
         bkg.setZValue(common['bkgZ'])  ## always on top              
@@ -110,7 +110,7 @@ class BkgMaker:
             self.updateZvals(self.flat)   ## update other bkg, frame zvalues 
     
     def saveFlat(self):  ## saves a color 'flat' file - from bkg save button
-        if self.flat != None and self.flat.type == 'flat':
+        if self.flat and self.flat.type == 'flat':
             if self.flat.zValue() == self.mapper.toFront():  ## top most screen item   
                 self.saveBkgColor()  
                 return  
@@ -120,7 +120,7 @@ class BkgMaker:
             Q = QFileDialog()
             Q.Option.DontUseNativeDialog
             Q.setDirectory(paths['bkgPath'])
-            f = Q.getSaveFileName(self.canvas, paths['bkgPath'],  
+            f = Q.getSaveFileName(self.canvas, "Saving",  
                 paths['bkgPath'] + 'tmp.bkg')  
             Q.accept()       
             if not f[0]: 
@@ -162,7 +162,7 @@ class BkgMaker:
         self.closeStoryHelp2()
         
     def closeStoryHelp2(self):
-        if self.storyHelp2 != None:
+        if self.storyHelp2:
             self.storyHelp2.closeMenu()
             self.storyHelp2 = None  
             self.canvas.offMenuClick = None
@@ -175,7 +175,7 @@ class BkgMaker:
             self.canvas.offMenuClick = None
                 
     def closeWidget(self):
-        if self.widget != None:
+        if self.widget:
             self.closeStoryHelp()
             self.closeStoryHelp2() 
             self.widget.close()
@@ -189,7 +189,7 @@ class BkgMaker:
                 
 ### --------------------------------------------------------
     def resetSliders(self, bkg):
-        if bkg != None and bkg.type == 'bkg':    
+        if bkg and bkg.type == 'bkg':    
     
             self.widget.factorDial.setValue(int(bkg.factor*100))
             self.widget.factorValue.setText(f'{bkg.factor:.2f}')
@@ -198,7 +198,7 @@ class BkgMaker:
             self.widget.rateValue.setText(f'{bkg.rate:.2f}')
                                                          
     def setLockBtnText(self, bkg):
-        if bkg == None:
+        if not bkg:
             return
         self.widget.lockBtn.setText('UnLocked') if not bkg.locked else \
             self.widget.lockBtn.setText('Locked')         

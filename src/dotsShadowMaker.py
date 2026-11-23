@@ -71,7 +71,7 @@ class ShadowMaker:
  
 ### --------------------------------------------------------
     def addShadow(self, w, h, viewW, viewH):  ## from scatch   
-        if self.shadow != None:
+        if self.shadow:
             return 
            
         if 'cv2' not in sys.modules:
@@ -117,7 +117,7 @@ class ShadowMaker:
                                                                                                                                                     
 ### --------------------------------------------------------                         
     async def restoreShadow(self):  ## reads from pixitem.shadow, a copy of the shadow data from the .play file
-        if self.pixitem.shadow == None:
+        if not self.pixitem.shadow:
             return
         
         for k in range(4):
@@ -161,7 +161,7 @@ class ShadowMaker:
 ### --------------------------------------------------------
     ## if rotated, scaled or points moved or loaded from a play file   
     def updateShadow(self, what=''):  ## if what != '' don't show outoutline
-        if self.corners != None and len(self.corners) == 0:
+        if self.corners and len(self.corners) == 0:
             return
                     
         cpy = self.flopCpy if self.flopped else self.cpy  ## called by shadow and pointitem
@@ -213,7 +213,7 @@ class ShadowMaker:
         self.widget.linkBtn.setText('Link') if not self.linked else \
             self.widget.linkBtn.setText('UnLink')
                
-        if self.corners != None and len(self.corners) > 0:       
+        if self.corners and len(self.corners) > 0:       
             p = self.shadow.sceneBoundingRect()     
                                            
             x, y = int(p.x()), int(p.y())  
@@ -269,7 +269,7 @@ class ShadowMaker:
         self.corners.append(QPointF(p.x(), p.y() + b.height()))
  
     def updatePath(self, val):  ## see shadow for ItemSendsScenePositionChanges 
-        if self.corners != None and len(self.corners) > 0:    
+        if self.corners and len(self.corners) > 0:    
             dif = val - self.shadow.save          
             for i in range(4):
                 self.corners[i] = self.corners[i] + dif
@@ -302,7 +302,7 @@ class ShadowMaker:
         self.alpha, self.scalor, self.rotate = .50, 1.0, 0
                          
     def toggleWidgetLink(self): 
-        if self.shadow != None:
+        if self.shadow:
             if not self.linked and self.widget.linkBtn.text() == 'Link': 
                 self.shadow.linkShadow()   
             elif self.linked and self.widget.linkBtn.text() == 'UnLink':

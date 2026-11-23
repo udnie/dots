@@ -20,16 +20,14 @@ from dotsShowWorks      import ShowWorks
 from dotsWings          import Wings
 
 backGrounds = {  ## scaled up as needed - 1280.jpg and bats_vert in demo directory
+     'SQH':  'montreaux.jpg', 
      '960':  'montreaux.jpg',               
     '1080':  'montreaux.jpg', 
     '1280':  'montreaux-1280.jpg',
-     'SQH':  'montreaux.jpg', 
     '108O':  'montreaux.jpg',      
     '1215':  'montreaux.jpg',  
     '1440':  'montreaux-1280.jpg',
-    '1296':  'montreaux.jpg',    
-    '1536':  'montreaux-1280.jpg',
-    
+
      'SQV':  'bats_800.jpg',   ## 1X1
      '800':  'bats_800.jpg',   ## 3X4
      '900':  'bats_900.jpg',   ## 2X3
@@ -171,7 +169,7 @@ class Hats:  ## hats and clothesline
         
         self.viewW, self.viewH = common['ViewW'],common['ViewH']      
         self.scroller = None
-        
+            
 ### --------------------------------------------------------      
     def makeHatsDemo(self, direction):  ## run scrolling background  
         if 'cv2' not in sys.modules:
@@ -199,10 +197,19 @@ class Hats:  ## hats and clothesline
     
         self.scroller.direction = direction  
         self.scroller.path = paths['demo']  
-        self.scroller.tag = 'scroller'
-        
+        self.scroller.tag = 'scroller'  
+         
         self.scroller.mirroring = False  
-        self.scroller.factor = 1.25
+        self.scroller.factor = 1.33  
+        
+        if common['Screen'] == 'SQH':
+            self.scroller.factor = 1.75
+            
+        elif common['Screen'] in ('1280','108O','1215', '1440'):
+            self.scroller.factor = .90
+                     
+        # elif common['Screen'] in ('1280','108O'):
+        #     self.scroller.factor = 1.15
         
         self.canvas.bkgMaker.bkgTrackers.addTracker(self.scroller)  
         self.scroller.bkgWorks.setDirection(self.scroller.direction)

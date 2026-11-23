@@ -1,7 +1,7 @@
 ## DotsQt  
 **DotsQt** provides a canvas for creating **photo-collages** that can be run as **2D animations** using **transparent .pngs** as **sprites/clip-art** - think **"Monty Python's Flying Circus"**. It comes with some basic animations and paths that can be attached to sprite screen objects plus functions to create and modify them, set backgrounds using photos, videos or flat color, emulate cast shadows, and run animations with multiple scrolling backgrounds and create them using **wrapper.py**, it's in **../extras**.
 
-As of **August 2026**, **Dots** is now running in **Python 3.14.7** along with **PyQt6 6.11.0**, **PyQt5 5.15.11**, **PySide6 6.11.2.** and  **opencv-python 4.12** on a **MacBookPro**, **arm64**. See **Start Here** for converting **Dots** from **PyQt6** to **PyQt5** or **PySide6**  - there are scripts for that. 
+As of **November 2026**, **Dots** is now running in **Python 3.14.7** along with **PyQt6 6.12.0**, **PyQt5 5.15.11**, **PySide6 6.11.2.** and  **opencv-python 4.12** on a **MacBookPro**, **arm64**, **"Golden Gate"**. See **Start Here** for converting **Dots** from **PyQt6** to **PyQt5** or **PySide6**  - there are scripts for that. 
 
 You'll need to install **opencv-python 4.12** or above to run shadows in **dots** or many of the apps in **extra/src**.  I've included some materials, sprites and dopey backgrounds to play with and to help get you started but it would be more informative and entertaining if you added your own.  There are demos to run and videos - you can find links to those in **Changes.md**. 
 

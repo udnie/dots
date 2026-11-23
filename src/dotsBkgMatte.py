@@ -65,7 +65,7 @@ class Matte(QWidget):  ## opens itself
         path.addRect(self.border+2, int(self.border*self.ratio)+2, \
             common['ViewW']-4, int(common['ViewH'])-2)  ## inner
   
-        if self.pix != None:  
+        if self.pix:  
             try: 
                 self.pix = self.img.scaled(viewW, viewH,
                     Qt.AspectRatioMode.IgnoreAspectRatio,
@@ -125,7 +125,7 @@ class Matte(QWidget):  ## opens itself
             self.shared(key)   
          
     def shared(self, key):  
-        if key != 'P' and self.pix != None:
+        if key != 'P' and self.pix:
             if key in SharedKeys:
                 self.pix = None           
         match key: 
@@ -139,18 +139,16 @@ class Matte(QWidget):  ## opens itself
             case 'G':     
                 self.brush = self.grey       
             case 'H': 
-                if not self.helpMenu:  
+                if not self.matteHelpMenu:  
                     self.matteHelpMenu = MatteHelp(self.canvas, self) 
-                    self.helpMenu = True 
                     self.canvas.offMenuClick = self.matteHelpMenu
-                elif self.helpMenu:   
+                elif self.matteHelpMenu: 
                     self.matteHelpMenu.closeMenu() 
-                    self.matteHelpMenu = None
-                    self.helpMenu = False                        
+                    self.matteHelpMenu = None                     
             case 'P':
-                if self.pix == None:    
+                if not self.pix:    
                     self.pix = self.img  ## something to initialize it       
-                elif self.pix != None: 
+                elif self.pix: 
                     self.pix = None
                     self.brush = self.lst[random.randint(0,2)]                     
             case 'R': 
@@ -198,7 +196,7 @@ class Matte(QWidget):  ## opens itself
         self.border = border
                     
     def bye(self):        
-        if self.helpMenu: 
+        if self.matteHelpMenu:  
             self.matteHelpMenu.closeMenu()
         self.releaseKeyboard()
         QTimer.singleShot(50, self.bkgItem.closeMatteWidget)   
@@ -249,8 +247,7 @@ class Matte(QWidget):  ## opens itself
         
         self.move(self.x, self.y)  ## 0,0 for canvas relative to actual screen format
         self.show()
-      
-        self.helpMenu = True      
+          
         self.matteHelpMenu = MatteHelp(self.canvas, self)
         self.canvas.offMenuClick = self.matteHelpMenu
  

@@ -76,7 +76,7 @@ class ShowFiles:
                  
         elif pix.type == 'bkg':  ## adding the rest of it
             pix = self.setBackGround(pix, tmp)  ## checking if a dupe 
-            if pix != None:
+            if pix:
                 self.scene.addItem(pix)     
                
                 if pix.tag == 'scroller':  ## replace transformPix.. action
@@ -87,7 +87,7 @@ class ShowFiles:
                                                           
         del tmp                                                                                            
         ## adds pix to the scene and performs any transforms - used by other classes
-        if pix != None and pix.type == 'pix': 
+        if pix and pix.type == 'pix': 
             self.canvas.sideCar.transFormPixItem(pix, pix.rotation, pix.scale, pix.alpha2)
         del pix
                  
@@ -241,7 +241,7 @@ class ShowFiles:
             'part':         pix.part,
         }   
         ## pix.shadowMaker maintains shadow data over shadow updates
-        if pix.shadowMaker != None and pix.shadowMaker.isActive and pix.shadowMaker.shadow != None: 
+        if pix.shadowMaker and pix.shadowMaker.isActive and pix.shadowMaker.shadow: 
             try:
                 shadow = {  
                     'alpha':    float(f'{pix.shadowMaker.alpha:.2f}'),
@@ -260,7 +260,7 @@ class ShowFiles:
             except Exception:
                 self.errorOnShadows = True  
         ## stored shadow data - copied back for future use
-        elif pix.shadow != None and len(pix.shadow) > 0: 
+        elif pix.shadow and len(pix.shadow) > 0: 
             tmp.update(pix.shadow) 
         return tmp
             

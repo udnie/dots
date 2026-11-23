@@ -173,7 +173,7 @@ class Snakes:
     
 ### -------------------------------------------------------- 
     def setSelection(self, what):  ## no right scrolling for snakes  
-        if self.scroller != None:
+        if self.scroller:
             self.scroller = BkgItem('snakes-43-wrp.jpg', self.canvas)
             
         elif what == 'left':
@@ -182,10 +182,16 @@ class Snakes:
             self.scroller.direction = 'left' 
             self.scroller.path = paths['demo']  
             self.scroller.tag = 'scroller'
-            
+              
             self.scroller.mirroring = False
-            self.scroller.factor = 1.333
+            self.scroller.factor = 1.33  
         
+            if common['Screen'] == 'SQH':
+                self.scroller.factor = 1.75
+                
+            elif common['Screen'] in ('1280','108O'):
+                self.scroller.factor = 1.15
+                
             self.canvas.bkgMaker.bkgTrackers.addTracker(self.scroller)
             self.scroller.bkgWorks.setDirection(self.scroller.direction)       
             self.scroller.anime = self.scroller.setScrollerPath(self.scroller, 'first')  ## the first background 

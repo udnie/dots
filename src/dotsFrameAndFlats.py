@@ -126,7 +126,7 @@ class Flat(QGraphicsPixmapItem):
             return
         
         elif e.button() == Qt.MouseButton.RightButton:
-            if self.canvas.openPlayFile != 'menu' and self.canvas.videoPlayer == None:
+            if self.canvas.openPlayFile != 'menu' and not self.canvas.videoPlayer:
                 self.openMenu()  
                 
         elif self.key in sharedKeys and not self.canvas.pathMakerOn: 
@@ -157,7 +157,9 @@ class Flat(QGraphicsPixmapItem):
                 if self.zValue() == common['bkgZ']:
                     return
                 self.canvas.bkgMaker.front(self)        
-                time.sleep(.10)       
+                time.sleep(.10)  
+            case _:
+                return     
          
     def setLock(self):
         self.locked = True     
@@ -255,6 +257,8 @@ class Frame(QGraphicsPixmapItem):
             case 'T':     
                 self.setLock() if not self.locked else self.setUnLock()
                 self.tagThis()
+            case _:
+                return
       
     def setLock(self):
         self.locked = True     

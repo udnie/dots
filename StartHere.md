@@ -1,15 +1,16 @@
 
-### *Last Update: 09/04/2026*
+### *Last Update: 11/22/2026*
 
 ## Read this first  
 
-There is only one codebase and it's written in **pyqt6**.  These scripts will make the necessary changes to convert the **pyqt6** code to either **pyqt5** or **pyside6** and provide any cleanup as well.
+There is only one codebase and it's written in **pyqt6**.  There are scripts to make the necessary changes that convert the **pyqt6** code to either **pyqt5** or **pyside6** and provide any cleanup as well.
 
-        script-qt6.py       Removes PyQt5 code and tokens from the two videoplayer files.
-        script-ps6.sh       See edits for PySide6
-        
-        script-qt5.py       Removes PyQt6 code and tokens, etc.., and other code changes
-        script-pyqt5.sh     See edit for PyQt5  
+        script-ps6.sh       Global edits for PySide6 - running this script also runs script-qt6.py
+        script-qt6.py       Removes PyQt5 code and tokens from the videoPlayer files plus edits specific to pyside6
+       
+        script-pyqt5.sh     Global edits for PyQt5 - running this script also runs script-qt5.py  
+        script-qt5.py       Removes PyQt6 code and tokens, etc.., and other code changes specific to pyqt5
+       
 
 
 The scripts need to be run in the **dots** source code directory if converting **dots** to something other than **pyqt6**. These scripts also run a same named set of scripts in the **dots/extras/src** directory which will do the same conversions on the **extras/src** files and can be run from  **extras/src** without needing to install **dots**.  A **unix/linux bash/zsh** shell is required to run the  **sed** commands in the **script-.sh** files in order to make the changes necessary to run either **pyQt5** or **pyside6**.  See **January 2025** and **November 30 2024**. 
@@ -17,6 +18,8 @@ The scripts need to be run in the **dots** source code directory if converting *
 If you only plan to use **pyQt6** running the python **script-qt6.py** file will clean up the no-longer needed tokens used for converting to other versions.
 
 <a id="top"></a>
+
+
 ##Table of Contents
 <ul>
   <li><a href="#help-and-stuff">Help and Stuff</a></li>
@@ -34,7 +37,7 @@ If you only plan to use **pyQt6** running the python **script-qt6.py** file will
   <li><a href="#types">Types</a></li>
   <li><a href="#history">A Brief History of Animation</a></li>
 </ul>
-        
+<br>
 
 ## <a id="help-and-stuff"></a>Help and Stuff
 **Dots** is primarily run using single key commands or from a help menu as there's little or no typing required except when entering file names. As of September 2024 I've added help menus that catalog the commands for each screen item, widget and screen plus a bit of extra stuff that would be good to know. The help menus for everything that gets a command in **dots** are accessible by selecting the help button menus in **Canvas, StoryBoard** and **PathMaker** - the three scenes that make up **dots**.  A **right mouse click** on a screen item will launch its widget.
@@ -43,7 +46,7 @@ The helpMenus and menuKeys for **videoPlayers** and **slideShow** are located in
 
 Once you have **dots** up and running - from the blank screen, that is **Canvas**, you can click on the help button to bring up its menu. From there you can click on the **Help Menus** entry or type **'M'** without the menu to bring up the **Help Menus** menu as well.  It's the easiest way to see what commands are available, where they are located and what they do.  From the same blank screen  entering **'D'** from the keyboard will display the **demo menu** or entering **'S'** will bring up the **screen menu** to select other formats and sizes.
 
-**Opencv-python**, **version 4.12** or newer, is required to add **shadows** to **sprites** in **dots** and run many of the apps in the **extras/src** directory.  There's a **Extras.md** file in the **extras** directory which identifies which apps make use of it.    
+**OpenCV-python**, **version 4.12** or newer, is required to add **shadows** to **sprites** in **dots** and run many of the apps in the **extras/src** directory.  There's a **Extras.md** file in the **extras** directory which identifies which apps make use of it.    
 
 <a href="#top">⬆ Return to Top</a>
   
@@ -55,7 +58,7 @@ I use **'screens'** to refer to both the screen format, number of pixels and rat
       
 
 ## <a id="video"></a>Video
-**PyQt5** now supports looping using the loop button - the **videoWidget** I was previously using has been removed. **PyQt5** also won't loop a video if there's an animation running with shadows.  The two stand-alone videoPlayers each share code from videoClipsMaker, videoClipsWidget, videoPlayerShared and videoPlayerHelp.
+**PyQt5** now supports looping using the loop button - the **videoWidget** I was previously using has been removed. **PyQt5** may not loop a video if there's an animation running with shadows - best to try it.  The two stand-alone videoPlayers each share code from videoClipsMaker, videoClipsWidget, videoPlayerShared and videoPlayerHelp.
 
 There are some differences; **videoPlayerOne** uses a **VideoWidget** to display and still retains resizing from the keyboard and manually setting a video format/ aspect ratio; **videoPlayerTwo"** is based on a **GraphicsVideoItem** and additionally was written to auto-detect the video aspect ratio/format when opening a video file whereas "one" can set it manually. Both videoPlayers are able to read a video files metadata, see **videoPlayerShared.getMetaData**. The default is set to use **opencv** as it's required.  If you're on a Mac there's a mac only solution right below it. 
 
@@ -145,9 +148,9 @@ Are now on by default and requires that you've installed **opencv-python 4.12** 
 
 
 ## <a id="scrolling-backgrounds"></a>Scrolling Backgrounds
-As of **August 2026** there's been a significant change and all previous bets are off. There's essentially one major variable you may need to change and that is **ShowTime** located in **BkgWorks** - it's currently set to 4. There you'll find two other variables, **RWY** and **VT5**, for making adjustments to vertical scrolling backgrounds once **ShowTime** has been set.   
+As of **August 2026** there's been a significant change and all previous bets are off. There's essentially one major variable you may need to change and that is **ShowTime** located in **BkgScrollWrks** and is easily accessible from a widget by adding a background, opening its helpMenu and selecting "Scrolling BackGround Settings". From the pop-up widget you're able to make any changes to **Showtime** which is currently set to 4. There are two other variables, **RWY** and **VT5**, for making adjustments to vertical scrolling backgrounds once **ShowTime** has been set.   
 
-Running a demo with a scrolling background will immediately inform you as to whether you'll need to make any adjustments. If there's a gap between backgrounds **ShowTime** needs to be set higher and if there's an overlap then lower.  Backgrounds are constantly being deleted and the data necessary to maintain the scrolling data is lost which is why I added **Trackers**.  There's a listview widget for trackers that lets you change the order on how multiple backgrounds are positioned front to back. Trackers don't track flats. 
+Running a demo with a scrolling background will immediately inform you as to whether you'll need to make any adjustments. If there's a gap between backgrounds **ShowTime** needs to be set higher and if there's an overlap then lower.  Backgrounds are constantly being deleted and the data necessary to maintain the scrolling data is lost which is why I added **Trackers**.  There's a listView widget for trackers that lets you change the order on how multiple backgrounds are positioned front to back. Trackers don't track flats. 
      
 
 [⬆ Return to Top](#top)  
@@ -197,7 +200,7 @@ This has been changed as well but marginally.  **BkgMatte** grabs the keyboard s
 ## <a id="types"></a>Types
 The types are **'frame', 'pix', 'bkg', 'flat', 'shadow', and 'video'** .  These are used to organize the screen items from front to back as I use the **QGraphicsitem zValue()** in combination with the types to order the scene items list. There are two functions, **toFront()** and **lastZval()** that help to make sure the different types I've created are good neighbors.  The types also determine how each row of data from the .play file is to be processed.  
 
-The class attribute **type** is replaced in **PySide6** with **desc** as **pyside** appears to treat it as a function and tosses an error.
+The class attribute **type** is replaced in **PySide6** with **desc** as **pyside6** appears to treat it as a function and tosses an error.  Some of the types below were added for that purpose and not for placement.
 
 #### types and zValue range		
 | scene.item  | type  | zValue |

@@ -37,6 +37,8 @@ class PathWidget(QWidget):
         if self.switch not in ('all', 'on'):
             self.moveThis(e)
             e.accept()
+        else:
+            e.ignore()
         
     def mouseReleaseEvent(self, e):
         self.moveThis(e)
@@ -47,11 +49,16 @@ class PathWidget(QWidget):
             dif = e.globalPosition() - self.save      
             self.move(self.pos() + QPoint(int(dif.x()), int(dif.y())))
             self.save = e.globalPosition()
+            e.accept()
+        else:
+            e.ignore()
         
     def mouseDoubleClickEvent(self, e):
         if self.switch == '':
             self.pathMaker.pathWorks.closeWidget()
             e.accept()
+        else:
+            e.ignore()
   
 ### --------------------------------------------------------    
     def resetSliders(self):
@@ -232,9 +239,9 @@ class PathWidget(QWidget):
         waysBtn = QPushButton('WayPts') 
         helpBtn = QPushButton('Help')                      
         saveBtn = QPushButton('Save')
-        editBtn = QPushButton('Edit')
+        editBtn = QPushButton('Edit Path')
         centerBtn = QPushButton('Center')
-        self.newBtn = QPushButton('New')
+        self.newBtn = QPushButton('New Path')
         filesBtn = QPushButton('Path Files')  
         delBtn  = QPushButton('Delete')
         quitBtn = QPushButton('Close')

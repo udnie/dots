@@ -48,7 +48,7 @@ PathStr = ('>', '<', '!', '@','/','{','}')  ## wired up - the rest manual
     ## Frames and Flats Menu in frames and flats
     ## Matte Menu in bkgMatte    
     ## PathMaker Menu in pathWorks
-    ## StoryHelp2 in helpDesk    
+    ## StoryHelp2 and PathHelpMenu2 in helpDesk    
     ## Sprites (PixItem), Background and Shadow Menus in helpMonkey
     ## Widgets for Pixitems (Sprites), Backgrounds., in helpMaker                                    
 ### --------------------------------------------------------     
@@ -146,7 +146,7 @@ class PathHelp2:
                 self.table.setRow(row, 1, "  " + val, QL,'','')                
                 row += 1
 
-        self.table.setRow(row,      0, f'{"Back to Menu"}',SD,True,True, 2)
+        self.table.setRow(row,      0, f'{"Back to PathMaker Help Menu"}',SD,True,True, 2)
         self.table.setRow(row + 1,  0, f"{'Use Arrow Keys to Move Path':<15}",QC,True,True, 2)
         self.table.setRow(row + 2,  0, f'{"  Enter Key or Select From Above "}',QH,True,True, 2)
         self.table.setRow(row + 3,  0, f"{'Click Here to Close':<22}",'',True,True, 2)
@@ -160,7 +160,7 @@ class PathHelp2:
     def clicked(self): 
         if self.switch == '':
             key = self.table.item(self.table.currentRow(), 0).text().strip()      
-            if key == 'Back to Menu':
+            if 'Back to PathMaker' in key:
                 QTimer.singleShot(5, self.closeMenu)        
                 QTimer.singleShot(10, self.maker.pathWorks.openHelpMenu)
             else:
