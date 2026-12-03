@@ -20,7 +20,7 @@ paths = {
     "txy":        "./",
 }   
 
-### ---------------------- spritePoints --------------------
+### ------------------ spriteMakerPoints.py ----------------
 ''' classes: PointItem and SaveTxy: other functions including msgbox '''
 ### -------------------------------------------------------- 
 class PointItem(QGraphicsEllipseItem):

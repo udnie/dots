@@ -26,7 +26,7 @@ VertW = 525  ## minimum vertical width on open
 VertH = 100  ## vertical starting height
 HorzH = 225  ## horizontal starting height
 
-### -------------------------------------------------------- 
+### ----------------- videoPlayerShared.py -----------------
 ''' The function getMetaData and code shared by both videoPlayers 
     and some singletons relocated here to help reduce file sizes 
     and make files less packed and easier to read. I've added a 

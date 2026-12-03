@@ -13,7 +13,7 @@ from PyQt6.QtMultimediaWidgets  import QVideoWidget, QGraphicsVideoItem
 
 # from PyQt6.QtMultimedia           import QMediaContent  ## 5
 
-### -------------------------------------------------------- 
+### ------------------ videoPlayerWorks.py -----------------
 ''' Relocated MediaPlayer, getMetaData, setSlider and setButtons -  
     shared by both videoPlayers. '''
 ### --------------------------------------------------------   

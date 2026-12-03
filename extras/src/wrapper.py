@@ -16,8 +16,8 @@ from wrapperGuides      import *
 from wrapperSliders     import Sliders
 
 Width, Height = ViewW + 150, ViewH + 200 
-        
-### ----------------------- wrapper ------------------------
+      
+### ---------------------- wrapper.py ----------------------
 ''' Blends together the area overlapped by the right hand side 
     image over the left hand side image.  Saves it by adding
     "-wrp" to the file name. File needs to be in ../backgrounds

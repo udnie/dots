@@ -17,8 +17,7 @@ BackUp = {  ## original settings in case you need to reset
 
 ### --------------------------------------------------------
 ''' Settings for scrolling Backgrounds, Tracker and scrolling 
-    functions 
-    '''
+    functions '''
 ### ------------------ dotsBkgScrollWrks -------------------      
 class BkgScrollWrks: 
 ### --------------------------------------------------------
@@ -79,9 +78,8 @@ class BkgScrollWrks:
                 self.bkgMaker.newTracker[fileName]['rate']      = bkg.rate 
                                          
     def setTrackerFactor(self, bkg):
-        if bkg.scrollable:   
-            if self.bkgMaker.newTracker.get(bkg.fileName):
-                self.bkgMaker.newTracker[bkg.fileName]['factor'] = bkg.factor          
+        if bkg.scrollable and self.bkgMaker.newTracker.get(bkg.fileName):
+            self.bkgMaker.newTracker[bkg.fileName]['factor'] = bkg.factor          
             
     def getTrackerRate(self, bkg):  ## used only once - getScreenRate
         if rate := self.bkgMaker.newTracker[bkg.fileName]['rate']:  

@@ -14,7 +14,7 @@ from spriteMakerHelp    import SpriteHelp
 
 ViewW, ViewH = 720, 720
 
-### --------------------------------------------------------
+### ------------------ spriteMakerWorks.py -----------------
 ''' find 'bits.setsize' and comment it out for pyside. 
     functions to open, save and display sprites and backgrounds
     functions that save sprites and related files are in the 
@@ -296,8 +296,8 @@ class Works:
                 
         del tmp             
         return True
-                                                                            
-### ------------------- dotsSpriteWorks --------------------
-
-
  
+### ---------------------- that's all ----------------------                                                                           
+
+
+

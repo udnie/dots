@@ -6,8 +6,12 @@ See **Start Here** for converting **Dots** from **PyQt6** to **PyQt5** or **PySi
            
 Before all else I'd like to thank those individuals who were kind enough to award me a star.  I'm sorry for being so late in acknowledging you. It means a lot to know that my efforts have found a home somewhere.  Your stars are very nice early birthday present.  Thank you once again.  
 
- 
 ---
+**December 1 2026**  
+Edits mainly to docstrings in **Extras**.  
+
+---
+
 **November 22 2026**  
 A bunch of small edits and a few bug fixes.  Biggest change is to **PathMaker** - when adding or editing a new path or existing one you can now close the path or quit the edit by clicking on the highlighted button displaying **"Close Path"** or **"Edit Off"** - whichever best fits.
 

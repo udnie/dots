@@ -11,7 +11,9 @@ from PyQt6.QtWidgets    import QFileDialog
 ViewW, ViewH = 1080, 720
 Magic = 25  ## best guess as an offset for the crop guide
 
-### ------------------------ Works -------------------------                                                                                                                                                                                                                                                                           
+### -------------------- wrapperWorks.py -------------------
+''' functions including finalizeImg, wrapper and cropIt '''
+### --------------------------------------------------------                                                                                                                                                                                                                                                                        
 class Works: 
 ### --------------------------------------------------------    
     def __init__(self, parent):

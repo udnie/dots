@@ -6,7 +6,7 @@ from PyQt6.QtWidgets    import QWidget, QHBoxLayout, QGroupBox, QLabel,QSlider,\
                                 QPushButton, QVBoxLayout
                
 ### ------------------ videoClipsWidget.py -----------------
-''' global Keys, format settings and clipsWidget  '''
+''' global Keys, format settings and clipsWidget Settings '''
 ### --------------------------------------------------------
 
 Keys  = {

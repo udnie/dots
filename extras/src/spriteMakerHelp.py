@@ -6,7 +6,9 @@ from PyQt6.QtWidgets    import QWidget, QTableWidget, QAbstractItemView, \
 
 from functools          import partial
 
-### ------------------ spriteMakerHelp.py -----------------
+### ------------------- spriteMakerHelp.py -----------------
+''' classes: TableWidgetSetUp and SpriteHelp '''
+### --------------------------------------------------------
 helpMenuKeys = {  
     'F':    'Open Files',
     'O':    'OutLine',

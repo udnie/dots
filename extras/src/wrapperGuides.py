@@ -8,6 +8,8 @@ from PyQt6.QtWidgets    import QGraphicsPixmapItem, QGraphicsLineItem, \
                                                    
 from wrapperWorks       import ViewW, ViewH
 
+### ------------------- wrapperGuides.py -------------------
+''' classes: BasicBkg, BkgItem, Handle, Guide and Guides '''
 ### --------------------------------------------------------
 class BasicBkg(QGraphicsPixmapItem):  
 ### --------------------------------------------------------

@@ -10,9 +10,9 @@ from functools          import partial
 from videoClipsWidget   import AspKeys
 
 ### ------------------ videoPlayerHelp.py -----------------
-''' Tablewidgetsetup and help for videoPlayers and slideShow.
-    The Menus selection isn't available in SlideShow as there's no
-    guarantee a videoPlayer will be running. '''
+''' classes: VideoHelpWidget, TableWidgetSetUp, VideoHelp and SlideShowHelp.
+    The Menus selection isn't available in SlideShow as there's no guarantee a 
+    videoPlayer will be running. '''
 ### --------------------------------------------------------
 
 helpMenuKeys = {   ## videoplayers

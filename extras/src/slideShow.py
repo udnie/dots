@@ -16,20 +16,20 @@ from slideShowWorks     import TextWorks, Works, Ext, Hpad
 ### --------------------------------------------------------
 SetY = 150      ## Y position of slideShow   
 CutOff = 550    ## when to stop showing text  
-OneColor = False   ## sets frame same as background
 
 Width, Height     = 1450,  900  ## opening size
 ViewW, ViewH      = 1350,  825  ## starting viewport
 MaxW, MaxH, MaxV  = 1150,  675, 700  ## max image size within the ViewW/H
 
 Del = 16777219  ## delete key
+Delay = 2700  ## slide show timer
 
 ### --------------------- slideShow.py ---------------------
 ''' Reads and displays .png, .jpg, .jpeg, .tif, .tiff, and .webp files.
     '>' ,'+', ']' scales up, '<', '_', '[', scales down retaining
     the same aspect ratio - width to height.
-    In qt5 framelessWindow won't resize with mouse - use zoom keys 
-    instead. The helpMenu and slideMenuKeys are in videoPlayerHelp '''
+    You can't move slideShow in framelessWindow mode - use zoom keys to 
+    resize. The helpMenu and slideMenuKeys are in videoPlayerHelp '''
 ### --------------------------------------------------------
 class SlideShow(QWidget): 
 ### --------------------------------------------------------
@@ -61,8 +61,6 @@ class SlideShow(QWidget):
         self.rot    = 0
         self.saveW  = 0
         self.saveH  = 0   
-         
-        self.delay  = 2200  ## slide show timer
   
 ### --------------------------------------------------------   
     def dragEnterEvent(self, e):  ## one-shot - can't resize
@@ -312,7 +310,7 @@ class SlideShow(QWidget):
         self.running = True
         self.timer = QTimer(self)
         self.timer.timeout.connect(self.works.nextSlide)
-        self.timer.start(self.delay)
+        self.timer.start(Delay)
         self.works.showBtn.setText('End Slide Show')
   
     def timerStop(self):
@@ -347,14 +345,7 @@ class SlideShow(QWidget):
         self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
              
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus);  self.setFocus()
-
-        if OneColor:   ##  makes widget one color
-            self.setStyleSheet("QWidget {\n" 
-                "background-color: rgb(250,250,250);\n"
-                "border: 1px solid rgb(250,250,250);\n"
-                "color: rgb(250,250,250);\n"      
-                "}")
-               
+ 
         palette = self.palette()
         palette.setColor(QPalette.ColorRole.Window, QColor(230,230,230))
         self.setPalette(palette)

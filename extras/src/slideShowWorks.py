@@ -17,7 +17,7 @@ Ext = (".tif", ".png", ".jpg", ".jpeg", ".webp")
 Hpad = 60  ## padding for buttons added to height
 
 ### ------------------- slideShowWorks.py ------------------
-''' overflow from slideShow '''
+''' classes: TextWorks and Works - overflow from slideShow '''
 ### --------------------------------------------------------
 class TextWorks: 
 ### --------------------------------------------------------

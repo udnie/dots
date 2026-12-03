@@ -20,8 +20,9 @@ STYLE = """
         padding: 3px;
     }
 """
-### --------------- dotsSpriteMakerSliders ----------------- 
-'''  ## Buttons, Sliders and slider functions '''
+
+### ------------------- spriteMakerSliders ----------------- 
+'''  class; ButtonsSliders and slider functions '''
 ### --------------------------------------------------------                                                                                                                                                                                                                                                                       
 class ButtonsSliders: 
 ### --------------------------------------------------------        

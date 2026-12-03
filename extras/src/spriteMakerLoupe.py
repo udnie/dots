@@ -12,7 +12,7 @@ NK = 150
 
 ViewW, ViewH = 720, 720
 
-### ---------------------- LoupeWidget  --------------------
+### ------------------ spriteMakerLoupe.py -----------------
 ''' classes: LoupeWidget, Loupe '''     
 ### --------------------------------------------------------        
 class LoupeWidget(QWidget):  ## the display

@@ -10,8 +10,10 @@ BtnsW, Max = ViewW, 200
 MinLimit = 1
 MaxLimit = 97
 
-### ----------------------- Sliders ------------------------                                                                                                                                                                                                                                                                           
-class Sliders: ## and buttons
+### ------------------- wrapperSliders.py ------------------ 
+''' sliders and buttons used by wrapper ''' 
+### --------------------------------------------------------                                                                                                                                                                                                                                                                     
+class Sliders: 
 ### -------------------------------------------------------- 
     def __init__(self, parent):
         super().__init__()

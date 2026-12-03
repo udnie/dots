@@ -25,7 +25,7 @@ STYLE = """
         padding: 3px;
     }
 """
-### ------------------- dotsSpriteMaker -------------------- 
+### -------------------- spriteMaker.py -------------------- 
 ''' I've added '-sprite.png' following the file name to the sprite 
     file to prevent overwriting the original when saving it and its 
     outline - especially if the original file is a .png file. 
@@ -348,6 +348,7 @@ if __name__ == '__main__':
     boo = SpriteMaker()
     sys.exit(app.exec())
 
-### ------------------- dotsSpriteMaker --------------------
+### ---------------------- that's all ----------------------
+
 
 
