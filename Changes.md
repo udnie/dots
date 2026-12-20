@@ -7,6 +7,14 @@ See **Start Here** for converting **Dots** from **PyQt6** to **PyQt5** or **PySi
 Before all else I'd like to thank those individuals who were kind enough to award me a star.  I'm sorry for being so late in acknowledging you. It means a lot to know that my efforts have found a home somewhere.  Your stars are very nice early birthday present.  Thank you once again.  
 
 ---
+
+**December 20 2026**  
+Updated help so the help menus belonging to the canvas, storyboard and pathMaker screens respond to 'H' from the keyboard as well as from the help button.  The screens also now respond to both single and right-mouse clicks in an attempt make the interface more consistent.  In canvas either will toggle the help menu on and off and in storyboard the right-mouse click toggles the background widget and a single click the background help menu - both of which will close the other or the storyboard help menu if having been opened by entering 'H' or using the help button which in turn will close either the widget or the background help menu.  
+
+Storyboard doesn't have a widget and there's almost always a background present which explains the background widget and help menu. PathMaker has a widget and a help menu and both work in a fashion similar to storyboard with the pathMaker menu opening or closing on a single click and its widget opening and closing with a right-mouse click.  An open video will also respond to a single or right mouse click to open the storyboard helpMenu with which you can delete the video.
+
+Also some work on the background matte help menu to open and close on a single mouse or right-mouse click and a few small bug fixes along the way.
+
 **December 2 2026**  
 Edits mainly to docstrings in **Extras**.  
 

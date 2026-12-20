@@ -29,6 +29,8 @@ class ShadowWidget(QWidget):
               
     def mousePressEvent(self, e):
         self.save = e.globalPosition()
+        if self.switch != '':
+            self.canvas.setKeys('N')   
         e.accept()
 
     def mouseMoveEvent(self, e):

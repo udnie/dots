@@ -42,7 +42,7 @@ class VideoPlayer(QMediaPlayer):
         self.tag     = src
         self.loops   = loops
         self.widget  = None 
-        self.backdrop = None
+        self.firstFrame = None
         self.loopSet = False
         
         if self.loops:
@@ -74,9 +74,9 @@ class VideoPlayer(QMediaPlayer):
         # if self.mediaPlayer.state() == QMediaPlayer.PlayingState:  ## 5
             self.mediaPlayer.pause()  
         else: 
-            if not self.backdrop: 
+            if not self.firstFrame: 
                 self.videoItem.setZValue(self.canvas.mapper.toFront(100)) 
-                self.setBackDrop() 
+                self.setfirstFrame() 
                 time.sleep(.20) 
             self.mediaPlayer.play()  
  
@@ -99,16 +99,16 @@ class VideoPlayer(QMediaPlayer):
                 self.canvas.openPlayFile not in ('snakes', 'bats', 'hats'):            
                 self.canvas.showWorks.enablePlay()  
  
-    def setBackDrop(self):   
+    def setfirstFrame(self):   
         self.mediaPlayer.setPosition(0)
         self.mediaPlayer.pause()
         QTimer.singleShot(300, self.copyFrame) 
 
     def copyFrame(self):      
         pix = self.canvas.view.grab(QRect(QPoint(0,0),QSize(common['ViewW'], common['ViewH'])))
-        self.backdrop = Ball(pix.toImage(), self.canvas)  ## subclass - borrowed
-        self.backdrop.setZValue(-100)  ## copy is a graphics pixmapItem 
-        self.scene.addItem(self.backdrop)    
+        self.firstFrame = Ball(pix.toImage(), self.canvas)  ## subclass - borrowed
+        self.firstFrame.setZValue(-100)  ## copy is a graphics pixmapItem 
+        self.scene.addItem(self.firstFrame)    
         self.videoItem.setZValue(-99)  ## reset behind sprites - zval was 100 over topmost sceneitem 
         if self.tag == 'dnd': self.mediaPlayer.play()  
    

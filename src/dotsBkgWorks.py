@@ -10,22 +10,23 @@ from dotsShared         import common, paths
 from dotsBkgMatte       import Matte
 from dotsAnimation      import Node
 
+Ten = 10.0    ## the 'first' scrolling background rate - it's always 10
+LRF = 1.00    ## modifies 'left' 'right' 'first' Ten value if necessary - not used
 
-''' These have been replaced by the settings.json file in ./plays in an effort 
-    to make it easier to make any changes. Select 'Update Scolling Backgrounds'
-    from the Background help menu or enter 'U' and click on a background to open
-    the BkgScrollWidget - be sure to click on 'Update' for the changes to take.
+### --------------------- dotsBkgWorks --------------------- 
+''' The three variables and their assignments have been replaced by the 
+    settings.json file in ./plays in an effort to make it easier to make any changes. 
+    Select 'Update Scolling Backgrounds' from the Background help menu or enter 'U' 
+    and click on a background to open the BkgScrollWidget - be sure to click on '
+    Update' for the changes to take.
     
     ShowTime = 4  ## number of pixels remaining when to add the next background 
     RWY =   40    ## now RunWay - used if vertical - modifies runWay changing its starting position
     VT5 = 1.05    ## now OffSet - used if vertical - modifies 'first' Ten value to slow it 
     '''
-
-Ten = 10.0    ## the 'first' scrolling background rate - it's always 10
-LRF = 1.00    ## modifies 'left' 'right' 'first' Ten value if necessary - not used
-
-### --------------------- dotsBkgWorks --------------------- 
-''' setDirection, getScreenRate, some scrolling and menu functions '''
+### --------------------------------------------------------
+''' functions: setFirstPath, setNextPath, setDirection, getScreenRate, plus 
+    some scrolling and menu functions '''
 ### --------------------------------------------------------
 class BkgWorks:  
 ### --------------------------------------------------------
@@ -85,7 +86,7 @@ class BkgWorks:
             
             if bkg.direction in ('left', 'right'):
                 calculated_rate = Ten * (1.0 + (common['ViewW'] / bkg.width))  
-                      
+                          
             elif bkg.direction == 'vertical':
                 calculated_rate = Ten * (1.0 + (bkg.height / common['ViewH'])) 
                      
@@ -116,7 +117,7 @@ class BkgWorks:
             path.setDuration(int(common['ViewH'] * (bkg.rate*fact)))   
             path.setStartValue(QPoint(0, bkg.runWay + settings['RunWay']))  ## RunWay shortens the number of pixels to ShowTime as
             path.setEndValue(QPoint(0, -bkg.height))                        ## bkg.runWay is a negative value
-       
+          
         group = QParallelAnimationGroup()
         group.addAnimation(path)
     

@@ -57,7 +57,7 @@ class PointItem(QGraphicsEllipseItem):
             self.moveThis(MoveKeys[key])
             
     def hoverEnterEvent(self, e):
-        if self.pathMaker.pathSet:  
+        if self.pathMaker.path:  
             pct = (self.idx/len(self.pathMaker.pts))*100
             tag = self.pathMaker.pathWays.makePtsTag(self.pt, self.idx, pct)
             self.pointTag = TagIt('points', tag, QColor('YELLOW')) 

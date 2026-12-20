@@ -28,6 +28,8 @@ class ScrollWidget(QWidget):
               
     def mousePressEvent(self, e):
         self.save = e.globalPosition()  ## works the best, needs to change for PyQt6
+        if self.switch != '':
+            self.parent.canvas.setKeys('N')   
         e.accept()
 
     def mouseMoveEvent(self, e):
@@ -49,7 +51,7 @@ class ScrollWidget(QWidget):
       
     def mouseDoubleClickEvent(self, e):
         switch = self.switch
-        self.works.closeWidget(switch)
+        self.parent.bkgScrollWrks.closeWidget(switch)
         e.accept()
      
 ### --------------------------------------------------------                   
@@ -75,7 +77,7 @@ class ScrollWidget(QWidget):
     def setUI(self, parent, settings, switch):           
         self.switch = switch
                          
-        self.parent = parent
+        self.parent = parent  ## bkgitem
         self.settings = settings
        
         self.type = 'widget' 

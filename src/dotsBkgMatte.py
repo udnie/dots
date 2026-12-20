@@ -83,10 +83,11 @@ class Matte(QWidget):  ## opens itself
 
 ### --------------------------------------------------------                  
     def mousePressEvent(self, e):  
-        if e.button() == Qt.MouseButton.RightButton:
-            self.shared('H')  
+        if e.button() == Qt.MouseButton.RightButton or \
+            e.button() == Qt.MouseButton.LeftButton:
+                self.shared('H')  
         e.accept()
-                   
+               
     def mouseReleaseEvent(self, e): 
         self.setFocus() 
         e.accept()             
@@ -213,8 +214,12 @@ class Matte(QWidget):  ## opens itself
         self.setWindowFlags(Qt.WindowType.Window|\
             Qt.WindowType.FramelessWindowHint|\
             Qt.WindowType.CustomizeWindowHint|\
-            Qt.WindowType.NoDropShadowWindowHint)## 5
-            ##Qt.WindowType.WindowStaysOnTopHint)## 5
+            Qt.WindowType.NoDropShadowWindowHint|\
+            Qt.WindowType.WindowStaysOnTopHint)
+        
+        if self.canvas.offMenuClick:
+            self.canvas.offMenuClick.closeMenu() 
+            self.canvas.offMenuClick = None
   
         self.setStyleSheet('background-color: rgba(0,0,0,0)')
         
@@ -296,7 +301,9 @@ class MatteHelp(QWidget):
     def __init__(self, parent, matte=None, off=0, switch=''): 
         super().__init__()  
         
-        ''' these are necessary for qt5 - otherwise you can delete them '''       
+        ''' these are necessary for qt5 - otherwise you can delete them 
+            update: maybe not anylonger - commented out the uncomment in 
+            script-qt5.py to test - seems to work without it '''      
         # self.setWindowFlags(Qt.WindowType.Window|\##-5
         #     Qt.WindowType.FramelessWindowHint|\##-5
         #     Qt.WindowType.CustomizeWindowHint|\##-5 
@@ -309,7 +316,9 @@ class MatteHelp(QWidget):
     
         if self.switch == '':
             self.matte.helpMenu = True  
-
+            
+        QTimer.singleShot(10, self.canvas.bkgMaker.closeBkgHelpMenu)
+            
         self.table = TableWidgetSetUp(75, 170, len(matteKeys)+4)
         self.table.itemClicked.connect(self.clicked) 
          

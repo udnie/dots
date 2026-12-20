@@ -24,7 +24,7 @@ pathKeys = {
     'C':    'Center Path',
     'D':    'Clears/Deletes Scene',
     'E':    'Edit Path Points', 
-    'M':    'This Help Menu',
+    'H':    'This Help Menu',
     'Menu2':    'PathMaker Help Menu 2',
     'Menus':    'Help Menus',
     'N':    'New Path and Close Path',
@@ -55,6 +55,9 @@ class PathHelp:
         self.canvas = canvas
         self.switch = switch
                
+        self.canvas.pathMaker.pathWorks.closeHelpMenu()
+        self.canvas.pathMaker.pathWorks.closeWidget()    
+                
         self.table = TableWidgetSetUp(65, 185, len(pathKeys)+6, 0, NS)
         self.table.itemClicked.connect(self.clicked)    
     
@@ -132,7 +135,7 @@ class PathWorks:
         self.scene     = self.canvas.scene
         self.sideCar   = self.canvas.sideCar
                
-        self.widget = self.pathMaker.widget
+        self.widget = self.pathMaker.widget 
         
         self.pathHelp = None
         self.pathHelpFlag = False   
@@ -161,14 +164,12 @@ class PathWorks:
         self.pathMaker.pathChooser()
  
     def openHelpMenu(self): ## triggered by help button
-        self.closeWidget()
-        self.closeMenu() 
         self.pathMaker.pathChooserOff()
         self.pathHelp = PathHelp(self, self.canvas)
         self.canvas.offMenuClick = self.pathHelp
         
-    def closeMenu(self):
-        self.canvas.showbiz.helpButtons.closeMenus('path') 
+    def closeHelpMenu(self):    
+        self.canvas.showbiz.helpButtons.closeMenus('path')
         if self.pathMaker.pathHelpMenu2:
             self.pathMaker.pathHelpMenu2.closeMenu()
             self.pathMaker.pathHelpMenu2 = None   
@@ -177,11 +178,9 @@ class PathWorks:
             self.pathMaker.pathChooserOff()
         
     def closeWidget(self):
-        try:
+        if self.widget:
             self.widget.close()
-            self.widget = None  
-        except:
-            self.widget = None 
+        self.widget = None 
         
  ### --------------------------------------------------------    
     def scaleRotate(self, key, per=0, inc=0):  ## also used by pathWidget
@@ -257,7 +256,7 @@ class PathWorks:
                           
 ### ---------------------- pathTest ------------------------
     def pathTest(self):
-        if len(self.pathMaker.pts) > 0 and self.pathMaker.pathSet:
+        if len(self.pathMaker.pts) > 0 and self.pathMaker.path:
             if not self.pathMaker.pathTestSet:
                 self.ball = Ball(paths['imagePath'] + 'ball.png', self.canvas)
                 self.node = Node(self.ball)

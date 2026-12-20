@@ -39,10 +39,10 @@ class StoryBoard(QWidget):
         
         self.scene = QGraphicsScene(0, 0, common['ViewW'], common['ViewH'])
         self.view = ControlView(self)
-        
-        self.view.setGeometry(QRect(0,0,common['ViewW']+2, common['ViewH']+2))
-        self.setFixedSize(common['ViewW']+2, common['ViewH']+2)
-        
+      
+        self.view.setGeometry(QRect(0, 0, common['ViewW'], common['ViewH']))
+        self.setFixedSize(common['ViewW'], common['ViewH'])
+            
         self.control = ''           ## variables are shared across some classes
         self.openPlayFile = ''      ## shared 
         self.pathList = []          ## used by animations and animation menu
@@ -93,57 +93,72 @@ class StoryBoard(QWidget):
         if not self.pathMakerOn: 
             if self.key == 'C':
                 self.clear()   
+         
+            if self.key == 'H':
+                self.helpButton.openMenus()  ## opens canvas and storyboard
                 
-            elif self.key in PlayKeys:  ## absolutely necessary for help menus !!!
+            elif self.key in PlayKeys: 
                 QTimer.singleShot(10, partial(self.showbiz.keysInPlay, self.key)) 
-                
-            elif self.key == 'H' and len(self.scene.items()) == 0:
-                self.helpButton.openMenus()  ## opens canvas help menu
-                
+              
             elif self.key in CanvasStr or self.key == '':
                 self.sideCar2.sendPixKeys(self.key) 
                 
         elif self.pathMakerOn:                            
-            ## send MoveKeys to PathItem selections in PathEdits
-            if self.pathMaker.edits.ifpointItemsSet() and \
+            ## send MoveKeys to PathItem selections in PathEdits  
+            if len(self.pathMaker.pts) > 0 and \
                 self.pathMaker.selections and self.key in MoveKeys:  ## Keys in shared.py
-                    self.sideCar2.sendPixKeys(self.key)  ## pointItems get messaged    
-                                   
-            ## send the rest to pathMaker
+                    self.sideCar2.sendPixKeys(self.key)  ## pointItems get messaged   
+                     
+            ## send the rest to pathMaker - moveKeys also in PathStr
             elif self.key in PathStr: 
                 if self.key == 'C' and len(self.scene.items()) == 0: 
                     self.clear()  ## really does it and returns to canvas
-            
                 elif self.key in ('H', 'M'):
                     self.helpButton.openMenus() 
                 else:    
-                    self.pathMaker.pathKeys(self.key)
+                    self.pathMaker.pathKeys(self.key)  
                      
 ### --------------------- event filter ---------------------- 
     def eventFilter(self, source, e): 
          ## mostly used by mapper and rubberband for selecting sprites  
-        if not self.pathMakerOn:    
-            if e.type() == QEvent.Type.MouseButtonPress:      
+        if not self.pathMakerOn:          
+            if e.type() == QEvent.Type.MouseButtonPress and \
+                e.buttons() == Qt.MouseButton.LeftButton:
+        
+                if self.videoPlayer:  ## show storyHelp 
+                    self.canvas.helpButton.openMenus()
+                    
+                elif not self.videoPlayer:    
+                    if len(self.scene.items()) == 0:  ## canvasHelp
+                        self.canvas.helpButton.openMenus()
+                        
+                elif self.canvas.offMenuClick:
+                    self.canvas.offMenuClick.closeMenu() 
+                    self.canvas.offMenuClick = None  
+             
+            elif e.type() == QEvent.Type.MouseButtonPress and \
+                e.buttons() == Qt.MouseButton.RightButton:   
+                    
                 self.origin = QPoint(e.pos())
                 self.mapper.clearTagGroup()  
                 
-                if self.key == 'cmd':   ## start rubberband 
-                    self.mapper.clearMap() 
-                    self.sideCar2.unSelect()  
-                                
+                if self.canvas.bkgMaker.widget:
+                    QTimer.singleShot(10, self.canvas.bkgMaker.closeWidget)  ## this works!!!
+            
+                if self.videoPlayer:
+                    QTimer.singleShot(10, self.canvas.helpButton.openMenus)
+                
+                elif not self.videoPlayer and len(self.scene.items()) == 0:
+                    self.helpButton.openMenus()  ## opens either canvas or storyboard help menu
+                                       
                 elif self.sideCar.hasHiddenPix() or self.mapper.selections:
                     if not self.animationRunning:
                         self.mapper.updatePixItemPos()   
-                             
-                elif e.button() == Qt.MouseButton.RightButton:
-                    if len(self.scene.items()) == 0:
-                        self.helpButton.openMenus()  ## opens canvas help menu
-                        
-                elif e.button() == Qt.MouseButton.LeftButton and \
-                    self.canvas.offMenuClick:
-                        self.canvas.offMenuClick.closeMenu() 
-                        self.canvas.offMenuClick = None
-                    
+               
+                elif self.key == 'cmd':   ## start rubberband 
+                    self.mapper.clearMap() 
+                    self.sideCar2.unSelect()  
+             
             ##  enter 'cmd' before you move the mouse and the rubberband kicks in, but not after
             elif e.type() == QEvent.Type.MouseMove:  
                 if self.key == 'cmd' and self.origin != QPoint(0,0):
@@ -177,7 +192,8 @@ class StoryBoard(QWidget):
                 if p := self.scene.itemAt(QPointF(e.pos()), QTransform()):
                     if p and p.type != 'pix' and self.mapper.isMapSet():
                         self.mapper.removeMap()
-                        self.setKeys('noMap')                                                 
+                        self.setKeys('noMap')  
+                                                                 
         return QWidget.eventFilter(self, source, e)
     
 ### --------------------------------------------------------

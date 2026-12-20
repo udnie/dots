@@ -47,7 +47,7 @@ slideMenuKeys = {  ## slideShow
     'N, Right Arrow':   'Next Slide',
     'O':                'Opening Layout',
     'L, R':             'Rotate 90.0',
-    'S, SpaceBar':      'Slide Show',
+    'S, SpaceBar':      'Slide Show On/Off',
     'T':                'Text On/Off',  
     'W':                'Where am I?', 
     'X, Q, Escape':     'Quit/Exit',

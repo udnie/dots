@@ -113,7 +113,7 @@ def setCommon(format=''):
    
 ##  -------------- 1080X720 - 3:2 and 1280X720 - 16:9 ----------------
 seven20 = {     ## used by 960, 1080, and 1280     
-    'DotsH':     822, 
+    'DotsH':     820, 
     'ViewH':     720,       
     'ScrollH':   682,  
     'SliderH':   679,  

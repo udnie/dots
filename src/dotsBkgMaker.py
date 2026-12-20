@@ -37,7 +37,8 @@ class BkgMaker:
       
     def init(self):
         self.flat = None
-        self.widget = None  ## there is only one 
+        self.widget = None  ## there is only one
+        self.helpMenu = None
         
         self.storyHelp2 = None  ## do it here as there's no storyboard
         
@@ -157,10 +158,7 @@ class BkgMaker:
         self.closeStoryHelp2()
         self.storyHelp2 = StoryHelp2(self.canvas)
         self.canvas.offMenuClick = self.storyHelp2
-        
-    def closeMenu(self):
-        self.closeStoryHelp2()
-        
+          
     def closeStoryHelp2(self):
         if self.storyHelp2:
             self.storyHelp2.closeMenu()
@@ -171,13 +169,18 @@ class BkgMaker:
         if self.canvas.helpButton.storyFlag:
             self.canvas.helpButton.storyHelp.closeMenu()
             self.canvas.helpButton.storyFlag = False
-            self.canvas.helpButton.storyHelp = None
             self.canvas.offMenuClick = None
-                
+     
+    def closeBkgHelpMenu(self):
+        if self.helpMenu:
+            self.helpMenu.closeMenu()
+            self.helpMenu = None
+            self.canvas.offMenuClick = None
+        
     def closeWidget(self):
         if self.widget:
-            self.closeStoryHelp()
-            self.closeStoryHelp2() 
+            # self.closeStoryHelp()
+            # self.closeStoryHelp2() 
             self.widget.close()
             self.widget = None
             self.view.grabKeyboard()

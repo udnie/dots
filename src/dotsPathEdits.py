@@ -52,7 +52,7 @@ class PathEdits(QWidget):
                 self.deleteNewPath()
             else:
                 self.closeNewPath()  ## must be something there
-        elif not self.pathMaker.pathSet:
+        elif not self.pathMaker.path:
             self.addNewPath()
 
     def addNewPath(self):
@@ -68,12 +68,14 @@ class PathEdits(QWidget):
         self.editBtn('ClosePath')  ## widget
         self.pathWorks.closeWidget()
         self.canvas.btnPathMaker.setText("Close Path")
+        QGuiApplication.setOverrideCursor(QCursor(Qt.CursorShape.CrossCursor))
  
     def closeNewPath(self):  ## applies only to adding a path
         if self.pathMaker.addingNewPath:  ## note
             self.removeNewPath()  
             self.pathWorks.turnGreen()
             self.pathMaker.addPath()  ## draws a polygon rather than painter path
+            QGuiApplication.restoreOverrideCursor()
    
     def removeNewPath(self):  ## keep self.pathMaker.pts for path
         if self.pathMaker.addingNewPath:
@@ -92,8 +94,7 @@ class PathEdits(QWidget):
             self.removeNewPath()
             self.pathWorks.turnGreen()
             self.pathMaker.pts.clear()
-            self.pathMaker.pathSet = False
-                      
+                         
 ### ------------------------ lasso -------------------------            
     def newLasso(self):  
         self.lasso.clear()

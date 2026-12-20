@@ -27,7 +27,7 @@ class PathWays:
     
 ### -------------------- path transforms -------------------
     def centerPath(self):
-        if self.pathMaker.pathSet and self.pathMaker.path:
+        if self.pathMaker.path:
             p = self.pathMaker.path.sceneBoundingRect()
             w = (common['ViewW'] - p.width()) /2
             h = (common['ViewH'] - p.height()) / 2

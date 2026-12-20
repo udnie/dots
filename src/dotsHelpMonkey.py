@@ -29,7 +29,7 @@ bkgHelpKeys = {
     ' B ':      'Background Tracker',
     ' E ':      'Eye-Dropper',  
     ' F ':      'Flop It', 
-    ' H ':      'This Help Menu',
+    'Click':     'This Help Menu',
     ' M ':      'Matte',
     ' T ':      'Toggle Lock',
     ' U ':      'Scrolling Background Settings',
@@ -59,7 +59,7 @@ shadowKeys = {
 SharedKeys = ('H','T','/','del','tag','shift','enter','return', 'dblclk') 
 
 ### --------------------- dotsHelpMonkey ------------------- 
-''' classes: PixHelp, BkgHelp and ShadowHelp '''
+''' classes: PixHelp, BkgHelp and ShadowHelp - primary help menus'''
 ### --------------------------------------------------------
     ## Animation Menu in pixWork
     ## Canvas and StoryBoard Menus in helpButtons
@@ -132,10 +132,8 @@ class PixHelp:
                     help = 'tag'
                 elif help == 'delete': 
                     help = 'del'
-                elif help == 'H':
-                    self.closeMenu()        ## pixiitem has its own sharedkeys
                 if help != 'H' and help in self.pixitem.sharedKeys:
-                    QTimer.singleShot(25, partial(self.pixitem.shared, help))  
+                    QTimer.singleShot(10, partial(self.pixitem.shared, help))  
             except:
                 None
         self.closeMenu()
@@ -156,6 +154,13 @@ class BkgHelp:
         self.canvas = self.bkgItem.canvas
         self.switch = switch 
 
+        # if self.canvas.offMenuClick:
+        #     self.canvas.offMenuClick.closeMenu() 
+        #     self.canvas.offMenuClick = None
+            
+        QTimer.singleShot(10, self.canvas.helpButton.closeMenus)    
+        self.canvas.mapper.clearTagGroup()
+            
         self.table = TableWidgetSetUp(65, 200, len(bkgHelpKeys)+4)
         
         self.table.itemClicked.connect(self.clicked)    
@@ -196,8 +201,8 @@ class BkgHelp:
                     help = 'del'
                 elif help == 'option':
                     help = 'opt'  
-                if help != 'H' and help in self.bkgItem.sharedKeys:  ## works better this way
-                    QTimer.singleShot(25, partial(self.bkgItem.shared, help)) 
+                if help in self.bkgItem.sharedKeys:  ## works better this way
+                    QTimer.singleShot(10, partial(self.bkgItem.shared, help)) 
                 elif help in ('Shift-B', 'Shift-U'):  ## catches it from menu and keyboard thru controlView
                     self.canvas.view.sendIt(QKeySequence(help[-1]), Qt.KeyboardModifier.ShiftModifier)  
                 elif help == 'Option-B':
@@ -274,7 +279,7 @@ class ShadowHelp:
                 elif help == 'delete': 
                     help = 'del'
                 if help != 'H' and help in SharedKeys:
-                    QTimer.singleShot(25, partial(self.maker.shadow.shared, help))
+                    QTimer.singleShot(10, partial(self.maker.shadow.shared, help))
             except:
                 None
         self.closeMenu()

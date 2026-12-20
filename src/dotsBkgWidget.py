@@ -1,5 +1,5 @@
 
-from PyQt6.QtCore       import Qt, QPoint, QPointF,QRectF
+from PyQt6.QtCore       import Qt, QPoint, QPointF,QRectF, QTimer
 from PyQt6.QtGui        import QColor, QPen, QPainter
 from PyQt6.QtWidgets    import QSlider, QWidget, QGroupBox, QDial, QLabel, \
                                 QSlider, QHBoxLayout, QVBoxLayout, QPushButton
@@ -8,8 +8,10 @@ from dotsBkgWorks       import BkgWorks
 from dotsSideGig        import getVuCtr
 
 ShiftKeys = (Qt.Key.Key_Up, Qt.Key.Key_Down) 
-  
-### ------------------- dotsShadowWidget -------------------                                                                                                                                                            
+ 
+### -------------------------------------------------------- 
+''' some settings and another way to access pathMaker functions ''' 
+### -------------------- dotsBkgWidget ---------------------                                                                                                                                                            
 class BkgWidget(QWidget):  
 ### -------------------------------------------------------- 
     def __init__(self, parent, maker, switch=''):
@@ -46,7 +48,9 @@ class BkgWidget(QWidget):
         painter.drawRoundedRect(rect, 15, 15)
               
     def mousePressEvent(self, e):
-        self.save = e.globalPosition()
+        self.save = e.globalPosition() 
+        if self.switch != '':
+            self.canvas.setKeys('N')   
         e.accept()
 
     def mouseMoveEvent(self, e):
@@ -101,9 +105,14 @@ class BkgWidget(QWidget):
      
             self.bkgWorks = BkgWorks(self.bkgItem)
             self.bkgScrollWrks = self.bkgItem.bkgScrollWrks  
-               
-        self.canvas = parent
             
+            if self.canvas.offMenuClick:  
+                self.canvas.offMenuClick.closeMenu()
+                
+            self.canvas.mapper.clearTagGroup()
+        
+        self.canvas = parent
+        
         self.type = 'widget'
         self.setAccessibleName('widget')
     
@@ -237,7 +246,7 @@ class BkgWidget(QWidget):
               
         if self.switch == '':
             resetBtn.clicked.connect(lambda: self.bkgMaker.bkgTrackers.resetTracker(self.bkgItem))
-            helpBtn.clicked.connect(self.bkgItem.openMenu)
+            helpBtn.clicked.connect(self.bkgItem.openHelpMenu)
             runBtn.clicked.connect(lambda: self.bkgMaker.showtime(self.bkgItem))  ## run a scroller  
             self.lockBtn.clicked.connect(self.bkgScrollWrks.toggleBkgLocks)   
             flopBtn.clicked.connect(lambda: self.bkgMaker.flopIt(self.bkgItem))  
@@ -290,8 +299,8 @@ class BkgWidget(QWidget):
         
         groupBox.setLayout(hbox)
         return groupBox
-                                                                      
-### ------------------- dotsDotsWidget ---------------------
-  
+                                                                        
+### -------------------- dotsBkgWidget --------------------- 
+
 
     

@@ -17,24 +17,8 @@ for file in files:
     with open(file, 'r') as fp: 
         for line in fp:
     
-            if file == "dotsBkgMatte.py": 
-                if  '## 5' in line:
-                    if 'NoDropShadow' in line:
-                        if '## 5' in line:
-                            i = line.index('## 5') 
-                            line = line[0:i].rstrip()
-                            i = line.index('Hint')  
-                            line = line[0:i+4]
-                            line = line + '|\\' + '\n'
-                    
-                    if 'StaysOnTop' in line:
-                        if '## 5' in line:
-                            i = line.index('## 5') 
-                            line = line[0:i].rstrip()
-                            i = line.index('#')
-                            line = line[0:i] + line[i+2:] + '\n'
-                        
-                elif '##-5' in line:
+            if file == "dotsBkgMatte.py":              
+                if '##-5' in line:
                     i = line.index('##-5') 
                     line = line[0:i].rstrip()
                     line = line[0:7] + line[9:] + '\n'

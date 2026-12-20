@@ -30,7 +30,7 @@ storyKeys = {
     'D/delete':  'Delete Selected',
     'J':    'JSON Play File Viewer',
     'L':    'Load Play File',
-    'M':    'This Help Menu',
+    'H':    'This Help Menu',
     'Menu2':    'StoryBoard Help Menu 2',
     'Menus':    'Help Menus',
     'O':    'Toggle Shadow Outlines', 
@@ -73,12 +73,10 @@ class ButtonHelp:  ## includes pathMaker as well - see pathWorks
 ## --------------------------------------------------------
     def openMenus(self):   
         if not self.canvas.pathMakerOn:
-  
             if self.canvas.openPlayFile == 'menu':  ##  left over 
                 if sum(pix.type == 'flat' for pix in self.scene.items()) == 1 and \
                     len(self.scene.items()) == 1:
                         self.canvas.clear()
-                        
             if len(self.scene.items()) == 0:
                 if self.canvasFlag:
                     self.canvasHelp.closeMenu() 
@@ -89,28 +87,29 @@ class ButtonHelp:  ## includes pathMaker as well - see pathWorks
             else:
                 if self.storyFlag:
                     self.storyHelp.closeMenu() 
-                else:
+                else:         
+                    if self.canvas.bkgMaker.helpMenu:
+                        self.canvas.bkgMaker.closeBkgHelpMenu()    
                     self.storyHelp = StoryHelp(self, self.canvas) 
                     self.canvas.offMenuClick = self.storyHelp
         else:
             if self.pathFlag:
-                self.pathHelp.closeMenu() 
-                self.pathFlag = False
+                self.pathHelp.closeMenu()          
             else:
-                self.canvas.pathMaker.pathWorks.closeMenu() 
                 self.pathHelp = PathHelp(self, self.canvas)
                 self.canvas.offMenuClick = self.pathHelp
                 self.pathFlag = True
                 
         self.canvas.setFocus()
-    
+        
     def closeMenus(self,src=''):  ## used by showbiz not menus
         if not self.canvas.pathMakerOn:
             if self.canvasFlag:
                 self.canvasHelp.closeMenu() 
                 
             elif self.storyFlag:
-                self.storyHelp.closeMenu() 
+         
+                QTimer.singleShot(10, self.canvas.bkgMaker.closeStoryHelp)
                 
             self.canvas.offMenuClick = None
         else:  
@@ -170,8 +169,10 @@ class CanvasHelp:
             try:
                 help = self.table.item(self.table.currentRow(), 0).text().strip()
                 if help in canvasKeys.keys():
-                    if help == 'Menus': help = 'M'
-                    if help in PlayKeys:
+                    if help == 'Menus': 
+                        QTimer.singleShot(10, self.canvas.showbiz.helpMaker.menuHelp) 
+                        self.canvas.clear()
+                    elif help in PlayKeys:
                         QTimer.singleShot(10, partial(self.canvas.setKeys, help))   
             except:
                 None          
@@ -194,6 +195,10 @@ class StoryHelp:  ## storyboard help goes directly to showbiz
           
         self.canvas = canvas
         self.switch = switch
+          
+        QTimer.singleShot(10,  self.canvas.bkgMaker.closeBkgHelpMenu)
+        QTimer.singleShot(10,  self.canvas.bkgMaker.closeWidget)
+        self.canvas.mapper.clearTagGroup()
         
         self.table = TableWidgetSetUp(80, 200, len(storyKeys)+5,0, 27)
         self.table.itemClicked.connect(self.clicked)   
@@ -259,6 +264,7 @@ class StoryHelp:  ## storyboard help goes directly to showbiz
        
     def closeMenu(self):
         self.helpButton.storyFlag = False  
+        QTimer.singleShot(0, self.canvas.bkgMaker.closeBkgHelpMenu)
         self.table.close()
         if self.switch != '':
             self.canvas.setKeys('N')

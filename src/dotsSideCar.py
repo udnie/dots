@@ -67,14 +67,14 @@ class SideCar:
              self.canvas.showWorks.enablePlay()
                   
         for itm in self.scene.items(Qt.SortOrder.AscendingOrder):  
-            if itm.type in ('bkg', 'flat'):  ## make room for videoplayer and backdrop
+            if itm.type in ('bkg', 'flat'):  ## make room for videoplayer and firstFrame
                 itm.setZValue(itm.zValue()-1)  
             elif itm.zValue() > -50:
                 break    
             
         self.canvas.videoPlayer = VideoPlayer(self.canvas, fileName, src, loops)   
         self.scene.addItem(self.canvas.videoPlayer.videoItem)  ## zValue set to cover screen  
-        QTimer.singleShot(300, self.canvas.videoPlayer.setBackDrop) 
+        QTimer.singleShot(300, self.canvas.videoPlayer.setfirstFrame) 
     
     def looper(self):
         if self.canvas.videoPlayer:  

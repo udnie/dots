@@ -1,4 +1,8 @@
 
+
+
+from PyQt6.QtCore       import QTimer
+
 from dotsSideGig        import Grid, DemoAvailable
 from dotsSideCar        import SideCar 
 from dotsSideCar2       import SideCar2 
@@ -95,17 +99,19 @@ class ShowBiz:
                             if self.scene.selectedItems():
                                 self.sideCar2.deleteSelected() 
                             elif len(self.scene.items()) > 0:
-                                self.sideCar2.sendPixKeys('del')              
+                                self.sideCar2.sendPixKeys('del')          
                         case 'J':                   ## view a play file's records
                             if dlist := self.showRunner.openPlay(self.canvas.openPlayFile):  
                                 self.showRunner.makeTableView(dlist, 'view')   
-                        case 'L':                   ## load a .play file
-                            self.showRunner.loadPlay()         
+                        case 'L':                  
+                            self.showRunner.loadPlay()  ## load a .play file    
                         case 'M':
-                            self.mapper.toggleMap() if self.scene.selectedItems() or self.sideCar.hasHiddenPix() \
-                                else self.helpButtons.openMenus()  ## shows storyboard if nothing mapped
-                        case 'N':
-                            self.helpMaker.menuHelp()  ## called from help menus to avoid 'M' conflicts
+                            if self.scene.selectedItems() or self.sideCar.hasHiddenPix():
+                                self.mapper.toggleMap() 
+                            else:
+                                self.sideCar2.sendPixKeys('M')  ## open matte
+                        case 'N':     
+                            QTimer.singleShot(0, self.canvas.showbiz.helpMaker.menuHelp) 
                         case 'O':
                             self.sideCar.clearWidgets()  
                             self.sideCar.toggleOutlines()   ## run from shadowWorks            
@@ -132,7 +138,7 @@ class ShowBiz:
         elif len(self.scene.items()) == 0:    
             if self.demoAvailable:  ## does the demo directory exist 
                 self.canvas.clear()  
-            if key in ('A','D','J','L','M','P','S'):                 
+            if key in ('A','D','J','L','N','P','S'):                 
                 match key:
                     case 'A': 
                         self.bkgMaker.openBkgFiles() 
@@ -141,10 +147,8 @@ class ShowBiz:
                             self.helpMenus.setMenu(key)
                     case 'J':                   ## view a play file's records
                         self.showRunner.loadPlay('table')  
-                    case 'L':                   ## load a play file
-                        self.showRunner.loadPlay()  
-                    case 'M':
-                        self.helpMaker.menuHelp()       ## show help menus(all)
+                    case 'L':               
+                        self.showRunner.loadPlay()  ## load a play file
                     case 'P':  
                         self.pathMaker.initPathMaker()  ## switch to pathmaker
                     case 'S':   

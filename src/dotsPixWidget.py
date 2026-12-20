@@ -29,6 +29,8 @@ class PixWidget(QWidget):
               
     def mousePressEvent(self, e):
         self.save = e.globalPosition()  ## works the best, needs to change for PyQt6
+        if self.switch != '':
+            self.canvas.setKeys('N')   
         e.accept()
 
     def mouseMoveEvent(self, e):

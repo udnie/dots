@@ -1,7 +1,7 @@
 
 import os.path
 
-from PyQt6.QtCore       import Qt, QEvent, QPoint, pyqtSlot
+from PyQt6.QtCore       import Qt, QEvent, QPoint, pyqtSlot, QTimer
 from PyQt6.QtGui        import QColor, QPen
 from PyQt6.QtWidgets    import QWidget
                
@@ -10,7 +10,7 @@ from dotsShared         import common, MoveKeys, PathsItem, Outline
 
 from dotsPathWays       import PathWays
 from dotsPathEdits      import PathEdits
-from dotsPathWorks      import PathWorks, PathHelp
+from dotsPathWorks      import PathWorks
 from dotsMapMaker       import MapMaker
 
 from dotsDoodleMaker    import DoodleMaker
@@ -103,7 +103,6 @@ class PathMaker(QWidget):
         self.npts = 0  ## used by addNewPathPts
         self.last = 0
              
-        self.pathSet = False
         self.pathTestSet = False
         self.addingNewPath = False
         self.pathChooserSet = False
@@ -174,6 +173,7 @@ class PathMaker(QWidget):
             if self.addingNewPath:  ## draws path
                 if e.type() == QEvent.Type.MouseButtonPress and \
                     e.buttons() == Qt.MouseButton.LeftButton:
+                        
                     self.edits.npts = 0  
                     self.edits.last = e.pos()
                     self.addNewPathPts(QPoint(e.pos()))  
@@ -185,18 +185,29 @@ class PathMaker(QWidget):
                 elif e.type() == QEvent.Type.MouseButtonRelease:
                     self.addNewPathPts(QPoint(e.pos()))
                     self.updateNewPath() 
-               
-            ## add pathWidget - right mouse click
-            if e.type() == QEvent.Type.MouseButtonPress:
-                if e.button() == Qt.MouseButton.RightButton:
-                    self.pathWorks.addWidget() if not self.pathWorks.widget \
-                        else self.pathWorks.closeWidget() 
+            else:
+                if e.type() == QEvent.Type.MouseButtonPress and \
+                    e.buttons() == Qt.MouseButton.RightButton:
+                        self.pathWorks.addWidget() if not self.pathWorks.widget \
+                            else self.pathWorks.closeWidget() 
+                
+                elif e.type() == QEvent.Type.MouseButtonPress and \
+                    e.buttons() == Qt.MouseButton.LeftButton:  
+                       
+                    if self.pathWorks.widget:
+                        QTimer.singleShot(10, self.pathWorks.closeWidget)
                         
-                elif e.button() == Qt.MouseButton.LeftButton:
-                    if self.canvas.offMenuClick:
+                    elif self.pathMaker.chooser:
+                        self.pathMaker.pathChooserOff()
+                          
+                    elif len(self.scene.items()) == 0 or self.path:    ## pathHelp
+                        if not self.pathMaker.editingPts:
+                            QTimer.singleShot(10, self.canvas.helpButton.openMenus)
+                        
+                    elif self.canvas.offMenuClick:
                         self.canvas.offMenuClick.closeMenu() 
-                        self.canvas.offMenuClick = None
-                                    
+                        self.canvas.offMenuClick = None  
+                        
         return QWidget.eventFilter(self, source, e)
 
 ### --------------------------------------------------------
@@ -286,7 +297,7 @@ class PathMaker(QWidget):
                     return None 
                 self.preCleanUp()
                 self.pathWorks.closeWidget() 
-                self.pathWorks.closeMenu()             
+                self.pathWorks.closeHelpMenu()             
                 if where != 'Path Menu':  where = 'pathMaker'  ## used by Doodle
                 self.chooser = DoodleMaker(self.canvas, where) 
                 b = getCtr(-270,-350)      
@@ -323,15 +334,12 @@ class PathMaker(QWidget):
         self.path.setPen(QPen(QColor(self.color), 3, Qt.PenStyle.DashDotLine))
         self.path.setZValue(common['pathZ']) 
         self.scene.addItem(self.path)
-        self.pathSet = True
-    
+  
     def removePath(self):       
-        if self.pathSet:
+        if self.path:
             self.pathWays.removeWayPtTags()
-            if self.path:
-                self.scene.removeItem(self.path)
-            self.pathSet = False
-            self.path = None
+            self.scene.removeItem(self.path)
+        self.path = None
                                         
 ### -------------------- dotsPathMaker ---------------------
 

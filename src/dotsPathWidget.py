@@ -1,7 +1,7 @@
 
 import os.path
 
-from PyQt6.QtCore       import Qt, QPoint, QRectF, QPointF
+from PyQt6.QtCore       import Qt, QPoint, QRectF, QPointF, QTimer
 from PyQt6.QtGui        import QColor, QPen, QPainter
 from PyQt6.QtWidgets    import QSlider, QWidget, QGroupBox, QDial, QLabel, \
                                QHBoxLayout, QVBoxLayout, QPushButton, QVBoxLayout
@@ -31,6 +31,8 @@ class PathWidget(QWidget):
               
     def mousePressEvent(self, e):
         self.save = e.globalPosition()
+        if self.switch != '':
+            self.canvas.setKeys('N')   
         e.accept()
 
     def mouseMoveEvent(self, e):
@@ -108,8 +110,13 @@ class PathWidget(QWidget):
 
         if self.switch == '':
             self.pathMaker = parent
+            self.canvas    = self.pathMaker.canvas
             self.pathWays  = self.pathMaker.pathWays
             self.sideCar = side
+            if self.canvas.offMenuClick:  
+                self.canvas.offMenuClick.closeMenu() 
+            if self.pathMaker.chooser:
+                self.pathMaker.pathChooserOff()      
         else:
             self.canvas = parent
         
@@ -119,7 +126,7 @@ class PathWidget(QWidget):
         self.save  = QPointF()
         self.label = QLabel('', alignment=Qt.AlignmentFlag.AlignCenter)
               
-        self.WidgetW, self.WidgetH = 355.0, 285.0
+        self.WidgetW, self.WidgetH = 360.0, 285.0
         
         self.rotate = 0
         self.scale  = 1.0
@@ -229,7 +236,7 @@ class PathWidget(QWidget):
     def buttonGroup(self):
         groupBox = QGroupBox('PathMaker   ')
         groupBox.setAlignment(Qt.AlignmentFlag.AlignCenter)
-        groupBox.setFixedWidth(125)
+        groupBox.setFixedWidth(130)
         groupBox.setStyleSheet(
             'background: rgb(245, 245, 245);\n'
             'font-size: 14pt;\n'
@@ -242,7 +249,7 @@ class PathWidget(QWidget):
         editBtn = QPushButton('Edit Path')
         centerBtn = QPushButton('Center')
         self.newBtn = QPushButton('New Path')
-        filesBtn = QPushButton('Path Files')  
+        filesBtn = QPushButton('Path Chooser')  
         delBtn  = QPushButton('Delete')
         quitBtn = QPushButton('Close')
         
@@ -270,6 +277,7 @@ class PathWidget(QWidget):
         hbox.addWidget(delBtn)
         hbox.addWidget(filesBtn) 
         hbox.addWidget(quitBtn)
+        hbox.addSpacing(5)
                 
         groupBox.setLayout(hbox)
         return groupBox
