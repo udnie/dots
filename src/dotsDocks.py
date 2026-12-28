@@ -216,7 +216,7 @@ def addBkgBtnGroup(self):
     bkgGroup.setAlignment(Qt.AlignmentFlag.AlignHCenter)
 
     self.btnAddBkg   = QPushButton(" Add ")    
-    self.btnBkgColor = QPushButton("Color")
+    self.btnBkgColor = QPushButton("Flats")
     self.btnSaveFlat = QPushButton("Save")
 
     layout = QHBoxLayout()    

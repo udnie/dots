@@ -78,18 +78,23 @@ class AnimationHelp:
         x, y = getVuCtr(self.canvas);  z = 50
         
         if self.token == 'pix':  ## from the sprite
-             b = self.pixitem.boundingRect()
-             width = b.width() + 20      
-             
-        elif self.token == 'on':  ## from help menus 
-             x, y = getVuCtr(self.canvas)
-             pos = QPoint(x + off, int(y - (height/2)) + 50)
-             width = 0   
+            b = self.pixitem.sceneBoundingRect()
+            p = self.canvas.mapToGlobal(QPoint(int(b.x()), int(b.y())))
+            x, y, s = p.x() + int(b.width()) + 20, p.y() - 35, int(b.y() + height)
+            if s > common['DotsH'] - 35:
+                y = y - (s - common['DotsH']) - 35
+            self.table.move(x, y) 
                   
-        if token == 'story':  ## from storyboard - pos comes from QCursor
-            width, z = width*.55, 100 
-                     
-        self.table.move(int(pos.x()) + int(width), int(pos.y())-z)
+        else:
+            if self.token == 'on':  ## from help menus 
+                x, y = getVuCtr(self.canvas)
+                pos = QPoint(x + off, int(y - (height/2)) + 50)
+                width = 0   
+                
+            elif self.token == 'story':  ## from storyboard - pos comes from QCursor
+                width, z = width*.55, 100 
+              
+            self.table.move(int(pos.x()) + int(width), int(pos.y())-z)
         
         self.table.show() 
  
@@ -99,7 +104,7 @@ class AnimationHelp:
             try:        
                 tag = self.table.item(self.table.currentRow(), 0).text().strip()   
                 if self.token == 'pix' and tag == 'Path Chooser': 
-                    QTimer.singleShot(25, partial(self.canvas.pathMaker.pathChooser, 'Path Menu'))   
+                    QTimer.singleShot(20, partial(self.canvas.pathMaker.pathChooser, 'Path Menu'))   
                 elif tag != '':        
                     self.setTag(tag)  ## non-path selection
                     self.mapper.toggleTagItems('anime')  
@@ -160,7 +165,7 @@ class Works:  ## extends pixitem and pixwidget
         self.pix.scene.removeItem(self.pix)
       
     def animeMenu(self):  ## from pixwidget
-        self.closeWidget()
+        self.canvas.sideCar.clearWidgets()
         self.pix.setSelected(True)
         x, y = self.makeXY()   
         if self.canvas.animeHelp:

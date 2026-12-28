@@ -82,7 +82,7 @@ class BkgItem(QGraphicsPixmapItem):  ## a background
         self.locked = False
          
         self.width  = self.imgFile.width()
-        self.height = self.imgFile.height() 
+        self.height = self.imgFile.height()
             
         self.setMirrored(False)
                                                  
@@ -110,7 +110,6 @@ class BkgItem(QGraphicsPixmapItem):  ## a background
         self.setFlag(QGraphicsPixmapItem.GraphicsItemFlag.ItemIsMovable, False)  ## locked
           
         self.key = ''    
-        self.dragCnt = 0
         self.save = QPointF()  
         
         play, rot = '', 0
@@ -135,55 +134,46 @@ class BkgItem(QGraphicsPixmapItem):  ## a background
     def mousePressEvent(self, e): 
         if not self.canvas.pathMakerOn and not self.canvas.videoPlayer:       
             if e.buttons() == Qt.MouseButton.LeftButton:  
-                if self.matteWidget:
-                    self.matteWidget.shared('H')
-                    return
-        
-                if self.bkgMaker.widget:
+    
+                if self.bkgMaker.helpMenu:  
+                    QTimer.singleShot(10, partial(self.shared, self.key)) \
+                        if self.key in self.sharedKeys else self.bkgMaker.closeBkgHelpMenu()
+
+                elif self.bkgMaker.widget:
                     self.bkgMaker.closeWidget()
             
                 elif self.canvas.helpButton.storyFlag:
                     QTimer.singleShot(10, self.canvas.helpButton.closeMenus) 
-                
-                elif self.bkgMaker.helpMenu:  
-                    if self.key in self.sharedKeys:
-                        QTimer.singleShot(10, partial(self.shared, self.key)) 
-                    else:
-                        self.bkgMaker.closeBkgHelpMenu()
-                else:
+                           
+                elif not self.canvas.animeHelp:
+                    self.canvas.sideCar.clearWidgets()
                     self.openHelpMenu()
-        
-                self.canvas.mapper.clearTagGroup()
-                        
-            elif e.buttons() == Qt.MouseButton.RightButton:
-                if self.matteWidget:
-                    self.matteWidget.shared('H')
-                    return
-                     
-                if not self.bkgMaker.widget:
-                    self.bkgMaker.addWidget(self)
                     
-                QTimer.singleShot(10, self.canvas.helpButton.closeMenus)
-                self.bkgMaker.closeBkgHelpMenu() 
+                elif self.canvas.animeHelp:
+                    self.canvas.sideCar.closeAnimeHelp()
+                                 
+                self.canvas.mapper.clearTagGroup()
+                                         
+            elif e.buttons() == Qt.MouseButton.RightButton:
                 
-                if self.direction == '':
+                if self.bkgMaker.helpMenu:
+                    QTimer.singleShot(10, self.canvas.helpButton.closeMenus)
+                    self.bkgMaker.closeBkgHelpMenu()
+                      
+                if self.canvas.animeHelp:
+                    self.canvas.sideCar.closeAnimeHelp()   
+         
+                else:
+                    self.bkgMaker.addWidget(self) if not self.bkgMaker.widget else \
+                        self.bkgMaker.closeWidget()
+                      
+                if self.bkgMaker.widget and self.direction == '':
                     self.bkgMaker.bkgTrackers.resetTracker(self)
                     self.bkgMaker.resetSliders(self)  
-               
-            if self.key in self.sharedKeys:
-                QTimer.singleShot(10, partial(self.shared, self.key))   
-                      
-            self.initX, self.initY = self.x, self.y  
-            self.dragCnt = self.mapToScene(e.pos())                               
+                                      
             e.accept()   
-              
-    def mouseReleaseEvent(self, e):
-        self.key = ''
-        e.accept()   
-                
+                              
     def shared(self, key):  ## from helpMenu and keyboard
-        print(key)
-        
         if not self.canvas.pathMakerOn: 
             match key: 
                 case 'del':    
@@ -205,7 +195,8 @@ class BkgItem(QGraphicsPixmapItem):  ## a background
                 case 'F':          ## flip it
                     self.setMirrored(False) if self.flopped else self.setMirrored(True)                            
                 case 'M':
-                    self.bkgWorks.openMatte(self)      
+                    if not self.matteWidget:
+                        self.bkgWorks.openMatteWidget(self)      
                 case 'T':     
                     self.bkgMaker.lockBkg(self) if not self.locked else \
                         self.bkgMaker.unlockBkg(self)
@@ -216,7 +207,12 @@ class BkgItem(QGraphicsPixmapItem):  ## a background
                         self.scrollWidget = ScrollWidget(self, settings)  ## instantiated by canvas as well        
                     elif self.scrollWidget:
                         self.bkgScrollWrks.closeScrollWidget()
-                 
+            key = ''
+                
+    def mouseReleaseEvent(self, e):
+        self.key = ''
+        e.accept()            
+                         
 ### --------------------------------------------------------             
     def tagThis(self):
         p = QCursor.pos()
@@ -227,16 +223,7 @@ class BkgItem(QGraphicsPixmapItem):  ## a background
         self.bkgMaker.closeWidget()    
         self.bkgMaker.helpMenu = BkgHelp(self) 
         self.canvas.offMenuClick = self.bkgMaker.helpMenu
-           
-    def closeMatteWidget(self):
-        if self.matteWidget:   
-            if self.matteWidget.skynet:
-                self.matteWidget.skynet.close()        
-                self.matteWidget.skynet = None
-            self.matteWidget.close() 
-            self.matteWidget = None
-            self.bkgMaker.view.grabKeyboard()
-        
+
 ### -------------------------------------------------------- 
     ''' first' has already set its setScrollerPath and value equals self.pos(). 
         ItemChange drives the scrolling background - scrolling to the right triggers the
@@ -317,11 +304,7 @@ class BkgItem(QGraphicsPixmapItem):  ## a background
             self.width > (common['ViewW'] + 10):
             return True
         return False
-    
-    def notScrollable(self):
-        MsgBox('Not Scrollable and Unable to Fulfill your Request...', 5) 
-        self.bkgScrollWrks.clearBkgScrolling()
-                  
+          
     def setMirrored(self, bool, switch=1):  ## mirrors this background not text
         self.flopped = bool  
         

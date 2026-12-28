@@ -3,7 +3,6 @@ import os
 import time
 
 from PyQt6.QtCore       import Qt, pyqtSignal
-from PyQt6.QtGui        import QPainter
 from PyQt6.QtWidgets    import QGraphicsView
 
 from dotsSideGig        import MsgBox
@@ -15,8 +14,9 @@ from dotsMapMaker       import MapMaker
 ### ------------------ dotsControlView ---------------------
 ''' A class used to create the control view, adding drag and drop, 
     processing keyboard entry, special characters and those with 
-    modifiers. Exception - when a widget grabs the keyboard.
-    Thanks to tpoveda@ https://gist.github.com/tpoveda for posting
+    modifiers. Exception - when a widget grabs the keyboard. '''
+    
+''' Thanks to tpoveda@ https://gist.github.com/tpoveda for posting
     - got me started. ''' 
 ### --------------------------------------------------------
 class ControlView(QGraphicsView):
@@ -34,17 +34,6 @@ class ControlView(QGraphicsView):
         self.setObjectName('ControlView')
         self.setScene(self.canvas.scene)
          
-        self.setRenderHints(
-            QPainter.RenderHint.Antialiasing | 
-            QPainter.RenderHint.TextAntialiasing | 
-            QPainter.RenderHint.SmoothPixmapTransform
-        )
-        
-        self.setStyleSheet('border: 1px solid rgb(160,160,160)')
-
-        self.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        self.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-
         self.setAcceptDrops(True)  
       
         self.setFocusPolicy(Qt.FocusPolicy.StrongFocus)

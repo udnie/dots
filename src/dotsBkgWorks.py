@@ -7,8 +7,8 @@ from PyQt6.QtGui        import QColor, QPen
 from PyQt6.QtWidgets    import QGraphicsEllipseItem, QColorDialog
                        
 from dotsShared         import common, paths
-from dotsBkgMatte       import Matte
 from dotsAnimation      import Node
+from dotsBkgMatte       import Matte
 
 Ten = 10.0    ## the 'first' scrolling background rate - it's always 10
 LRF = 1.00    ## modifies 'left' 'right' 'first' Ten value if necessary - not used
@@ -86,7 +86,10 @@ class BkgWorks:
             
             if bkg.direction in ('left', 'right'):
                 calculated_rate = Ten * (1.0 + (common['ViewW'] / bkg.width))  
-                          
+                
+                ## doing some testing
+                # print(f'screenRate: {(common['ViewW'] / bkg.width):.2f}  {(bkg.width / common['ViewW']):.2f}')
+                      
             elif bkg.direction == 'vertical':
                 calculated_rate = Ten * (1.0 + (bkg.height / common['ViewH'])) 
                      
@@ -117,7 +120,10 @@ class BkgWorks:
             path.setDuration(int(common['ViewH'] * (bkg.rate*fact)))   
             path.setStartValue(QPoint(0, bkg.runWay + settings['RunWay']))  ## RunWay shortens the number of pixels to ShowTime as
             path.setEndValue(QPoint(0, -bkg.height))                        ## bkg.runWay is a negative value
-          
+       
+        # print(f'first: {int(common['ViewW'] * (bkg.rate*fact))} {int(common['ViewW'])}'
+        #       f' {bkg.rate}')
+       
         group = QParallelAnimationGroup()
         group.addAnimation(path)
     
@@ -145,6 +151,9 @@ class BkgWorks:
             path.setStartValue(QPoint(0, common['ViewH']))
             path.setEndValue(QPoint(0, -bkg.height))
             
+        # print(f'next:  {int(common['ViewW'] * (bkg.rate*fact))} {int(common['ViewW'])}'
+        #       f' {bkg.rate}')
+             
         group = QParallelAnimationGroup()
         group.addAnimation(path)
         
@@ -206,6 +215,22 @@ class BkgWorks:
         self.bkgItem.scene.removeItem(self.target)
         dialog.close()
   
+    def openMatteWidget(self, bkg):  ## runs from bkgWidget
+        if not bkg.matteWidget:
+            self.closeMatteWidget(bkg)  ## closes matteWidget as well
+        bkg.matteWidget = Matte(bkg)
+        if self.bkgMaker.widget:
+            QTimer.singleShot(10, self.bkgMaker.closeWidget)
+  
+    def closeMatteWidget(self, bkg):
+        if bkg.matteWidget:   
+            if bkg.matteWidget.skynet:
+                bkg.matteWidget.skynet.close()        
+                bkg.matteWidget.skynet = None
+            bkg.matteWidget.close() 
+            bkg.matteWidget = None
+            self.bkgMaker.view.grabKeyboard()
+  
     def centerBkg(self):
         if self.bkgItem and self.bkgItem.type == 'bkg':  
             width = self.bkgItem.imgFile.width()
@@ -213,15 +238,7 @@ class BkgWorks:
             self.bkgItem.x = (common['ViewW']- width)/2
             self.bkgItem.y = (common['ViewH']- height)/2
             self.bkgItem.setPos(self.bkgItem.x, self.bkgItem.y) 
-                                        
-    def openMatte(self, bkg):  ## runs from bkgWidget
-        self.closeWidget()  ## closes matteWidget as well
-        self.bkgItem.matteWidget = Matte(bkg)
-        
-    def closeWidget(self):
-        self.bkgMaker.closeWidget()  ## no matte
-        self.bkgItem.closeMatteWidget()    
-                                                                                                                                                                                                  
+                                                                                                                                                                                                                                          
 ### --------------------- dotsBkgWorks ---------------------
 
 

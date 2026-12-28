@@ -38,8 +38,8 @@ class BkgMaker:
     def init(self):
         self.flat = None
         self.widget = None  ## there is only one
-        self.helpMenu = None
         
+        self.helpMenu = None
         self.storyHelp2 = None  ## do it here as there's no storyboard
         
         self.factor = 1.0  ## sets the factor and mirroring defaults in bkgItem
@@ -58,12 +58,15 @@ class BkgMaker:
             return
         Q = QFileDialog()   ## open only background  
         Q.Option.DontUseNativeDialog
+        
         file, _ = Q.getOpenFileName(self.canvas,
             'Choose an image file to open', paths['bkgPath'],
             'Images Files(*.bmp *.jpg *.png *.bkg *.JPG *.PNG *.mov *.mp4)')
+        
         if file:  ## it's either a flat or an jpg/png or a video
             if file.endswith('.mov') or file.endswith('.mp4'): 
                 QTimer.singleShot(100, partial(self.canvas.sideCar.addVideo, file)) 
+                
             else:
                 file = paths['bkgPath'] + os.path.basename(file)  
                 self.openFlatFile(file) if file.endswith('.bkg') else self.addBkg(file)
@@ -78,17 +81,15 @@ class BkgMaker:
         if not bkg:
             return
     
-        bkg.setZValue(common['bkgZ'])  ## always on top              
+        bkg.setZValue(common['bkgZ'])  ## added always on top              
         self.scene.addItem(bkg)    
    
         self.updateZvals(bkg)  ## update other bkg zvalues 
-        self.setXY(bkg)
+        self.setXY(bkg)  ## problably no longer needed
   
         self.bkgTrackers.addTracker(bkg)  ## always - even if not a scroller   
         self.lockBkg(bkg)  ## always lock it
-                        
-        bkg.setFlag(QGraphicsPixmapItem.GraphicsItemFlag.ItemIsMovable, False) 
-                                          
+                                                        
 ### --------------------------------------------------------
     def openFlatFile(self, file):  ## read from .bkg file - a 'flat'
         try:
@@ -97,7 +98,7 @@ class BkgMaker:
         except IOError:
             MsgBox('openFlatFile: Error reading file', 5)
             return
-
+          
     def bkgColor(self):  ## from button or widget   
         if self.canvas.control in ControlKeys:  ## running animation
             return
@@ -115,7 +116,7 @@ class BkgMaker:
             if self.flat.zValue() == self.mapper.toFront():  ## top most screen item   
                 self.saveBkgColor()  
                 return  
-
+    
     def saveBkgColor(self):  ## write to .bkg file
         if not self.canvas.pathMakerOn:
             Q = QFileDialog()
@@ -136,13 +137,13 @@ class BkgMaker:
                 except IOError:
                     MsgBox('saveBkgColor: Error saving file', 5)
                 self.flat = None
-                                           
+                                             
 ### -------------------------------------------------------- 
     def addWidget(self, bkg):  ## background widget
-        self.closeWidget()  
+        self.canvas.sideCar.clearWidgets()
         if bkg.type == 'flat':
             return         
-        bkg.closeMatteWidget()  ## only reference
+        bkg.bkgWorks.closeMatteWidget(bkg)  
         self.widget = BkgWidget(bkg, self) 
         self.lockBkg(bkg)
         p = common['widgetXY']
@@ -176,11 +177,15 @@ class BkgMaker:
             self.helpMenu.closeMenu()
             self.helpMenu = None
             self.canvas.offMenuClick = None
+     
+    def closeFlat(self):
+        if self.flat:
+            QTimer.singleShot(10, self.flat.closeMenu) 
+            self.scene.removeItem(self.flat)
+            self.flat = None 
         
     def closeWidget(self):
-        if self.widget:
-            # self.closeStoryHelp()
-            # self.closeStoryHelp2() 
+        if self.widget: 
             self.widget.close()
             self.widget = None
             self.view.grabKeyboard()
@@ -213,8 +218,12 @@ class BkgMaker:
             bkg = None
             return
         
-        if where == '' and bkg.type == 'bkg':
-            self.bkgTrackers.delTracker(bkg.fileName)
+        if where == '' and bkg.type == 'bkg':  
+            if self.newTracker.get(bkg.fileName):
+                self.newTracker.pop(bkg.fileName) 
+                
+        if bkg.matteWidget:
+            bkg.bkgWorks.closeMatteWidget(bkg) 
             
         self.closeWidget()
         self.scene.removeItem(bkg)
@@ -273,7 +282,7 @@ class BkgMaker:
             if itm.type in ('bkg', 'flat'):
                 itm.setZValue(bkz)
                 bkz -= 1 
-        # self.canvas.sideCar.dump(called)
+        # self.canvas.sideCar.dump(called)  ### debug
                        
     def setXY(self, bkg):
         p = bkg.sceneBoundingRect()

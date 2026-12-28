@@ -3,7 +3,7 @@ import random
 import time
 
 from PyQt6.QtCore       import QEvent, QPointF, pyqtSlot, QRect, QPoint
-from PyQt6.QtGui        import QTransform, QCursor
+from PyQt6.QtGui        import QTransform, QPainter, QCursor
 from PyQt6.QtWidgets    import QWidget, QRubberBand, QGraphicsScene
                                         
 from dotsShared         import common, CanvasStr, PathStr, MoveKeys, PlayKeys
@@ -42,7 +42,21 @@ class StoryBoard(QWidget):
       
         self.view.setGeometry(QRect(0, 0, common['ViewW'], common['ViewH']))
         self.setFixedSize(common['ViewW'], common['ViewH'])
-            
+
+        self.view.setVerticalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        self.view.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+    
+        ''' seems there's an issue with images overfilling the view '''
+        self.view.setSceneRect(0, 0,  common['ViewW']-2, common['ViewH']-2)  
+        
+        self.view.setRenderHints(
+            QPainter.RenderHint.Antialiasing | 
+            QPainter.RenderHint.TextAntialiasing | 
+            QPainter.RenderHint.SmoothPixmapTransform
+        )
+        
+        self.view.setStyleSheet('border: 1px solid rgb(160,160,160)')
+      
         self.control = ''           ## variables are shared across some classes
         self.openPlayFile = ''      ## shared 
         self.pathList = []          ## used by animations and animation menu
@@ -118,39 +132,49 @@ class StoryBoard(QWidget):
                 else:    
                     self.pathMaker.pathKeys(self.key)  
                      
-### --------------------- event filter ---------------------- 
+### --------------------- event filter ----------------------
     def eventFilter(self, source, e): 
-         ## mostly used by mapper and rubberband for selecting sprites  
-        if not self.pathMakerOn:          
+        ''' mostly used by mapper and rubberband for selecting sprites ''' 
+        if not self.pathMakerOn:   
             if e.type() == QEvent.Type.MouseButtonPress and \
                 e.buttons() == Qt.MouseButton.LeftButton:
-        
+           
+                if self.animeHelp:
+                    QTimer.singleShot(10, self.canvas.sideCar.closeAnimeHelp)
+               
                 if self.videoPlayer:  ## show storyHelp 
                     self.canvas.helpButton.openMenus()
                     
                 elif not self.videoPlayer:    
-                    if len(self.scene.items()) == 0:  ## canvasHelp
-                        self.canvas.helpButton.openMenus()
+                    self.canvas.helpButton.openMenus() if len(self.scene.items()) == 0 \
+                        else self.helpButton.closeMenus() 
+                        
+                elif self.animeHelp:
+                    QTimer.singleShot(10, self.canvas.sideCar.closeAnimeHelp)
                         
                 elif self.canvas.offMenuClick:
                     self.canvas.offMenuClick.closeMenu() 
                     self.canvas.offMenuClick = None  
-             
+                        
             elif e.type() == QEvent.Type.MouseButtonPress and \
                 e.buttons() == Qt.MouseButton.RightButton:   
                     
                 self.origin = QPoint(e.pos())
                 self.mapper.clearTagGroup()  
                 
+                if self.animeHelp:
+                    QTimer.singleShot(10, self.canvas.sideCar.closeAnimeHelp)
+                
                 if self.canvas.bkgMaker.widget:
                     QTimer.singleShot(10, self.canvas.bkgMaker.closeWidget)  ## this works!!!
             
                 if self.videoPlayer:
                     QTimer.singleShot(10, self.canvas.helpButton.openMenus)
-                
-                elif not self.videoPlayer and len(self.scene.items()) == 0:
-                    self.helpButton.openMenus()  ## opens either canvas or storyboard help menu
-                                       
+ 
+                elif not self.videoPlayer:
+                    if len(self.scene.items()) == 0:
+                        self.helpButton.openMenus()  ## opens either canvas or storyboard help menu
+                         
                 elif self.sideCar.hasHiddenPix() or self.mapper.selections:
                     if not self.animationRunning:
                         self.mapper.updatePixItemPos()   
@@ -186,9 +210,10 @@ class StoryBoard(QWidget):
                 self.mapper.updatePixItemPos()    
                        
             elif e.type() == QEvent.Type.MouseButtonDblClick:
-                ## to preseve selections dbl-clk on an selection otherwise it 
-                ## will unselect all - possibly a default as it works the same as 
-                ## single click outside the map area do this if nothing at location          
+                ''' to preseve selections dbl-clk on an selection otherwise it
+                    will unselect all - possibly a default as it works the same as 
+                    single click outside the map area do this if nothing at location  
+                    ''' 
                 if p := self.scene.itemAt(QPointF(e.pos()), QTransform()):
                     if p and p.type != 'pix' and self.mapper.isMapSet():
                         self.mapper.removeMap()
@@ -255,13 +280,14 @@ class StoryBoard(QWidget):
         self.canvas.setFocus()
 
 ### --------------------------------------------------------
-    def contextMenuEvent(self, e):  ## if sprites are selected and right-mouse click
+    def contextMenuEvent(self, e): 
+        ''' if sprites are selected and right-mouse click '''
         if len(self.scene.selectedItems()) > 0:  ## don't remove e
             if self.animeHelp:
                 self.animeHelp = None
             self.animeHelp = AnimationHelp(self.canvas, QCursor.pos(), 'story')  
             self.animeHelp = self.animeHelp
-        e.accept()
+            e.accept()
         
 ### -------------------- dotsStoryBoard --------------------
 

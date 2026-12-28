@@ -87,7 +87,8 @@ class ButtonHelp:  ## includes pathMaker as well - see pathWorks
             else:
                 if self.storyFlag:
                     self.storyHelp.closeMenu() 
-                else:         
+                else:    
+                    self.canvas.sideCar.clearWidgets()     
                     if self.canvas.bkgMaker.helpMenu:
                         self.canvas.bkgMaker.closeBkgHelpMenu()    
                     self.storyHelp = StoryHelp(self, self.canvas) 
@@ -96,6 +97,7 @@ class ButtonHelp:  ## includes pathMaker as well - see pathWorks
             if self.pathFlag:
                 self.pathHelp.closeMenu()          
             else:
+                self.canvas.sideCar.clearWidgets()
                 self.pathHelp = PathHelp(self, self.canvas)
                 self.canvas.offMenuClick = self.pathHelp
                 self.pathFlag = True
@@ -105,12 +107,10 @@ class ButtonHelp:  ## includes pathMaker as well - see pathWorks
     def closeMenus(self,src=''):  ## used by showbiz not menus
         if not self.canvas.pathMakerOn:
             if self.canvasFlag:
-                self.canvasHelp.closeMenu() 
-                
+                self.canvasHelp.closeMenu()    
+                     
             elif self.storyFlag:
-         
-                QTimer.singleShot(10, self.canvas.bkgMaker.closeStoryHelp)
-                
+                QTimer.singleShot(10, self.canvas.bkgMaker.closeStoryHelp)        
             self.canvas.offMenuClick = None
         else:  
             if src == 'path' or self.pathFlag:

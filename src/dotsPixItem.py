@@ -1,5 +1,5 @@
 
-from PyQt6.QtCore       import Qt, QPoint, pyqtSlot, QPointF
+from PyQt6.QtCore       import Qt, QPoint, pyqtSlot, QPointF, QTimer
 from PyQt6.QtGui        import QImage, QPen, QPixmap, QColor, QCursor, QTransform
 from PyQt6.QtWidgets    import QGraphicsPixmapItem
 
@@ -13,7 +13,7 @@ from dotsShadowMaker    import ShadowMaker  ## imports opencv thru Shadow
 from dotsAnimation      import fin
 
 TagKeys = ('/','enter','return') 
-SharedKeys = ('F','H','T','del','tag','shift','enter','return')
+SharedKeys = ('F','M','T','del','tag','shift','enter','return')
 
 ### --------------------- dotsPixItem ----------------------
 ''' Primary dots screen object - a sprite, helpMenu in HelpMonkey '''
@@ -41,7 +41,7 @@ class PixItem(QGraphicsPixmapItem):
         self.shadowMaker = ShadowMaker(self)  ## returns isActive equals False if from shadow_dummy
         
         self.works = Works(self.canvas, self)  ## functions and PixSizes moved from here
-        self.help = None
+        self.helpMenu = None
           
         img = None
         img = QImage(self.fileName)
@@ -134,18 +134,34 @@ class PixItem(QGraphicsPixmapItem):
                     
     def mousePressEvent(self, e):   
         if not self.canvas.animationRunning: ## 'resume', 'pause' - animation running
-            ## right mouse clk triggers Animation menu (context menu) on selected screen items
-            if e.button() == Qt.MouseButton.RightButton:
+            ''' right mouse clk triggers Animation menu (context menu) on selected screen items '''
+            if e.buttons() == Qt.MouseButton.RightButton:  ## left button selects pixitem
                 if len(self.scene.selectedItems()) == 0:
-                    self.addWidget()  ## nothing selected - add pixWidget
-                    e.accept()
-            elif self.key in self.sharedKeys:
-                self.shared(self.key)                  
+                    self.addWidget() if not self.widget else \
+                        self.works.closeWidget()  ## nothing selected - add pixWidget
+
+                elif self.canvas.animeHelp:
+                    self.canvas.sideCar.closeAnimeHelp()
+                    
+            elif e.buttons() == Qt.MouseButton.LeftButton:  
+                if self.key in self.sharedKeys:
+                    self.shared(self.key) 
+                    
+                elif self.canvas.animeHelp:
+                    self.canvas.sideCar.closeAnimeHelp()
+                
+                elif self.widget:
+                    self.works.closeWidget() 
+                               
+                elif self.helpMenu: 
+                    self.closeHelpMenu()
+                        
             self.initX, self.initY = self.x, self.y  
             self.dragAnchor = self.mapToScene(e.pos())
-        e.accept()
+            e.accept()
 
-    def shared(self, key):  ## with help menu 
+    def shared(self, key):  ## with helpMenu
+        if key == 'M': key = 'H'
         match key:
             case 'del':   
                 self.deletePix()        
@@ -160,16 +176,23 @@ class PixItem(QGraphicsPixmapItem):
                 self.tagThis()                        
             case 'F':                           ## flop it
                 self.setMirrored(False) if self.flopped else self.setMirrored(True)  
-            case 'H':  
-                self.openMenu()     
+            case 'H': 
+                self.openMenu() if not self.helpMenu else self.closeHelpMenu() 
+        key = ''    
 
     def openMenu(self):
-        self.works.closeWidget()
+        self.canvas.sideCar.clearWidgets()
         x, y = self.works.makeXY()  
-        self.help = PixHelp(self, x, 'pix')
-        self.canvas.offMenuClick = self.help
-            
-### --------------------------------------------------------
+        self.helpMenu = PixHelp(self, x, 'pix')
+        self.canvas.offMenuClick = self.helpMenu
+        
+    def closeHelpMenu(self):
+        if self.helpMenu:
+            self.helpMenu.closeMenu()
+            self.helpMenu = None
+            self.canvas.offMenuClick = None
+     
+### -------------------------------------------------------
     def mouseMoveEvent(self, e):
         if 'frame' in self.fileName or self.locked:
             return
@@ -181,7 +204,7 @@ class PixItem(QGraphicsPixmapItem):
             self.dragCnt +=1
             if self.key == 'opt' and self.dragCnt % 10 == 0:  
                 self.works.cloneThis() 
-        e.accept()
+            e.accept()
             
     def mouseReleaseEvent(self, e): 
         self.dragCnt = 0   
@@ -196,19 +219,25 @@ class PixItem(QGraphicsPixmapItem):
                 self.canvas.setKeys('')      
                 if not self.isHidden or self.isSelected():
                     self.setSelected(True) 
-                    return      
+                    return           
+            
             if self.key in self.sharedKeys:
                 return   
+            
             if self.isHidden:  ## otherwise you're stuck if others are selected as the others will become hidden
                 self.setSelected(True) 
                 self.isHidden = False  
+                
             elif self.canvas.key not in self.sharedKeys:
                 if not self.isSelected():
-                    self.setSelected(True)  
+                    self.setSelected(True)
+                      
                 elif self.isSelected():
                     self.setSelected(False)
                 self.isHidden = False 
-        e.accept()
+                    
+            self.canvas.sideCar.clearWidgets()
+            e.accept()
 
 ### --------------------------------------------------------
     def itemChange(self, change, value):  ## continue to updatePath when animated
@@ -219,7 +248,8 @@ class PixItem(QGraphicsPixmapItem):
 
 ### --------------------------------------------------------
     def addWidget(self):  ## won't work in works 
-        self.works.closeWidget()
+        # self.works.closeWidget()
+        self.canvas.sideCar.clearWidgets()
         self.widget = PixWidget(self)   
          
         x, y = self.works.makeXY()  ## uses maptoGlobal   
@@ -239,7 +269,7 @@ class PixItem(QGraphicsPixmapItem):
                 self.works.closeWidget()
                 MsgBox("No Shadows for BatWings", 4)
                 return 
-            if not self.shadowMaker.shadow and self.shadowMaker.isOpenCV:
+            elif not self.shadowMaker.shadow and self.shadowMaker.isOpenCV:
                 self.shadowMaker.works.cleanUpShadow()
                 self.shadowMaker.init()  ## this holds much of the shadows state   
                 self.shadowMaker.addShadow(self.x, self.y, common["ViewW"],common["ViewH"])
@@ -256,6 +286,7 @@ class PixItem(QGraphicsPixmapItem):
         
     def tagThis(self):
         p = QCursor.pos()
+        self.canvas.mapper.clearTagGroup()
         tagBkg(self, self.canvas.mapFromGlobal(QPoint(p.x(), p.y()-20))) 
 
 ### --------------------------------------------------------       

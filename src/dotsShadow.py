@@ -79,13 +79,25 @@ class Shadow(QGraphicsPixmapItem):  ## initPoints, initShadow, setPerspective
         
     def mousePressEvent(self, e): 
         self.save = self.mapToScene(e.pos())
+        
         if e.button() == Qt.MouseButton.RightButton: 
-            self.maker.addWidget(self)  ## only place it's used 
-        elif self.key in self.sharedKeys:
-            self.shared(self.key)  
+            self.maker.addWidget(self) if not self.maker.widget else self.maker.works.closeWidget()
+            
+        elif e.button() == Qt.MouseButton.LeftButton:
+            if self.key in self.sharedKeys:
+                self.shared(self.key) 
+                
+            elif self.maker.widget:
+                self.maker.works.closeWidget()
+                
+            elif self.maker.help:
+                self.maker.closeHelpMenu()
+    
         e.accept() 
 
     def shared(self, key):  ## with help menuu
+        if key == 'M':
+            key = 'H'
         match key:
             case 'del':    
                 self.delete()      
@@ -96,7 +108,7 @@ class Shadow(QGraphicsPixmapItem):  ## initPoints, initShadow, setPerspective
             case 'tag':                  ## '\' backslash just show it 
                 self.tagThis()
             case 'H':  
-                self.maker.openMenu() 
+                self.maker.openMenu() if not self.maker.help else self.maker.closeHelpMenu()
             case 'T':     
                 self.linkShadow() if not self.maker.linked else \
                     self.unlinkShadow()

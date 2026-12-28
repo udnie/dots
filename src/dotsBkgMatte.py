@@ -14,9 +14,9 @@ from dotsTableModel     import TableWidgetSetUp, QC, QL, QH
 matteKeys = {
     'B':    'Black Matte Color',  
     'C':    'Change Matte Color', 
-    'delete':  'Delete Background',
+    'delete':   'Delete Background',
     'G':    'Grey Matte Color',
-    'H':    'Matte Help Menu',
+    'Click':    'This Help Menu',
     'P':    'Photo Background', 
     'Q':    'Close Matte', 
     'V':    'Vary Matte Height',
@@ -29,7 +29,7 @@ matteKeys = {
     'S':        'Stop Animation',
 }
 
-SharedKeys = ('B','C', 'del', 'G', 'H', 'P', 'Q', 'R', 'S', 'V', 'W', 'X', 'Space', '<', '>')
+SharedKeys = ('B','C','del','G','P','Q','R','S','V','W','X','Space','<', '>')
 
 ### --------------------- dotsBkgMatte ---------------------     
 ''' 
@@ -38,7 +38,7 @@ SharedKeys = ('B','C', 'del', 'G', 'H', 'P', 'Q', 'R', 'S', 'V', 'W', 'X', 'Spac
     
     It seems Qt5 is alittle different as to how it works
     compared to Qt6 and required some additional changes - 
-    that's why the '## 5' and '##-5' tokens.
+    thas why the '## 5' and '
 '''
 ### --------------------------------------------------------      
 class Matte(QWidget):  ## opens itself
@@ -86,7 +86,7 @@ class Matte(QWidget):  ## opens itself
         if e.button() == Qt.MouseButton.RightButton or \
             e.button() == Qt.MouseButton.LeftButton:
                 self.shared('H')  
-        e.accept()
+                e.accept()
                
     def mouseReleaseEvent(self, e): 
         self.setFocus() 
@@ -135,7 +135,7 @@ class Matte(QWidget):  ## opens itself
             case 'C':      ## change color
                 self.brush = self.lst[random.randint(0,2)]       
             case 'del':      ## delete background    
-                QTimer.singleShot(50, self.bkgItem.closeMatteWidget)   
+                QTimer.singleShot(10, self.bye)
                 self.bkgItem.bkgMaker.deleteBkg(self.bkgItem)                  
             case 'G':     
                 self.brush = self.grey       
@@ -144,7 +144,7 @@ class Matte(QWidget):  ## opens itself
                     self.matteHelpMenu = MatteHelp(self.canvas, self) 
                     self.canvas.offMenuClick = self.matteHelpMenu
                 elif self.matteHelpMenu: 
-                    self.matteHelpMenu.closeMenu() 
+                    self.closeHelpMenu() 
                     self.matteHelpMenu = None                     
             case 'P':
                 if not self.pix:    
@@ -167,10 +167,16 @@ class Matte(QWidget):  ## opens itself
             case '<':             
                 self.scaleDown()          
             case 'Q'|'X':
-                self.bye()                                                                              
-        self.update()
+                self.bye()  
+        key = ''                                                                            
+        self.update()  ## note!!
             
-### --------------------------------------------------------
+### -------------------------------------------------------
+    def closeHelpMenu(self):
+        if self.matteHelpMenu:             
+            self.matteHelpMenu.closeMenu() 
+            self.matteHelpMenu = None  
+
     def scaleUp(self):      
         border30 = self.border    ## self.border = 30  
         if self.border == 5:
@@ -200,7 +206,7 @@ class Matte(QWidget):  ## opens itself
         if self.matteHelpMenu:  
             self.matteHelpMenu.closeMenu()
         self.releaseKeyboard()
-        QTimer.singleShot(50, self.bkgItem.closeMatteWidget)   
+        QTimer.singleShot(10, partial(self.bkgItem.bkgWorks.closeMatteWidget, self.bkgItem)) 
   
   ## -------------------------------------------------------- 
     def setUI(self, parent):  
@@ -302,21 +308,18 @@ class MatteHelp(QWidget):
         super().__init__()  
         
         ''' these are necessary for qt5 - otherwise you can delete them 
-            update: maybe not anylonger - commented out the uncomment in 
-            script-qt5.py to test - seems to work without it '''      
-        # self.setWindowFlags(Qt.WindowType.Window|\##-5
-        #     Qt.WindowType.FramelessWindowHint|\##-5
-        #     Qt.WindowType.CustomizeWindowHint|\##-5 
-        #     Qt.WindowType.NoDropShadowWindowHint|\##-5 
-        #     Qt.WindowType.WindowStaysOnTopHint)##-5
+            update: maybe not anylonger - commented out uncomment in 
+            script-qt5.py to test '''       
+        # self.setWindowFlags(Qt.WindowType.Window|\
+        #     Qt.WindowType.FramelessWindowHint|\
+        #     Qt.WindowType.CustomizeWindowHint|\
+        #     Qt.WindowType.NoDropShadowWindowHint|\
+        #     Qt.WindowType.WindowStaysOnTopHint)
         
         self.canvas = parent
         self.matte  = matte 
         self.switch = switch
-    
-        if self.switch == '':
-            self.matte.helpMenu = True  
-            
+         
         QTimer.singleShot(10, self.canvas.bkgMaker.closeBkgHelpMenu)
             
         self.table = TableWidgetSetUp(75, 170, len(matteKeys)+4)
@@ -362,15 +365,15 @@ class MatteHelp(QWidget):
                         help = '<'  
                     case 'delete':
                         help = 'del'
-                if help != 'H' and help in SharedKeys:
+                    case 'M':
+                        help = 'H'
+                if help != '' and help in SharedKeys:
                     QTimer.singleShot(50, partial(self.matte.shared, help))      
             except:
                 None
         self.closeMenu() 
           
-    def closeMenu(self): 
-        if self.switch == '': 
-            self.matte.helpMenu = False
+    def closeMenu(self):  
         self.table.close()
         if self.switch != '':
             self.canvas.setKeys('N')

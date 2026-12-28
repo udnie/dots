@@ -9,16 +9,16 @@ from dotsSideGig        import *
 from dotsTableModel     import TableWidgetSetUp, QL, QC, QH
 
 pixKeys = {  ## sprites
-    ' F ':  'Flop It',   
-    ' H ':  'This Help Menu',
-    ' T ':  'Toggle Lock',
-    ' \\ ':     'Background Tag',
+    'F':  'Flop It',   
+    'M':  'This Help Menu',
+    'T':  'Toggle Lock',
+    '\\':     'Background Tag',
     'delete':   'Delete from screen', 
     'enter':    'move to the front',
     'return':   'move to the front',   
     'shift':    'move back one ZValue', 
     'opt':      'drag Mouse to Clone', 
-     '_/+': 'Rotate 1 deg',  
+    '_/+':  'Rotate 1 deg',  
     '-/=':  'Rotate 15 deg',
     '[/]':  'Rotate 45 deg',
     '{/}':  'Rotate 90 deg',
@@ -26,15 +26,15 @@ pixKeys = {  ## sprites
 }
           
 bkgHelpKeys = {
-    ' B ':      'Background Tracker',
-    ' E ':      'Eye-Dropper',  
-    ' F ':      'Flop It', 
+    'B':      'Background Tracker',
+    'delete': 'delete from screen', 
+    'E':      'Eye-Dropper',  
+    'F':      'Flop It', 
     'Click':     'This Help Menu',
-    ' M ':      'Matte',
-    ' T ':      'Toggle Lock',
-    ' U ':      'Scrolling Background Settings',
-    ' \\ ':     'Background Tag',
-    'delete':   'delete from screen',  
+    'M':      'Matte',
+    'T':      'Toggle Lock',
+    'U':      'Scrolling Background Settings',
+    '\\':     'Background Tag',
     'enter':    'move to the front',
     'return':   'move to the front',    
     'shift':    'move to the back',
@@ -44,10 +44,10 @@ bkgHelpKeys = {
 }
 
 shadowKeys = {
-    ' H ':      'This Help Menu',
-    ' T ':      'Toggles Link', 
-    ' / ':      'Refresh Shadow',
-    ' \\ ':     'Background Tag',
+    'M':      'This Help Menu',
+    'T':      'Toggles Link', 
+    '/':      'Refresh Shadow',
+    '\\':     'Background Tag',
     'delete':   'Delete from screen', 
     'enter':    'Move to the front',
     'return':   'Move to the front',   
@@ -56,7 +56,7 @@ shadowKeys = {
 }
 
 ## avoids a circular reference -these are used by shadow 
-SharedKeys = ('H','T','/','del','tag','shift','enter','return', 'dblclk') 
+SharedKeys = ('M','T','/','del','tag','shift','enter','return', 'dblclk') 
 
 ### --------------------- dotsHelpMonkey ------------------- 
 ''' classes: PixHelp, BkgHelp and ShadowHelp - primary help menus'''
@@ -132,7 +132,9 @@ class PixHelp:
                     help = 'tag'
                 elif help == 'delete': 
                     help = 'del'
-                if help != 'H' and help in self.pixitem.sharedKeys:
+                elif help == 'M':
+                    help = 'H'
+                if help != '' and help in self.pixitem.sharedKeys:
                     QTimer.singleShot(10, partial(self.pixitem.shared, help))  
             except:
                 None
@@ -153,14 +155,9 @@ class BkgHelp:
         self.bkgItem = parent 
         self.canvas = self.bkgItem.canvas
         self.switch = switch 
-
-        # if self.canvas.offMenuClick:
-        #     self.canvas.offMenuClick.closeMenu() 
-        #     self.canvas.offMenuClick = None
-            
-        QTimer.singleShot(10, self.canvas.helpButton.closeMenus)    
-        self.canvas.mapper.clearTagGroup()
-            
+  
+        self.canvas.sideCar.closeAnimeHelp()
+   
         self.table = TableWidgetSetUp(65, 200, len(bkgHelpKeys)+4)
         
         self.table.itemClicked.connect(self.clicked)    
@@ -278,13 +275,16 @@ class ShadowHelp:
                     help = 'tag'
                 elif help == 'delete': 
                     help = 'del'
-                if help != 'H' and help in SharedKeys:
+                elif help == 'M':
+                    help = 'H'
+                if help != '' and help in SharedKeys:
                     QTimer.singleShot(10, partial(self.maker.shadow.shared, help))
             except:
                 None
         self.closeMenu()
 
     def closeMenu(self):   
+        self.canvas.offMenuClick = None
         self.table.close()  
         if self.switch != '' and self.switch != 'pix':
             self.canvas.setKeys('N')  ## open help menus

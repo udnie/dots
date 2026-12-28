@@ -105,12 +105,9 @@ class BkgWidget(QWidget):
      
             self.bkgWorks = BkgWorks(self.bkgItem)
             self.bkgScrollWrks = self.bkgItem.bkgScrollWrks  
-            
-            if self.canvas.offMenuClick:  
-                self.canvas.offMenuClick.closeMenu()
-                
-            self.canvas.mapper.clearTagGroup()
-        
+
+            self.canvas.sideCar.closeAnimeHelp()
+          
         self.canvas = parent
         
         self.type = 'widget'
@@ -250,10 +247,10 @@ class BkgWidget(QWidget):
             runBtn.clicked.connect(lambda: self.bkgMaker.showtime(self.bkgItem))  ## run a scroller  
             self.lockBtn.clicked.connect(self.bkgScrollWrks.toggleBkgLocks)   
             flopBtn.clicked.connect(lambda: self.bkgMaker.flopIt(self.bkgItem))  
-            matteBtn.clicked.connect(lambda: self.bkgWorks.openMatte(self.bkgItem))   ## only place its called
+            matteBtn.clicked.connect(lambda: self.bkgWorks.openMatteWidget(self.bkgItem))   ## only place its called
             centerBtn.clicked.connect(self.bkgWorks.centerBkg)   
             deleteBtn.clicked.connect(lambda: self.bkgMaker.deleteBkg(self.bkgItem))  
-            quitBtn.clicked.connect(self.bkgWorks.closeWidget) 
+            quitBtn.clicked.connect(self.bkgMaker.closeWidget) 
         else: 
             quitBtn.clicked.connect(lambda: self.canvas.setKeys('N'))
         

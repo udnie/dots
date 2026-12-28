@@ -61,6 +61,7 @@ class ShadowMaker:
         self.outline = None  
         self.shadow  = None
         self.widget  = None
+        self.help    = None
        
         self.width = 0
         self.height = 0
@@ -289,6 +290,12 @@ class ShadowMaker:
         self.works.closeWidget()  
         self.help = ShadowHelp(self, 0, '') 
         self.canvas.offMenuClick = self.help
+        
+    def closeHelpMenu(self):
+        if self.help:
+            self.help.closeMenu()
+            self.help = None
+            self.canvas.offMenuClick = None
         
     def getXY(self):  ## there's a makeXY in pixworks but this one is for shadows
         p = self.shadow.pos()

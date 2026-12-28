@@ -99,13 +99,12 @@ class BkgScrollWrks:
                             
     def setLeft(self):     
         self.bkgItem.bkgWorks.setDirection('left') if self.bkgItem.isScrollable() \
-            else self.bkgItem.notScrollable()  
+            else self.notScrollable()  
 
     def setRight(self): 
         self.bkgItem.bkgWorks.setDirection('right') if self.bkgItem.isScrollable() \
-            else self.bkgItem.notScrollable()  
-
-### --------------------------------------------------------                     
+            else self.notScrollable()  
+                  
     def setWidthHeight(self, img):     
         if not img:
             return   
@@ -117,7 +116,7 @@ class BkgScrollWrks:
                 self.bkgItem.imgFile = img.scaled(  ## fill to width or height
                     common['ViewW'], 
                     common['ViewH'],
-                    Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)
+                    Qt.AspectRatioMode.KeepAspectRatio, Qt.TransformationMode.SmoothTransformation)          
             except:
                 self.clearBkgScrolling() 
                 return None
@@ -135,7 +134,7 @@ class BkgScrollWrks:
             self.clearBkgScrolling() 
             return None
         img = None 
-   
+  
     def clearBkgScrolling(self):
         self.bkgItem.scrollable = False 
         self.bkgItem.tag = ''
@@ -144,7 +143,11 @@ class BkgScrollWrks:
         if self.bkgMaker.newTracker.get(self.bkgItem.fileName):
             self.bkgMaker.newTracker[self.bkgItem.fileName]['direction'] = 0
             self.bkgMaker.newTracker[self.bkgItem.fileName]['rate'] = 0
-                
+                  
+    def notScrollable(self):
+        MsgBox('Not Scrollable and Unable to Fulfill your Request...', 5) 
+        self.clearBkgScrolling()
+                          
 ### --------------------------------------------------------
     def toggleBkgLocks(self):
         if self.bkgItem:

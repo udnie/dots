@@ -109,7 +109,7 @@ class ShowBiz:
                             if self.scene.selectedItems() or self.sideCar.hasHiddenPix():
                                 self.mapper.toggleMap() 
                             else:
-                                self.sideCar2.sendPixKeys('M')  ## open matte
+                                self.sideCar2.sendPixKeys('M')  ## open matte and scene item menus
                         case 'N':     
                             QTimer.singleShot(0, self.canvas.showbiz.helpMaker.menuHelp) 
                         case 'O':

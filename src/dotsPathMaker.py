@@ -185,9 +185,14 @@ class PathMaker(QWidget):
                 elif e.type() == QEvent.Type.MouseButtonRelease:
                     self.addNewPathPts(QPoint(e.pos()))
                     self.updateNewPath() 
+                    
+                elif self.pathWorks.pathHelp:
+                    QTimer.singleShot(10, self.pathWorks.closeHelpMenu)
+                    
             else:
                 if e.type() == QEvent.Type.MouseButtonPress and \
                     e.buttons() == Qt.MouseButton.RightButton:
+                        
                         self.pathWorks.addWidget() if not self.pathWorks.widget \
                             else self.pathWorks.closeWidget() 
                 

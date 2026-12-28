@@ -40,14 +40,25 @@ If you only plan to use **pyQt6** running the python **script-qt6.py** file will
 <br>
 
 ## <a id="help-and-stuff"></a>Help and Stuff
+**Help:**   
 **Dots** is primarily run using single key commands or selecting from a help menu - recommended, as there's little or no typing required except when entering file names. As of September 2024 I've added help menus that catalog the commands for each screen item, widget and screen plus a bit of extra stuff that would be good to know. The help menus for everything that gets a command in **dots** are accessible by selecting the help button either in **Canvas, StoryBoard** and **PathMaker**, the three scenes/screens that make up **dots**, and clicking on the **Help Menus** entry. 
 
-As of December 2026 the help menus belonging to the canvas, storyboard and pathMaker screens have been updated to respond to 'H' from the keyboard as well as the help button.  The screens now also respond to both single and right-mouse clicks in an attempt make the interface more consistent.  In canvas either will toggle the help menu on and off and in storyboard the right-mouse click toggles the background widget and a single click the background help menu - both of which will close the other or the storyboard help menu when opened.  
+As of December 20, 2026 the help menus belonging to the Canvas, Storyboard and PathMaker screens have been updated to respond to 'H' from the keyboard as well as the help button. The screens now also respond to both single and right-mouse clicks in an attempt make the interface more consistent.  In Canvas either will toggle the help menu on and off and in Storyboard the right-mouse click toggles the Background widget and a single click the Background help menu - both of which will close the other or the Storyboard help menu if opened.  
 
-On open the storyboard help menu will close either the background widget or the background help menu if they're open. Storyboard doesn't have a widget and there's almost always a background present which explains the background widget and background help menu as the focus of the mouse clicks. An open video will also respond to a single or right mouse click which opens the storyboard help menu with which you can select to delete the video.
+Storyboard doesn't have a widget and there's almost always a Background present which explains the Background widget and Background help menu as the focus of the mouse clicks. On open the Storyboard help menu will close either the Background widget or help menu if they're open. A single or right mouse click on a video will open the Storyboard help menu as well with which you can select to delete the video.
 
-PathMaker has a widget and a help menu and both work in a fashion similar to storyboard with the pathMaker menu opening or closing on a single click and its widget opening and closing with a right-mouse click.  And last, the matte help menu from the background help menu also opens and closes on a single or right-mouse click.
+PathMaker has a widget and a help menu and both work in a fashion similar to Storyboard when displaying a Background - PathMaker menu opening or closing on a single click and its widget opening and closing with a right-mouse click, each closing the other. There's also PathChooser in there and well behaved.
 
+Added December 27, 2026:
+Updated the widgets for PixItems (Sprites) and Shadows to open and close when responding to a right-mouse click and close with a single-click.  Backgrounds were covered earlier along with Storyboard. Flats and Frames and the Background Matte help menus all respond to directly to single and right-mouse clicks and have no widgets. 
+
+PixItems and Shadows Help menus will open when pressing down the 'M' key, rather than 'H', and single-clicking the Sprite or Shadow or selecting the help menu from its widget. PixItems and Shadows are a bit different as they have assigned keyboard responses which require a small change in procedure. A right-mouse click on PixItem or Shadow will toggle their widget on and off and single click to the Sprite or Shadow will close the widget. Additionally a double-click on a Sprite toggles selecting it on and off and on a Shadow toggles its outline. 
+
+Almost there. A right-mouse click on a Sprite that's been selected, one that's surrounded by a green box, will call up the Animation menu - also callable from the Sprite menu. Either a single or right-mouse click to the Sprite will close the Animation menu, assuming you made no selection, and unselect it. An optional single-click to the BackGround will do the same.
+
+Very last, there's only one menu or widget on the screen at a time.
+ 
+**Stuff:**  
 **OpenCV-python**, **version 4.12** or newer, is required to add **shadows** to **sprites** in **dots** and run many of the apps in the **extras/src** directory.  There's a **Extras.md** file in the **extras** directory which identifies which apps make use of it.    
 
 <a href="#top">⬆ Return to Top</a>

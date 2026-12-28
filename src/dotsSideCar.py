@@ -115,7 +115,7 @@ class SideCar:
             self.canvas.showWorks.disablePlay()        
         self.canvas.btnRun.setText('Run')  
         
-    def delbackdrp(self):  ## dbl-clk from backdrp - just in case?
+    def delFirstFrame(self):  ## not used but just in case
         for itm in self.scene.items(Qt.SortOrder.AscendingOrder):
             if itm.type == 'ball':
                 self.scene.removeItem(itm)
@@ -123,8 +123,17 @@ class SideCar:
             elif itm.zValue() > -50:
                 break  
         if self.canvas.videoPlayer:
-            self.canvas.videoPlayer.backdrp = None
+            self.canvas.videoPlayer.firstFrame = None
    
+    def closeAnimeHelp(self): 
+        if self.canvas.animeHelp:
+            QTimer.singleShot(10,self.canvas.animeHelp.closeMenu)
+            QTimer.singleShot(10, self.canvas.helpButton.closeMenus)  
+            self.canvas.sideCar2.unSelect()
+            self.canvas.animeHelp = None            
+            self.canvas.offMenuClick = None 
+            self.canvas.mapper.clearTagGroup()
+
 ### --------------------------------------------------------      
     def xy(self, max):
         return random.randrange(-40, max+40)

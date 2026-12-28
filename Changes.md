@@ -7,12 +7,25 @@ See **Start Here** for converting **Dots** from **PyQt6** to **PyQt5** or **PySi
 Before all else I'd like to thank those individuals who were kind enough to award me a star.  I'm sorry for being so late in acknowledging you. It means a lot to know that my efforts have found a home somewhere.  Your stars are very nice early birthday present.  Thank you once again.  
 
 ---
+**December 27 2026**  
+Updated the widgets for PixItems (Sprites) and Shadows along with Background to open and close when responding to a right-mouse click, and close on a single-click. Open the PixItem and Shadows Help menus by pressing the 'M' key and clicking on same or selecting the help menu from its widget. The Background widget and help menu were covered earlier along with Storyboard.
+
+Flats and Frames and the Background Matte help menus all respond to directly to single and right-mouse clicks and have no widgets. PixItems and Shadows are a bit different as they have assigned keyboard responses which require a small change in procedure. A right-mouse click on PixItem or Shadow will toggle their widget on and off and single click to the Sprite or Shadow will close the widget. Additionally a double-click on a Sprite toggles selecting it on and off and on a Shadow it toggles the Shadows outline on and off.
+
+Almost there. A right-mouse click on a Sprite that's been selected, one that's surrounded by a green box, will call up the Animation menu - also callable from the Sprite menu. Either a single or right-mouse click to the Sprite will close the Animation menu, assuming you made no selection, and unselect it. A single-click to the Background will do the same.  
+ 
+You may need to make a change to the vertical scrolling demo, the bubbles, using the Scrolling Background Settings widget. I needed to after I updated my mac and its OS.  I slowed the bubbles down a bit as it was gapping.  If you find it necessary to make any changes or you just want to experiment first copy the "-wrp" files from the 'demo' directory to the 'background' directory otherwise you won't be able to make any adjustments as that's where they must be in order to run them and make any settings. Once updated the demo should no longer gap.
+
+Very last, there's now only one menu or widget on the screen at a time and all in all it's not much different from before - only now what to expect when clicking on something has become more predictable.
+
+This entry and the December 20th entry have entered into **StartHere.md** under **Help and Stuff**. 
 
 **December 20 2026**  
-Updated help so the help menus belonging to the canvas, storyboard and pathMaker screens respond to 'H' from the keyboard as well as from the help button.  The screens also now respond to both single and right-mouse clicks in an attempt make the interface more consistent.  In canvas either will toggle the help menu on and off and in storyboard the right-mouse click toggles the background widget and a single click the background help menu - both of which will close the other or the storyboard help menu if having been opened by entering 'H' or using the help button which in turn will close either the widget or the background help menu.  
+Updated help so the help menus belonging to the canvas, storyboard and pathMaker screens respond to 'H' from the keyboard as well as clicking the help button. The screens also now respond to both single and right-mouse clicks in an attempt make the interface more consistent.  In canvas either will toggle the help menu on and off and in storyboard the right-mouse click toggles the background widget and a single click the background help menu - both of which will close the other or the storyboard help menu if having been opened by entering 'H' or using the help button which in turn will close either the widget or the background help menu if present on opening.  
 
-Storyboard doesn't have a widget and there's almost always a background present which explains the background widget and help menu. PathMaker has a widget and a help menu and both work in a fashion similar to storyboard with the pathMaker menu opening or closing on a single click and its widget opening and closing with a right-mouse click.  An open video will also respond to a single or right mouse click to open the storyboard helpMenu with which you can delete the video.
+Storyboard doesn't have a widget and there's almost always a background present which explains the background widget and help menu. PathMaker has a widget and a help menu and both work in a fashion similar to having a background in storyboard with the pathMaker menu opening or closing on a single click and its widget opening and closing with a right-mouse click.  An open video will also respond to a single or right mouse click to open the storyboard helpMenu with which you can delete the video.
 
+---
 Also some work on the background matte help menu to open and close on a single mouse or right-mouse click and a few small bug fixes along the way.
 
 **December 2 2026**  

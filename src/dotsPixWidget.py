@@ -261,11 +261,11 @@ class PixWidget(QWidget):
         
         vbox.addWidget(helpBtn)
         vbox.addWidget(shadowBtn)
-        vbox.addWidget(self.lockBtn)
+        vbox.addWidget(animeBtn)
         vbox.addWidget(flopBtn)
         vbox.addWidget(cloneBtn)
         vbox.addWidget(delBtn)
-        vbox.addWidget(animeBtn)
+        vbox.addWidget(self.lockBtn)
         vbox.addWidget(quitBtn)
                 
         groupBox.setLayout(vbox)

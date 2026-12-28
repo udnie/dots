@@ -1,7 +1,8 @@
 
 import time
+from functools          import partial
 
-from PyQt6.QtCore       import Qt, QPointF, QPoint, pyqtSlot
+from PyQt6.QtCore       import Qt, QPointF, QPoint, pyqtSlot, QTimer
 from PyQt6.QtGui        import QColor, QPixmap, QImage, QCursor
 from PyQt6.QtWidgets    import QGraphicsPixmapItem
 
@@ -14,16 +15,14 @@ from dotsTableModel     import TableWidgetSetUp, QL
 ### --------------------------------------------------------   
 
 flatKeys = {  
-    ' H ':     'Help Menu',
-    ' T ':     'Toggles Lock on/off',
-    ' \\ ':    'Background Tag',
+    ' T ':     'Show Tag',
     'delete':  'delete from screen', 
     'enter':   'move to the front',
     'return':  'move to the front',   
     'shift':   'move to the back',
 }
 
-sharedKeys =  ('H','T','B','del','tag','shift','enter','return')
+sharedKeys =  ('T','del','shift','enter','return')
         
  ### --------------------------------------------------------     
 class FlatHelp:  ## flat and frame keyboard help for both
@@ -36,9 +35,12 @@ class FlatHelp:  ## flat and frame keyboard help for both
         self.switch = switch
     
         self.table = TableWidgetSetUp(55, 155, len(flatKeys)+3)
-        self.table.itemClicked.connect(self.clicked)         
-  
-        width, height = 216, 306
+        self.table.itemClicked.connect(self.clicked)     
+        
+        self.which = str
+        
+        width, height = 216, 246
+
         self.table.setFixedSize(width, height)
  
         if str == 'flat':
@@ -69,21 +71,19 @@ class FlatHelp:  ## flat and frame keyboard help for both
         if self.switch == '':
             try:
                 help = self.table.item(self.table.currentRow(), 0).text().strip()
-                if help == '\\': 
-                    help = 'tag'
-                elif help == 'delete':
+                if help == 'delete':
                     help = 'del'
-                if help != 'H' and help in sharedKeys:
+                if help in sharedKeys:
                     self.parent.shared(help)
             except:
                 None
         self.closeMenu()
     
-    def closeMenu(self):   
+    def closeMenu(self):
         self.canvas.offMenuClick = None
         self.table.close()
         if self.switch != '':
-            self.canvas.setKeys('N')
+            self.canvas.setKeys('N')  ## helpMenus
                                                                             
 ### -------------------------------------------------------- 
 class Flat(QGraphicsPixmapItem):
@@ -99,6 +99,9 @@ class Flat(QGraphicsPixmapItem):
         self.fileName = 'flat'
         self.type    = 'flat'
         
+        self.help = None
+        self.tagged = False
+           
         self.color = QColor(color)
         self.tag   = QColor(color)
         
@@ -118,21 +121,25 @@ class Flat(QGraphicsPixmapItem):
     @pyqtSlot(str)  ## updated by storyboard
     def setPixKeys(self, key):
         self.key = key  
- 
+    
     def mousePressEvent(self, e):  
-        if self.key == '' and self.canvas.openPlayFile == 'menu':
+        if self.key == '' and self.canvas.openPlayFile == 'menu':  ## the helpMenus
             self.canvas.openPlayFile = ''
             self.canvas.clear()
             return
         
-        elif e.button() == Qt.MouseButton.RightButton:
-            if self.canvas.openPlayFile != 'menu' and not self.canvas.videoPlayer:
-                self.openMenu()  
-                
-        elif self.key in sharedKeys and not self.canvas.pathMakerOn: 
-            self.shared(self.key)             
-        e.accept()
+        if not self.canvas.pathMakerOn and not self.canvas.videoPlayer:
         
+            if self.key in sharedKeys:
+                self.shared(self.key)  
+        
+            elif e.button() == Qt.MouseButton.RightButton or \
+                e.button() == Qt.MouseButton.LeftButton:
+ 
+                self.openMenu() if  not self.help else self.closeMenu()
+   
+            e.accept()
+   
     def mouseReleaseEvent(self, e):
         self.key = ''
         e.accept() 
@@ -140,46 +147,45 @@ class Flat(QGraphicsPixmapItem):
     def shared(self, key):  ## used with help menu
         match key:
             case 'del':
-                self.delete()                       
+                self.bkgMaker.closeFlat()  
+                    
             case 'shift':       ## to the back
                 self.setZValue(self.canvas.bkgMaker.toBack())
                 time.sleep(.10)       
                 self.canvas.bkgMaker.renumZvals()     
                 time.sleep(.10)     
-            case  'T'|'tag':  ## doesn't lock
-                self.tagThis()           
-            case 'H':  
-                self.openMenu()     
-            case 'B': 
-                if len(self.canvas.bkgMaker.newTracker) > 0:
-                    self.canvas.bkgMaker.bkgTrackers.trackThis()
+                
             case 'enter' | 'return':
                 if self.zValue() == common['bkgZ']:
                     return
                 self.canvas.bkgMaker.front(self)        
                 time.sleep(.10)  
+                
+            case 'T':   
+                if not self.tagged:
+                    self.tagThis()
+                else:
+                    self.canvas.mapper.clearTagGroup()  
+                    self.tagged = False
             case _:
                 return     
-         
-    def setLock(self):
-        self.locked = True     
-        self.setFlag(QGraphicsPixmapItem.GraphicsItemFlag.ItemIsMovable, False)
-        
-    def setUnLock(self):
-        self.locked = False
-        self.setFlag(QGraphicsPixmapItem.GraphicsItemFlag.ItemIsMovable, True)
-            
+     
     def openMenu(self):
+        self.canvas.mapper.clearTagGroup()    
         self.help = FlatHelp(self, self.canvas, 0,'flat')
         self.canvas.offMenuClick = self.help
-                  
+    
+    def closeMenu(self):
+        if self.help:
+            self.help.closeMenu()
+            self.help = None
+        self.canvas.offMenuClick = None
+        
     def tagThis(self):
         p = QCursor.pos()
+        self.tagged = True
         tagBkg(self, self.canvas.mapFromGlobal(QPoint(p.x(), p.y()-20))) 
-                      
-    def delete(self):  ## also called by widget
-        self.canvas.bkgMaker.deleteBkg(self)
-  
+                                   
 ### --------------------------------------------------------
 class Frame(QGraphicsPixmapItem): 
 ### --------------------------------------------------------
@@ -193,6 +199,7 @@ class Frame(QGraphicsPixmapItem):
         self.type = 'frame'  
              
         self.help = None
+        self.tagged = False
           
         self.x, self.y = 0, 0  
         self.setZValue(z)
@@ -228,16 +235,18 @@ class Frame(QGraphicsPixmapItem):
     def hoverLeaveEvent(self, e):
         self.mapper.clearTagGroup()
         e.accept()
-           
-    def mousePressEvent(self, e):   
-        if not self.canvas.pathMakerOn:    
-            if e.button() == Qt.MouseButton.RightButton:
-                self.openMenu()  
-            else:  ## doesn't run in pathMaker   
-                if self.key in sharedKeys:
-                    self.shared(self.key)     
-        e.accept()
-        
+ 
+    def mousePressEvent(self, e):  
+         if not self.canvas.pathMakerOn:
+             
+            if self.key in sharedKeys:
+                self.shared(self.key)  
+                
+            elif e.button() == Qt.MouseButton.RightButton or \
+                e.button() == Qt.MouseButton.LeftButton:    
+                    
+                    self.openMenu() if not self.help else self.closeMenu()      
+                           
     def mouseReleaseEvent(self, e):   
         self.key = ''  
         e.accept()
@@ -245,35 +254,36 @@ class Frame(QGraphicsPixmapItem):
     def shared(self, key):  ## key can come from help as well
         match key:
             case 'del':  
-                self.delete()     
+                self.delete()  
+                   
             case 'shift':   ## back one
                 self.setZValue(self.zValue()-1)  
-            case  'tag':    
-                self.tagThis()
-            case 'H':  
-                self.openMenu()     
+            case  'T': 
+                if not self.tagged:
+                    self.tagThis()
+                else:
+                    self.canvas.mapper.clearTagGroup()  
+                    self.tagged = False
             case 'enter'| 'return': # send to front
                 self.setZValue(self.mapper.toFront(1))   
-            case 'T':     
-                self.setLock() if not self.locked else self.setUnLock()
-                self.tagThis()
             case _:
                 return
-      
-    def setLock(self):
-        self.locked = True     
-        self.setFlag(QGraphicsPixmapItem.GraphicsItemFlag.ItemIsMovable, False)
-        
-    def setUnLock(self):
-        self.locked = False
-        self.setFlag(QGraphicsPixmapItem.GraphicsItemFlag.ItemIsMovable, True)
-        
+       
     def openMenu(self):
+        self.canvas.mapper.clearTagGroup()   
         self.help = FlatHelp(self, self.canvas, 0,'frame')
         self.canvas.offMenuClick = self.help
-                
+  
+  
+    def closeMenu(self):
+        if self.help:
+            self.help.closeMenu()
+            self.help = None
+        self.canvas.offMenuClick = None
+          
     def tagThis(self):
         p = QCursor.pos()
+        self.tagged = True
         tagBkg(self, self.canvas.mapFromGlobal(QPoint(p.x(), p.y()-20))) 
                     
     def delete(self):  ## also called by widget
