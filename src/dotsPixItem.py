@@ -1,5 +1,5 @@
 
-from PyQt6.QtCore       import Qt, QPoint, pyqtSlot, QPointF, QTimer
+from PyQt6.QtCore       import Qt, QPoint, pyqtSlot, QPointF
 from PyQt6.QtGui        import QImage, QPen, QPixmap, QColor, QCursor, QTransform
 from PyQt6.QtWidgets    import QGraphicsPixmapItem
 

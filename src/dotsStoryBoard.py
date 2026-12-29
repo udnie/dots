@@ -128,63 +128,63 @@ class StoryBoard(QWidget):
                 if self.key == 'C' and len(self.scene.items()) == 0: 
                     self.clear()  ## really does it and returns to canvas
                 elif self.key in ('H', 'M'):
-                    self.helpButton.openMenus() 
+                    self.helpButton.openMenus()  ## 'M' used by pixitems, shadows and backgrounds
                 else:    
                     self.pathMaker.pathKeys(self.key)  
                      
 ### --------------------- event filter ----------------------
     def eventFilter(self, source, e): 
         ''' mostly used by mapper and rubberband for selecting sprites ''' 
-        if not self.pathMakerOn:   
-            if e.type() == QEvent.Type.MouseButtonPress and \
-                e.buttons() == Qt.MouseButton.LeftButton:
-           
-                if self.animeHelp:
-                    QTimer.singleShot(10, self.canvas.sideCar.closeAnimeHelp)
-               
-                if self.videoPlayer:  ## show storyHelp 
-                    self.canvas.helpButton.openMenus()
-                    
-                elif not self.videoPlayer:    
-                    self.canvas.helpButton.openMenus() if len(self.scene.items()) == 0 \
-                        else self.helpButton.closeMenus() 
-                        
-                elif self.animeHelp:
-                    QTimer.singleShot(10, self.canvas.sideCar.closeAnimeHelp)
-                        
-                elif self.canvas.offMenuClick:
-                    self.canvas.offMenuClick.closeMenu() 
-                    self.canvas.offMenuClick = None  
-                        
-            elif e.type() == QEvent.Type.MouseButtonPress and \
-                e.buttons() == Qt.MouseButton.RightButton:   
-                    
+        if not self.pathMakerOn:         
+            if e.type() == QEvent.Type.MouseButtonPress:      
                 self.origin = QPoint(e.pos())
                 self.mapper.clearTagGroup()  
                 
-                if self.animeHelp:
-                    QTimer.singleShot(10, self.canvas.sideCar.closeAnimeHelp)
-                
-                if self.canvas.bkgMaker.widget:
-                    QTimer.singleShot(10, self.canvas.bkgMaker.closeWidget)  ## this works!!!
-            
-                if self.videoPlayer:
-                    QTimer.singleShot(10, self.canvas.helpButton.openMenus)
- 
-                elif not self.videoPlayer:
-                    if len(self.scene.items()) == 0:
-                        self.helpButton.openMenus()  ## opens either canvas or storyboard help menu
-                         
+                if self.key == 'cmd':   ## start rubberband 
+                    self.mapper.clearMap() 
+                    self.sideCar2.unSelect()  
+                                
                 elif self.sideCar.hasHiddenPix() or self.mapper.selections:
                     if not self.animationRunning:
                         self.mapper.updatePixItemPos()   
-               
-                elif self.key == 'cmd':   ## start rubberband 
-                    self.mapper.clearMap() 
-                    self.sideCar2.unSelect()  
-             
-            ##  enter 'cmd' before you move the mouse and the rubberband kicks in, but not after
-            elif e.type() == QEvent.Type.MouseMove:  
+                             
+            if e.type() == QEvent.Type.MouseButtonPress and \
+                e.button() == Qt.MouseButton.RightButton:
+                    if len(self.scene.items()) == 0:
+                        self.helpButton.openMenus()  ## opens canvas help menu
+                        
+                    if self.animeHelp:
+                        QTimer.singleShot(10, self.canvas.sideCar.closeAnimeHelp)
+
+                    if self.canvas.bkgMaker.widget:
+                        QTimer.singleShot(10, self.canvas.bkgMaker.closeWidget)   ###this works!!!
+
+                    if self.videoPlayer:
+                        QTimer.singleShot(10, self.canvas.helpButton.openMenus)      
+                            
+            elif e.type() == QEvent.Type.MouseButtonPress and \
+                e.buttons() == Qt.MouseButton.LeftButton:
+
+                if self.videoPlayer:   ## show storyHelp 
+                    self.canvas.helpButton.openMenus()
+                    
+                elif self.animeHelp:
+                    QTimer.singleShot(10, self.canvas.sideCar.closeAnimeHelp)
+                
+                elif not self.videoPlayer:    
+                    self.canvas.helpButton.openMenus() if len(self.scene.items()) == 0 \
+                        else self.helpButton.closeMenus() 
+                    
+                elif self.animeHelp:
+                    QTimer.singleShot(10, self.canvas.sideCar.closeAnimeHelp)
+                    
+                elif self.canvas.offMenuClick:
+                    self.canvas.offMenuClick.closeMenu() 
+                    self.canvas.offMenuClick = None                 
+          
+            elif e.type() == QEvent.Type.MouseMove: 
+                ''' enter 'cmd' before you move the mouse and then the rubberband 
+                    kicks in, but not after '''
                 if self.key == 'cmd' and self.origin != QPoint(0,0):
                     if self.mapper.isMapSet(): 
                         self.mapper.removeMap()
@@ -196,29 +196,28 @@ class StoryBoard(QWidget):
                     
                 elif not self.animationRunning:  ## no animations running
                     self.mapper.updatePixItemPos()  ## costly but necessary    
-                               
+                                
             elif e.type() == QEvent.Type.MouseButtonRelease:
                 if not self.mapper.isMapSet():
                     self.rubberBand.hide()  ## supposes something is selected
                     self.mapper.addSelectionsFromCanvas()  
-                             
+                            
                 if self.key == 'cmd'and self.mapper.isMapSet():
                     self.setKeys('')          
-                     
+                    
                 if self.mapper.isMapSet() and not self.scene.selectedItems():
                     self.mapper.removeMap()
                 self.mapper.updatePixItemPos()    
-                       
+                        
             elif e.type() == QEvent.Type.MouseButtonDblClick:
                 ''' to preseve selections dbl-clk on an selection otherwise it
                     will unselect all - possibly a default as it works the same as 
-                    single click outside the map area do this if nothing at location  
-                    ''' 
+                    single click outside the map area do this if nothing at location '''       
                 if p := self.scene.itemAt(QPointF(e.pos()), QTransform()):
-                    if p and p.type != 'pix' and self.mapper.isMapSet():
+                    if p.type != 'pix' and self.mapper.isMapSet():
                         self.mapper.removeMap()
-                        self.setKeys('noMap')  
-                                                                 
+                        self.setKeys('noMap')   
+                                                               
         return QWidget.eventFilter(self, source, e)
     
 ### --------------------------------------------------------
@@ -245,7 +244,7 @@ class StoryBoard(QWidget):
         QTimer.singleShot(200, self.dots.close)   
                            
     def clear(self):
-        if  self.canvas.videoPlayer:  ## this is seriously redundant but necessary
+        if self.canvas.videoPlayer:  ## this is seriously redundant but necessary
             self.canvas.videoPlayer.stopVideo()
             time.sleep(.10) 
             self.canvas.sideCar.videoOff()

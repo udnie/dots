@@ -7,6 +7,9 @@ See **Start Here** for converting **Dots** from **PyQt6** to **PyQt5** or **PySi
 Before all else I'd like to thank those individuals who were kind enough to award me a star.  I'm sorry for being so late in acknowledging you. It means a lot to know that my efforts have found a home somewhere.  Your stars are very nice early birthday present.  Thank you once again.  
 
 ---
+**December 29 2026**  
+Additional fixes for closing the PixItem Animation menu.
+  
 **December 27 2026**  
 Updated the widgets for PixItems (Sprites) and Shadows along with Background to open and close when responding to a right-mouse click, and close on a single-click. Open the PixItem and Shadows Help menus by pressing the 'M' key and clicking on same or selecting the help menu from its widget. The Background widget and help menu were covered earlier along with Storyboard.
 
@@ -21,7 +24,7 @@ Very last, there's now only one menu or widget on the screen at a time and all i
 This entry and the December 20th entry have entered into **StartHere.md** under **Help and Stuff**. 
 
 **December 20 2026**  
-Updated help so the help menus belonging to the canvas, storyboard and pathMaker screens respond to 'H' from the keyboard as well as clicking the help button. The screens also now respond to both single and right-mouse clicks in an attempt make the interface more consistent.  In canvas either will toggle the help menu on and off and in storyboard the right-mouse click toggles the background widget and a single click the background help menu - both of which will close the other or the storyboard help menu if having been opened by entering 'H' or using the help button which in turn will close either the widget or the background help menu if present on opening.  
+Updated help so the help menus belonging to the canvas, storyboard and pathMaker screens respond to 'H' from the keyboard as well as clicking the help button. The screens also now respond to both single and right-mouse clicks in an attempt make the interface more consistent.  In canvas either will toggle the help menu on and off and in storyboard the right-mouse click toggles the background widget and a single click the background help menu - provided there's a background, both of which will close the other or the storyboard help menu if having been opened by entering 'H' or using the help button which in turn will close either the widget or the background help menu if present on opening.  
 
 Storyboard doesn't have a widget and there's almost always a background present which explains the background widget and help menu. PathMaker has a widget and a help menu and both work in a fashion similar to having a background in storyboard with the pathMaker menu opening or closing on a single click and its widget opening and closing with a right-mouse click.  An open video will also respond to a single or right mouse click to open the storyboard helpMenu with which you can delete the video.
 

@@ -132,41 +132,41 @@ class BkgItem(QGraphicsPixmapItem):  ## a background
         self.key = key 
 
     def mousePressEvent(self, e): 
-        if not self.canvas.pathMakerOn and not self.canvas.videoPlayer:       
+        if not self.canvas.pathMakerOn and not self.canvas.videoPlayer: 
+                     
             if e.buttons() == Qt.MouseButton.LeftButton:  
-    
-                if self.bkgMaker.helpMenu:  
-                    QTimer.singleShot(10, partial(self.shared, self.key)) \
-                        if self.key in self.sharedKeys else self.bkgMaker.closeBkgHelpMenu()
-
-                elif self.bkgMaker.widget:
-                    self.bkgMaker.closeWidget()
-            
-                elif self.canvas.helpButton.storyFlag:
-                    QTimer.singleShot(10, self.canvas.helpButton.closeMenus) 
-                           
-                elif not self.canvas.animeHelp:
-                    self.canvas.sideCar.clearWidgets()
-                    self.openHelpMenu()
-                    
-                elif self.canvas.animeHelp:
+                if not self.canvas.animeHelp:  
+                       
+                    if self.bkgMaker.helpMenu:  
+                        QTimer.singleShot(10, partial(self.shared, self.key)) \
+                            if self.key in self.sharedKeys else self.bkgMaker.closeBkgHelpMenu()
+                            
+                    elif self.bkgMaker.widget:
+                        self.bkgMaker.closeWidget()
+                        
+                    elif self.canvas.helpButton.storyFlag:
+                        QTimer.singleShot(10, self.canvas.helpButton.closeMenus) 
+                        
+                    elif not self.canvas.animeHelp:
+                        self.canvas.sideCar.clearWidgets()
+                        self.openHelpMenu()       
+                else:       
                     self.canvas.sideCar.closeAnimeHelp()
-                                 
+                    
                 self.canvas.mapper.clearTagGroup()
                                          
             elif e.buttons() == Qt.MouseButton.RightButton:
-                
-                if self.bkgMaker.helpMenu:
-                    QTimer.singleShot(10, self.canvas.helpButton.closeMenus)
-                    self.bkgMaker.closeBkgHelpMenu()
-                      
-                if self.canvas.animeHelp:
-                    self.canvas.sideCar.closeAnimeHelp()   
-         
+                if not self.canvas.animeHelp:  
+        
+                    if self.bkgMaker.helpMenu:       
+                        QTimer.singleShot(10, self.canvas.helpButton.closeMenus)
+                        self.bkgMaker.closeBkgHelpMenu()              
+                    else:
+                        self.bkgMaker.addWidget(self) if not self.bkgMaker.widget else \
+                            self.bkgMaker.closeWidget()            
                 else:
-                    self.bkgMaker.addWidget(self) if not self.bkgMaker.widget else \
-                        self.bkgMaker.closeWidget()
-                      
+                    self.canvas.sideCar.closeAnimeHelp() 
+                    
                 if self.bkgMaker.widget and self.direction == '':
                     self.bkgMaker.bkgTrackers.resetTracker(self)
                     self.bkgMaker.resetSliders(self)  
